@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#04060A">
 <meta name="description" content="DIRECT — minimalist peer-to-peer video calls at maximum quality. No accounts, no recording, nothing stored.">
 <title>DIRECT — peer-to-peer video calls</title>
@@ -11,6 +11,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
+/* Noa Voren is used when present on the device; otherwise the loaded display face is the fallback. */
+@font-face{
+  font-family:'Noa Voren';
+  src:local('Noa Voren'),local('NoaVoren'),local('Noa Voren Regular');
+  font-display:swap;
+}
 :root{
   --ink-950:#04060A;--ink-900:#0A0F16;--ink-850:#0E141D;--ink-800:#141C28;--ink-700:#1E2836;
   --line:#243247;--line-soft:rgba(122,160,210,.14);
@@ -19,6 +25,7 @@
   --grad-brand:linear-gradient(120deg,#36F1B4 0%,#4CC3FF 100%);
   --grad-danger:linear-gradient(135deg,#FF5A5F,#E5303F);
   --font-display:'Space Grotesk',system-ui,Roboto,sans-serif;
+  --font-brand:'Noa Voren','Space Grotesk',system-ui,Roboto,sans-serif;
   --font-mono:'IBM Plex Mono',ui-monospace,'Roboto Mono',monospace;
   --safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px);
   --dur:180ms;--ease:cubic-bezier(.2,.7,.3,1);
@@ -46,22 +53,20 @@ button{font-family:inherit;color:inherit}
 .screen-call{display:block;overflow:hidden;background:#000}
 @keyframes screenIn{from{opacity:0}to{opacity:1}}
 .lobby{margin:auto;width:min(440px,100%);padding:calc(28px + var(--safe-t)) 22px calc(30px + var(--safe-b));display:flex;flex-direction:column;gap:18px}
-.brand-mark{font-size:clamp(44px,13vw,62px);font-weight:700;letter-spacing:.3em;line-height:1;display:flex;align-items:baseline}
-.brand-dot{width:11px;height:11px;border-radius:50%;background:var(--mint);box-shadow:0 0 18px rgba(54,241,180,.9);margin-left:4px;animation:pulse 2.4s ease-in-out infinite}
-.brand-tag{color:var(--fg-dim);font-size:15px;margin-top:10px}
+
+/* ---- Home: centered wordmark, stretched tagline, fits the viewport without scrolling ---- */
+#screen-home{overflow:hidden}
+#screen-home .lobby{height:100%;justify-content:center;overflow:hidden;gap:clamp(12px,3vh,20px);padding:calc(14px + var(--safe-t)) 22px calc(14px + var(--safe-b))}
+.brand{display:grid;justify-items:center;width:max-content;margin-inline:auto}
+.brand-mark{font-family:var(--font-brand);font-size:clamp(34px,min(13vw,10vh),62px);font-weight:700;letter-spacing:.3em;padding-left:.3em;line-height:1;text-align:center;display:block}
+.brand-tag{font-family:var(--font-brand);width:100%;margin-top:clamp(6px,1.4vh,10px);color:var(--fg-dim);font-size:clamp(11px,2.4vh,15px);line-height:1.2;white-space:nowrap;text-align:justify;text-align-last:center}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
-.p2p-hero{display:flex;flex-direction:column;gap:6px}
-.p2p-svg{width:100%;height:74px}
-.p2p-svg .dev{fill:rgba(20,28,40,.6);stroke:rgba(122,160,210,.35);stroke-width:1.5}
-.p2p-svg .flow{animation:dash 1.4s linear infinite}
-@keyframes dash{to{stroke-dashoffset:-14}}
-.p2p-cap{font-family:var(--font-mono);font-size:10.5px;color:var(--fg-faint);text-align:center;letter-spacing:.04em}
 .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;font:600 16px var(--font-display);border-radius:16px;border:1px solid transparent;padding:14px 20px;cursor:pointer;user-select:none;transition:transform var(--dur) var(--ease),filter var(--dur),background var(--dur)}
 .btn:active{transform:scale(.97)}
 .btn .ic{width:18px;height:18px}
 .btn-primary{background:var(--grad-brand);color:#03231A;box-shadow:0 6px 24px rgba(54,241,180,.22),inset 0 1px 0 rgba(255,255,255,.35)}
 .btn-primary:active{filter:brightness(.94)}
-.btn-xl{width:100%;padding:18px;font-size:17px;border-radius:18px}
+.btn-xl{width:100%;padding:clamp(12px,2.4vh,18px);font-size:17px;border-radius:18px}
 .btn-soft{background:var(--ink-800);color:var(--fg);border-color:var(--line-soft)}
 .btn-ghost{background:transparent;border-color:var(--line);color:var(--fg)}
 .btn[disabled]{opacity:.55;pointer-events:none}
@@ -79,9 +84,6 @@ button{font-family:inherit;color:inherit}
 .field-error{color:var(--red);font-size:13px}
 .shake{animation:shake .3s}
 @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-.assurances{list-style:none;display:flex;gap:8px}
-.assurances li{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;font-size:11.5px;color:var(--fg-dim);background:var(--ink-900);border:1px solid var(--line-soft);padding:9px 6px;border-radius:999px;white-space:nowrap}
-.assurances .ic{width:14px;height:14px}
 .back{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:none;border:none;cursor:pointer;color:var(--fg-dim);font-size:14px;padding:6px 8px 6px 0}
 .back .ic{width:16px;height:16px}
 .prep-title{font-size:24px;font-weight:700;letter-spacing:-.01em}
@@ -189,15 +191,20 @@ video.mirrored{transform:scaleX(-1)}
 @keyframes toastIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 @media (orientation:landscape) and (max-height:520px){
   .lobby{gap:12px;padding-top:calc(14px + var(--safe-t));width:min(560px,100%)}
-  .brand-mark{font-size:34px}.brand-tag{margin-top:4px;font-size:13px}.p2p-hero{display:none}
-  .btn-xl{padding:12px}.prep-title{font-size:19px}
+  #screen-home .lobby{gap:clamp(8px,2vh,14px);padding:calc(10px + var(--safe-t)) 22px calc(10px + var(--safe-b))}
+  #screen-home .join-row input{padding:11px 14px}
+  #screen-home .linklike{padding:2px;font-size:12px}
+  .brand-mark{font-size:clamp(28px,min(11vw,9vh),44px)}
+  .brand-tag{font-size:clamp(10px,2.2vh,13px)}
+  .btn-xl{padding:12px}
+  .prep-title{font-size:19px}
   .preview-card,.rings{width:auto;height:32vh;aspect-ratio:3/4}.preview-wrap{padding:4px 0}
   .ctl{width:46px;height:46px}.ctl .ic{width:19px;height:19px}.ctl-end{width:56px;height:48px}
   .controls{gap:9px;padding:8px 12px}.call-bottom{padding-bottom:calc(8px + var(--safe-b))}
-  .pip{width:76px}.sheet{max-height:94dvh}.assurances li{font-size:10.5px;padding:7px 4px}
+  .pip{width:76px}.sheet{max-height:94dvh}
 }
-@media (max-width:359px){.controls{gap:8px;padding:8px 10px}.ctl{width:48px;height:48px}.ctl-end{width:58px;height:50px}.assurances{flex-wrap:wrap}}
-@media (prefers-reduced-motion:reduce){.rings i,.brand-dot,.dot.ok,.dot.warn,.live-mini,.p2p-svg .flow,.unlock{animation:none}*{transition-duration:.01ms!important}}
+@media (max-width:359px){.controls{gap:8px;padding:8px 10px}.ctl{width:48px;height:48px}.ctl-end{width:58px;height:50px}}
+@media (prefers-reduced-motion:reduce){.rings i,.dot.ok,.dot.warn,.live-mini,.unlock{animation:none}*{transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
@@ -229,18 +236,9 @@ video.mirrored{transform:scaleX(-1)}
 <section class="screen screen-lobby" id="screen-home">
   <div class="lobby">
     <header class="brand">
-      <div class="brand-mark">DIRECT<span class="brand-dot" aria-hidden="true"></span></div>
-      <p class="brand-tag">The shortest line between two cameras.</p>
+      <div class="brand-mark">DIRECT</div>
+      <p class="brand-tag">nothing in between</p>
     </header>
-    <div class="p2p-hero" aria-hidden="true">
-      <svg class="p2p-svg" viewBox="0 0 320 72">
-        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#36F1B4"/><stop offset="1" stop-color="#4CC3FF"/></linearGradient></defs>
-        <rect x="18" y="14" width="34" height="44" rx="8" class="dev"/><circle cx="35" cy="24" r="3" fill="#36F1B4"/>
-        <rect x="268" y="14" width="34" height="44" rx="8" class="dev"/><circle cx="285" cy="24" r="3" fill="#4CC3FF"/>
-        <line x1="58" y1="36" x2="262" y2="36" stroke="url(#lg)" stroke-width="2" stroke-dasharray="5 9" class="flow"/>
-      </svg>
-      <p class="p2p-cap">your device ↔ their device · nothing in between</p>
-    </div>
     <button id="btn-create" class="btn btn-primary btn-xl"><svg class="ic"><use href="#i-video"/></svg><span>Create call</span></button>
     <div class="or"><span>or join with a link</span></div>
     <form id="form-join" class="join-row" autocomplete="off">
@@ -248,11 +246,6 @@ video.mirrored{transform:scaleX(-1)}
       <button class="btn btn-ghost" id="btn-join" type="submit">Join</button>
     </form>
     <p id="join-error" class="field-error" hidden></p>
-    <ul class="assurances">
-      <li><svg class="ic i-mint"><use href="#i-shield"/></svg>Encrypted P2P</li>
-      <li><svg class="ic i-cyan"><use href="#i-zap"/></svg>No accounts</li>
-      <li><svg class="ic i-amber"><use href="#i-eye-off"/></svg>Nothing stored</li>
-    </ul>
     <button class="linklike" id="btn-privacy-home">How DIRECT handles privacy</button>
   </div>
 </section>
