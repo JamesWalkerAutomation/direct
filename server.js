@@ -99,6 +99,8 @@ const hits = new Map();
 function rateOk(ip) { const now = Date.now(); let r = hits.get(ip); if (!r || now - r.t > 60000) { r = { t: now, n: 0 }; hits.set(ip, r); } return ++r.n <= 150; }
 const nickKey = n => 'name:' + n.toLowerCase();
 const readIndex = v => typeof v === 'string' ? v : v?.id || null;
+const cleanName = v => String(v || '').replace(/[\u0000-\u001f]/g, '').slice(0, 40);
+const validAvatar = a => !a || (/^data:image\/(png|jpeg|webp);base64,/.test(a) && a.length <= 200000);
 
 async function requireAuth(req, res, next) {
   try {
@@ -161,9 +163,12 @@ app.post('/api/register', async (req, res) => {
     const nick = String(req.body?.nickname || '').trim(), pass = String(req.body?.password || '');
     if (!NICK_RE.test(nick)) return fail(res, 'badNick');
     if (pass.length < 6) return fail(res, 'badPass');
+    const name = cleanName(req.body?.name);
+    const avatar = String(req.body?.avatar || '');
+    if (!validAvatar(avatar)) return fail(res, 'avatar');
     if (await KV.get(nickKey(nick))) return fail(res, 'nickTaken');
     const id = newId();
-    const user = { id, nickname: nick, pass: await hashPw(pass), name: '', avatar: '', createdAt: Date.now() };
+    const user = { id, nickname: nick, pass: await hashPw(pass), name, avatar, createdAt: Date.now() };
     await KV.set('user:' + id, user); await KV.set(nickKey(nick), { id, nickname: nick });
     const token = newToken(); await KV.set('sess:' + token, { userId: id, exp: Date.now() + SESSION_TTL });
     res.json({ token, user: pub(user) });
@@ -197,10 +202,10 @@ app.patch('/api/me', requireAuth, async (req, res) => {
       if (!(await verifyPw(String(b.currentPassword || ''), u.pass))) return fail(res, 'currentPass', 403);
       u.pass = await hashPw(String(b.password));
     }
-    if (b.name !== undefined) u.name = String(b.name).replace(/[\u0000-\u001f]/g, '').slice(0, 40);
+    if (b.name !== undefined) u.name = cleanName(b.name);
     if (b.avatar !== undefined) {
       const a = String(b.avatar || '');
-      if (a && (!/^data:image\/(png|jpeg|webp);base64,/.test(a) || a.length > 200000)) return fail(res, 'avatar');
+      if (!validAvatar(a)) return fail(res, 'avatar');
       u.avatar = a;
     }
     await KV.set('user:' + u.id, u); res.json({ user: pub(u) });
