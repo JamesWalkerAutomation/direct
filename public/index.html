@@ -10,8 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sixtyfour&display=swap" rel="stylesheet">
 <style>
-/* Noa Voren is used when present on the device; otherwise the loaded display face is the fallback. */
+/* Noa Voren is used for the tagline when present on the device; otherwise the loaded display face is the fallback. */
 @font-face{
   font-family:'Noa Voren';
   src:local('Noa Voren'),local('NoaVoren'),local('Noa Voren Regular');
@@ -26,6 +27,7 @@
   --grad-danger:linear-gradient(135deg,#FF5A5F,#E5303F);
   --font-display:'Space Grotesk',system-ui,Roboto,sans-serif;
   --font-brand:'Noa Voren','Space Grotesk',system-ui,Roboto,sans-serif;
+  --font-title:'Sixtyfour','Space Grotesk',system-ui,sans-serif;
   --font-mono:'IBM Plex Mono',ui-monospace,'Roboto Mono',monospace;
   --safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px);
   --dur:180ms;--ease:cubic-bezier(.2,.7,.3,1);
@@ -54,13 +56,28 @@ button{font-family:inherit;color:inherit}
 @keyframes screenIn{from{opacity:0}to{opacity:1}}
 .lobby{margin:auto;width:min(440px,100%);padding:calc(28px + var(--safe-t)) 22px calc(30px + var(--safe-b));display:flex;flex-direction:column;gap:18px}
 
-/* ---- Home: centered wordmark, stretched tagline, fits the viewport without scrolling ---- */
+/* ---- Home: centered wordmark, tagline stretched by letter-spacing, fits the viewport ---- */
 #screen-home{overflow:hidden}
 #screen-home .lobby{height:100%;justify-content:center;overflow:hidden;gap:clamp(12px,3vh,20px);padding:calc(14px + var(--safe-t)) 22px calc(14px + var(--safe-b))}
-.brand{display:grid;justify-items:center;width:max-content;margin-inline:auto}
-.brand-mark{font-family:var(--font-brand);font-size:clamp(34px,min(13vw,10vh),62px);font-weight:700;letter-spacing:.3em;padding-left:.3em;line-height:1;text-align:center;display:block}
-.brand-tag{font-family:var(--font-brand);width:100%;margin-top:clamp(6px,1.4vh,10px);color:var(--fg-dim);font-size:clamp(11px,2.4vh,15px);line-height:1.2;white-space:nowrap;text-align:justify;text-align-last:center}
+#screen-home .brand{margin-bottom:clamp(10px,2.6vh,24px)}
+.brand{display:grid;justify-items:center;width:max-content;max-width:100%;margin-inline:auto}
+.brand-mark{font-family:var(--font-title);font-optical-sizing:auto;font-weight:400;font-style:normal;font-variation-settings:"BLED" 0,"SCAN" 0;font-size:clamp(26px,min(10.5vw,8.5vh),54px);letter-spacing:.14em;padding-left:.14em;line-height:1;text-align:center;display:block;white-space:nowrap;max-width:100%}
+.brand-tag{font-family:var(--font-brand);width:100%;margin-top:clamp(8px,1.6vh,12px);color:var(--fg-dim);font-size:clamp(11px,2.4vh,15px);line-height:1.2;white-space:nowrap;text-align:center}
+#brand-tag-text{display:inline-block;white-space:nowrap}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* ---- Prep / waiting: everything fits the viewport without scrolling ---- */
+#screen-prep{overflow:hidden}
+#screen-prep .lobby{height:100%;margin:0 auto;justify-content:center;overflow:hidden;gap:clamp(8px,1.6vh,14px);padding:calc(10px + var(--safe-t)) 20px calc(10px + var(--safe-b))}
+#screen-prep .prep-title{font-size:clamp(18px,3vh,24px)}
+#screen-prep .prep-sub{font-size:clamp(12px,1.8vh,14px)}
+#screen-prep .preview-wrap{padding:clamp(2px,1vh,8px) 0}
+#screen-prep .mini-controls .ctl{width:clamp(42px,6vh,54px);height:clamp(42px,6vh,54px)}
+#screen-prep .invite{gap:clamp(6px,1.2vh,12px)}
+#screen-prep .invite-link{padding:clamp(8px,1.4vh,12px) 14px}
+#screen-prep .invite-hint{font-size:clamp(10px,1.6vh,12px)}
+#screen-prep .btn-xl{padding:clamp(11px,2vh,16px)}
+
 .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;font:600 16px var(--font-display);border-radius:16px;border:1px solid transparent;padding:14px 20px;cursor:pointer;user-select:none;transition:transform var(--dur) var(--ease),filter var(--dur),background var(--dur)}
 .btn:active{transform:scale(.97)}
 .btn .ic{width:18px;height:18px}
@@ -89,11 +106,11 @@ button{font-family:inherit;color:inherit}
 .prep-title{font-size:24px;font-weight:700;letter-spacing:-.01em}
 .prep-sub{color:var(--fg-dim);font-size:14px;line-height:1.55}
 .preview-wrap{position:relative;display:grid;place-items:center;padding:12px 0}
-.rings{position:absolute;width:min(300px,78vw);aspect-ratio:3/4;pointer-events:none}
+.rings{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:auto;height:clamp(150px,30vh,280px);aspect-ratio:3/4;pointer-events:none}
 .rings i{position:absolute;inset:0;border-radius:28px;border:1px solid rgba(54,241,180,.4);animation:ring 2.6s var(--ease) infinite}
 .rings i:nth-child(2){animation-delay:.85s}.rings i:nth-child(3){animation-delay:1.7s}
 @keyframes ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.22);opacity:0}}
-.preview-card{position:relative;width:min(300px,78vw);aspect-ratio:3/4;border-radius:24px;overflow:hidden;background:var(--ink-900);border:1px solid var(--line-soft);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.preview-card{position:relative;width:auto;height:clamp(150px,30vh,280px);aspect-ratio:3/4;border-radius:24px;overflow:hidden;background:var(--ink-900);border:1px solid var(--line-soft);box-shadow:0 20px 60px rgba(0,0,0,.5)}
 .preview-card video{width:100%;height:100%;object-fit:cover}
 video.mirrored{transform:scaleX(-1)}
 .preview-off{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:var(--ink-900);color:var(--fg-faint);font-size:13px;text-align:center;padding:0 20px}
@@ -194,11 +211,14 @@ video.mirrored{transform:scaleX(-1)}
   #screen-home .lobby{gap:clamp(8px,2vh,14px);padding:calc(10px + var(--safe-t)) 22px calc(10px + var(--safe-b))}
   #screen-home .join-row input{padding:11px 14px}
   #screen-home .linklike{padding:2px;font-size:12px}
-  .brand-mark{font-size:clamp(28px,min(11vw,9vh),44px)}
+  .brand-mark{font-size:clamp(24px,min(9vw,8vh),40px)}
   .brand-tag{font-size:clamp(10px,2.2vh,13px)}
   .btn-xl{padding:12px}
+  #screen-prep .lobby{gap:8px;padding:calc(8px + var(--safe-t)) 20px calc(8px + var(--safe-b))}
+  #screen-prep .prep-sub{display:none}
+  #screen-prep .preview-wrap{padding:2px 0}
   .prep-title{font-size:19px}
-  .preview-card,.rings{width:auto;height:32vh;aspect-ratio:3/4}.preview-wrap{padding:4px 0}
+  .preview-card,.rings{height:clamp(90px,24vh,150px)}
   .ctl{width:46px;height:46px}.ctl .ic{width:19px;height:19px}.ctl-end{width:56px;height:48px}
   .controls{gap:9px;padding:8px 12px}.call-bottom{padding-bottom:calc(8px + var(--safe-b))}
   .pip{width:76px}.sheet{max-height:94dvh}
@@ -237,7 +257,7 @@ video.mirrored{transform:scaleX(-1)}
   <div class="lobby">
     <header class="brand">
       <div class="brand-mark">DIRECT</div>
-      <p class="brand-tag">nothing in between</p>
+      <p class="brand-tag"><span id="brand-tag-text">nothing in between</span></p>
     </header>
     <button id="btn-create" class="btn btn-primary btn-xl"><svg class="ic"><use href="#i-video"/></svg><span>Create call</span></button>
     <div class="or"><span>or join with a link</span></div>
@@ -734,13 +754,33 @@ const sess={
 };
 const signaling=new Signaling();
 const screens={home:$('screen-home'),prep:$('screen-prep'),call:$('screen-call'),ended:$('screen-ended')};
-function showScreen(name){for(const[k,el]of Object.entries(screens))el.hidden=k!==name;}
+function showScreen(name){
+  for(const[k,el]of Object.entries(screens))el.hidden=k!==name;
+  if(name==='home')requestAnimationFrame(fitTagline);
+}
 function toast(text,kind='info'){
   const box=$('toasts');while(box.children.length>=3)box.firstChild.remove();
   const t=document.createElement('div');t.className='toast '+kind;t.textContent=text;box.append(t);
   setTimeout(()=>t.remove(),2800);
 }
 const setIcon=(btn,name)=>btn.querySelector('use')?.setAttribute('href','#i-'+name);
+/* Stretch the tagline to the wordmark width by increasing letter-spacing (not word justify). */
+function fitTagline(){
+  const mark=document.querySelector('.brand-mark');
+  const span=$('brand-tag-text');
+  if(!mark||!span)return;
+  const target=mark.getBoundingClientRect().width;
+  if(!target)return;
+  span.style.letterSpacing='0px';
+  span.style.marginRight='0px';
+  const natural=span.getBoundingClientRect().width;
+  const len=(span.textContent||'').length;
+  if(!natural||!len)return;
+  let extra=(target-natural)/len;
+  if(extra<0)extra=0;
+  span.style.letterSpacing=extra.toFixed(2)+'px';
+  span.style.marginRight=(-extra).toFixed(2)+'px';
+}
 function openLayer(sheet,scrim){
   closeLayer(true);S.layer={sheet,scrim};sheet.hidden=false;scrim.hidden=false;
   requestAnimationFrame(()=>{sheet.classList.add('show');scrim.classList.add('show');});poke(true);
@@ -1178,6 +1218,10 @@ function boot(){
   if(stored&&ID_RE.test(stored.id)&&stored.id===id)resumeBoot(stored);
   else if(ID_RE.test(id)){sess.clear();showJoinScreen(id);}
   else showScreen('home');
+  requestAnimationFrame(fitTagline);
+  if(document.fonts?.ready)document.fonts.ready.then(fitTagline);
+  window.addEventListener('resize',fitTagline);
+  window.addEventListener('load',fitTagline);
 }
 boot();
 </script>
