@@ -30,9 +30,8 @@ function fileKV(file) {
 }
 function supabaseKV(url, key) {
   const base = url.replace(/\/$/, '') + '/rest/v1/direct_kv';
-  // New Supabase keys (sb_secret_ / sb_publishable_) are NOT JWTs: they must travel
-  // on the `apikey` header only. Legacy anon/service_role keys are JWTs and also
-  // need `Authorization: Bearer`. A non-browser User-Agent is required for secret keys.
+  // New keys (sb_secret_/sb_publishable_) are not JWTs: apikey header only.
+  // Legacy anon/service_role keys are JWTs and also need Authorization: Bearer.
   const isNewKey = key.startsWith('sb_');
   const H = {
     apikey: key,
@@ -40,21 +39,45 @@ function supabaseKV(url, key) {
     'User-Agent': 'DIRECT-server/1.0',
     ...(isNewKey ? {} : { Authorization: 'Bearer ' + key })
   };
-  const describe = s => s === 401 || s === 403
-    ? 'Supabase rejected the key (' + s + '). Use a Secret key (sb_secret_...) or the legacy service_role key — not publishable/anon.'
-    : s === 404
-      ? 'Table direct_kv not found. Run the CREATE TABLE SQL from the README in the Supabase SQL editor.'
-      : 'Supabase error ' + s;
+  const readErr = async r => {
+    let body = ''; try { body = (await r.text()).slice(0, 500); } catch { /* ignore */ }
+    let code = ''; try { code = JSON.parse(body).code || ''; } catch { /* ignore */ }
+    return { status: r.status, code, body };
+  };
+  const explain = ({ status, code, body }) => {
+    if (code === '42501' || /permission denied for (table|relation)/i.test(body))
+      return 'Missing GRANT for service_role on public.direct_kv. Run in Supabase SQL editor: '
+        + 'grant select, insert, update, delete on table public.direct_kv to service_role;';
+    if (code === 'PGRST205' || status === 404)
+      return 'Table public.direct_kv not found (or Data API disabled). Create it: '
+        + 'create table if not exists public.direct_kv (k text primary key, v jsonb not null);';
+    if (status === 401)
+      return 'API key rejected. Use a Secret key (sb_secret_...) or legacy service_role key from '
+        + 'Settings -> API Keys, and make sure SUPABASE_URL points to the SAME project.';
+    if (/secret API key in browser/i.test(body))
+      return 'Supabase treated the request as a browser (User-Agent check).';
+    return 'Supabase error ' + status + (code ? ' [' + code + ']' : '') + ': ' + (body || '(empty body)');
+  };
   const req = async (m, q, b, x) => {
     const r = await fetch(base + (q || ''), { method: m, headers: { ...H, ...(x || {}) }, body: b ? JSON.stringify(b) : undefined });
-    if (!r.ok) throw new Error('kv ' + r.status);
+    if (!r.ok) { const e = explain(await readErr(r)); console.error('Supabase:', e); throw new Error('kv ' + r.status); }
     return r;
   };
   return {
     kind: 'supabase (' + (isNewKey ? 'new secret key' : 'legacy JWT key') + ')',
     async init() {
-      const r = await fetch(base + '?select=k&limit=1', { headers: H });
-      if (!r.ok) throw new Error(describe(r.status));
+      const probe = { k: '__direct_probe__', v: { t: Date.now() } };
+      const steps = [
+        ['read', () => fetch(base + '?select=k&limit=1', { headers: H })],
+        ['write', () => fetch(base, { method: 'POST', headers: { ...H, Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify(probe) })],
+        ['delete', () => fetch(base + '?k=eq.__direct_probe__', { method: 'DELETE', headers: H })]
+      ];
+      for (const [name, run] of steps) {
+        let r;
+        try { r = await run(); }
+        catch (err) { throw new Error('Cannot reach Supabase (' + name + '): ' + err.message + ' — check SUPABASE_URL.'); }
+        if (!r.ok) throw new Error(explain(await readErr(r)) + ' [step: ' + name + ']');
+      }
     },
     async get(k) { const j = await (await req('GET', '?k=eq.' + encodeURIComponent(k) + '&select=v')).json(); return j[0] ? j[0].v : null; },
     async set(k, v) { await req('POST', '', { k, v }, { Prefer: 'resolution=merge-duplicates,return=minimal' }); },
