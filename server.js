@@ -20,6 +20,7 @@ function fileKV(file) {
   let map = new Map(), t = null;
   const persist = () => { clearTimeout(t); t = setTimeout(async () => { try { await fs.promises.mkdir(path.dirname(file), { recursive: true }); const tmp = file + '.tmp'; await fs.promises.writeFile(tmp, JSON.stringify(Object.fromEntries(map))); await fs.promises.rename(tmp, file); } catch (e) { console.error('kv', e.message); } }, 150); };
   return {
+    kind: 'file',
     async init() { try { map = new Map(Object.entries(JSON.parse(await fs.promises.readFile(file, 'utf8')))); } catch { map = new Map(); } },
     async get(k) { return map.has(k) ? map.get(k) : null; },
     async set(k, v) { map.set(k, v); persist(); },
@@ -29,19 +30,41 @@ function fileKV(file) {
 }
 function supabaseKV(url, key) {
   const base = url.replace(/\/$/, '') + '/rest/v1/direct_kv';
-  const H = { apikey: key, Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' };
-  const req = async (m, q, b, x) => { const r = await fetch(base + (q || ''), { method: m, headers: { ...H, ...(x || {}) }, body: b ? JSON.stringify(b) : undefined }); if (!r.ok) throw new Error('kv ' + r.status); return r; };
+  // New Supabase keys (sb_secret_ / sb_publishable_) are NOT JWTs: they must travel
+  // on the `apikey` header only. Legacy anon/service_role keys are JWTs and also
+  // need `Authorization: Bearer`. A non-browser User-Agent is required for secret keys.
+  const isNewKey = key.startsWith('sb_');
+  const H = {
+    apikey: key,
+    'Content-Type': 'application/json',
+    'User-Agent': 'DIRECT-server/1.0',
+    ...(isNewKey ? {} : { Authorization: 'Bearer ' + key })
+  };
+  const describe = s => s === 401 || s === 403
+    ? 'Supabase rejected the key (' + s + '). Use a Secret key (sb_secret_...) or the legacy service_role key — not publishable/anon.'
+    : s === 404
+      ? 'Table direct_kv not found. Run the CREATE TABLE SQL from the README in the Supabase SQL editor.'
+      : 'Supabase error ' + s;
+  const req = async (m, q, b, x) => {
+    const r = await fetch(base + (q || ''), { method: m, headers: { ...H, ...(x || {}) }, body: b ? JSON.stringify(b) : undefined });
+    if (!r.ok) throw new Error('kv ' + r.status);
+    return r;
+  };
   return {
-    async init() { await req('GET', '?select=k&limit=1'); },
+    kind: 'supabase (' + (isNewKey ? 'new secret key' : 'legacy JWT key') + ')',
+    async init() {
+      const r = await fetch(base + '?select=k&limit=1', { headers: H });
+      if (!r.ok) throw new Error(describe(r.status));
+    },
     async get(k) { const j = await (await req('GET', '?k=eq.' + encodeURIComponent(k) + '&select=v')).json(); return j[0] ? j[0].v : null; },
     async set(k, v) { await req('POST', '', { k, v }, { Prefer: 'resolution=merge-duplicates,return=minimal' }); },
     async del(k) { await req('DELETE', '?k=eq.' + encodeURIComponent(k)); },
     async list(p) { const j = await (await req('GET', '?k=like.' + encodeURIComponent(p) + '*&select=v')).json(); return j.map(x => x.v); }
   };
 }
-const KV = (process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_KEY)
-  ? supabaseKV(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_KEY)
-  : fileKV(process.env.DATA_FILE || path.join(__dirname, 'data', 'direct.json'));
+const SB_URL = (process.env.SUPABASE_URL || '').trim();
+const SB_KEY = (process.env.SUPABASE_SERVICE_KEY || '').trim();
+const KV = (SB_URL && SB_KEY) ? supabaseKV(SB_URL, SB_KEY) : fileKV(process.env.DATA_FILE || path.join(__dirname, 'data', 'direct.json'));
 
 /* ---------------- helpers ---------------- */
 async function hashPw(pw) { const salt = crypto.randomBytes(16); const h = await scrypt(pw, salt, 64); return { salt: salt.toString('hex'), hash: h.toString('hex') }; }
@@ -391,6 +414,6 @@ const sweep = setInterval(() => {
   for (const [ip, rec] of hits) if (now - rec.t > 300000) hits.delete(ip);
 }, 60000);
 
-KV.init().then(() => server.listen(PORT, () => console.log(`DIRECT on :${PORT} · TURN ${process.env.TURN_URLS ? 'on' : 'off'}`)))
+KV.init().then(() => server.listen(PORT, () => console.log(`DIRECT on :${PORT} · store=${KV.kind} · TURN ${process.env.TURN_URLS ? 'on' : 'off'}`)))
   .catch(e => { console.error('Store init failed:', e.message); process.exit(1); });
 process.on('SIGINT', () => { clearInterval(hb); clearInterval(sweep); for (const ws of wss.clients) ws.terminate(); server.close(() => process.exit(0)); setTimeout(() => process.exit(0), 1500); });
