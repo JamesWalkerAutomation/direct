@@ -92,15 +92,16 @@ const KV = (SB_URL && SB_KEY) ? supabaseKV(SB_URL, SB_KEY) : fileKV(process.env.
 /* ---------------- helpers ---------------- */
 async function hashPw(pw) { const salt = crypto.randomBytes(16); const h = await scrypt(pw, salt, 64); return { salt: salt.toString('hex'), hash: h.toString('hex') }; }
 async function verifyPw(pw, rec) { try { const h = await scrypt(pw, Buffer.from(rec.salt, 'hex'), 64); return crypto.timingSafeEqual(h, Buffer.from(rec.hash, 'hex')); } catch { return false; } }
-const pub = u => ({ id: u.id, nickname: u.nickname, name: u.name || '', avatar: u.avatar || '' });
+const pub = u => ({ id: u.id, nickname: u.nickname, name: u.name || '', avatar: u.avatar || '', gender: u.gender || 'n' });
 const newId = () => crypto.randomBytes(9).toString('base64url');
 const newToken = () => crypto.randomBytes(24).toString('base64url');
 const hits = new Map();
 function rateOk(ip) { const now = Date.now(); let r = hits.get(ip); if (!r || now - r.t > 60000) { r = { t: now, n: 0 }; hits.set(ip, r); } return ++r.n <= 150; }
 const nickKey = n => 'name:' + n.toLowerCase();
 const readIndex = v => typeof v === 'string' ? v : v?.id || null;
-const cleanName = v => String(v || '').replace(/[\u0000-\u001f]/g, '').slice(0, 40);
+const cleanName = v => String(v || '').replace(/[\u0000-\u001f]/g, '').trim().slice(0, 40);
 const validAvatar = a => !a || (/^data:image\/(png|jpeg|webp);base64,/.test(a) && a.length <= 200000);
+const validGender = g => ['f', 'm', 'n'].includes(g);
 
 async function requireAuth(req, res, next) {
   try {
@@ -114,11 +115,12 @@ async function requireAuth(req, res, next) {
     req.user = u; req.token = tok; next();
   } catch { res.status(503).json({ error: 'storage' }); }
 }
+const contactsOf = uid => KV.get('contacts:' + uid).then(v => v || []);
 async function addContact(uid, peer) {
   if (!uid || !peer || uid === peer) return;
-  const list = (await KV.get('contacts:' + uid)) || [];
+  const list = await contactsOf(uid);
   if (list.some(c => c.id === peer)) return;
-  list.unshift({ id: peer, at: Date.now() });
+  list.unshift({ id: peer, at: Date.now(), alias: '', photo: '' });
   await KV.set('contacts:' + uid, list.slice(0, 300));
 }
 async function addHistory(uid, peer, entry) {
@@ -163,12 +165,14 @@ app.post('/api/register', async (req, res) => {
     const nick = String(req.body?.nickname || '').trim(), pass = String(req.body?.password || '');
     if (!NICK_RE.test(nick)) return fail(res, 'badNick');
     if (pass.length < 6) return fail(res, 'badPass');
+    const gender = String(req.body?.gender || '');
+    if (!validGender(gender)) return fail(res, 'gender');
     const name = cleanName(req.body?.name);
     const avatar = String(req.body?.avatar || '');
     if (!validAvatar(avatar)) return fail(res, 'avatar');
     if (await KV.get(nickKey(nick))) return fail(res, 'nickTaken');
     const id = newId();
-    const user = { id, nickname: nick, pass: await hashPw(pass), name, avatar, createdAt: Date.now() };
+    const user = { id, nickname: nick, pass: await hashPw(pass), name, avatar, gender, createdAt: Date.now() };
     await KV.set('user:' + id, user); await KV.set(nickKey(nick), { id, nickname: nick });
     const token = newToken(); await KV.set('sess:' + token, { userId: id, exp: Date.now() + SESSION_TTL });
     res.json({ token, user: pub(user) });
@@ -203,6 +207,7 @@ app.patch('/api/me', requireAuth, async (req, res) => {
       u.pass = await hashPw(String(b.password));
     }
     if (b.name !== undefined) u.name = cleanName(b.name);
+    if (b.gender !== undefined) { if (!validGender(b.gender)) return fail(res, 'gender'); u.gender = b.gender; }
     if (b.avatar !== undefined) {
       const a = String(b.avatar || '');
       if (!validAvatar(a)) return fail(res, 'avatar');
@@ -214,9 +219,12 @@ app.patch('/api/me', requireAuth, async (req, res) => {
 
 app.get('/api/contacts', requireAuth, async (req, res) => {
   try {
-    const list = (await KV.get('contacts:' + req.user.id)) || [];
+    const list = await contactsOf(req.user.id);
     const out = [];
-    for (const c of list) { const u = await KV.get('user:' + c.id); if (u) out.push({ user: pub(u), at: c.at }); }
+    for (const c of list) {
+      const u = await KV.get('user:' + c.id);
+      if (u) out.push({ user: pub(u), at: c.at, alias: c.alias || '', photo: c.photo || '' });
+    }
     res.json({ contacts: out });
   } catch { fail(res, 'storage', 503); }
 });
@@ -228,12 +236,28 @@ app.post('/api/contacts', requireAuth, async (req, res) => {
     if (!u) return fail(res, 'noUser', 404);
     if (u.id === req.user.id) return fail(res, 'self');
     await addContact(req.user.id, u.id);
-    res.json({ contact: { user: pub(u), at: Date.now() } });
+    res.json({ contact: { user: pub(u), at: Date.now(), alias: '', photo: '' } });
+  } catch { fail(res, 'storage', 503); }
+});
+app.patch('/api/contacts/:id', requireAuth, async (req, res) => {
+  try {
+    const list = await contactsOf(req.user.id);
+    const c = list.find(x => x.id === req.params.id);
+    if (!c) return fail(res, 'noUser', 404);
+    if (req.body?.name !== undefined) c.alias = cleanName(req.body.name);
+    if (req.body?.photo !== undefined) {
+      const p = String(req.body.photo || '');
+      if (!validAvatar(p)) return fail(res, 'avatar');
+      c.photo = p;
+    }
+    await KV.set('contacts:' + req.user.id, list);
+    const u = await KV.get('user:' + c.id);
+    res.json({ contact: { user: pub(u), at: c.at, alias: c.alias || '', photo: c.photo || '' } });
   } catch { fail(res, 'storage', 503); }
 });
 app.delete('/api/contacts/:id', requireAuth, async (req, res) => {
   try {
-    const list = ((await KV.get('contacts:' + req.user.id)) || []).filter(c => c.id !== req.params.id);
+    const list = (await contactsOf(req.user.id)).filter(c => c.id !== req.params.id);
     await KV.set('contacts:' + req.user.id, list); res.json({ ok: true });
   } catch { fail(res, 'storage', 503); }
 });
@@ -242,7 +266,7 @@ app.get('/api/search', requireAuth, async (req, res) => {
     const q = String(req.query.q || '').trim().toLowerCase();
     if (q.length < 2) return res.json({ users: [] });
     const idx = await KV.list('name:');
-    const mine = new Set(((await KV.get('contacts:' + req.user.id)) || []).map(c => c.id));
+    const mine = new Map((await contactsOf(req.user.id)).map(c => [c.id, c]));
     const out = [];
     for (const e of idx) {
       if (out.length >= 20) break;
@@ -251,7 +275,8 @@ app.get('/api/search', requireAuth, async (req, res) => {
       if (!nick) { const u = await KV.get('user:' + id); if (!u) continue; nick = u.nickname; }
       if (id === req.user.id || !nick.toLowerCase().includes(q)) continue;
       const u = await KV.get('user:' + id); if (!u) continue;
-      out.push({ ...pub(u), saved: mine.has(id) });
+      const c = mine.get(id);
+      out.push({ ...pub(u), saved: mine.has(id), alias: c?.alias || '', photo: c?.photo || '' });
     }
     res.json({ users: out });
   } catch { fail(res, 'storage', 503); }
