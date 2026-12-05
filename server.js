@@ -6,7 +6,6 @@ import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { WebSocketServer, WebSocket } from 'ws';
-
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = parseInt(process.env.PORT ?? '3000', 10);
 const ID_RE = /^[A-Za-z0-9_-]{8,24}$/;
@@ -14,85 +13,83 @@ const NICK_RE = /^[\p{L}\p{N}_.-]{3,24}$/u;
 const GRACE_MS = 30_000, WAIT_TTL_MS = 15 * 60_000, RING_MS = 45_000;
 const SESSION_TTL = 30 * 24 * 3600 * 1000;
 const scrypt = promisify(crypto.scrypt);
-
 /* ---------------- storage ---------------- */
 function fileKV(file) {
-  let map = new Map(), t = null;
-  const persist = () => { clearTimeout(t); t = setTimeout(async () => { try { await fs.promises.mkdir(path.dirname(file), { recursive: true }); const tmp = file + '.tmp'; await fs.promises.writeFile(tmp, JSON.stringify(Object.fromEntries(map))); await fs.promises.rename(tmp, file); } catch (e) { console.error('kv', e.message); } }, 150); };
-  return {
-    kind: 'file',
-    async init() { try { map = new Map(Object.entries(JSON.parse(await fs.promises.readFile(file, 'utf8')))); } catch { map = new Map(); } },
-    async get(k) { return map.has(k) ? map.get(k) : null; },
-    async set(k, v) { map.set(k, v); persist(); },
-    async del(k) { map.delete(k); persist(); },
-    async list(p) { const out = []; for (const [k, v] of map) if (k.startsWith(p)) out.push(v); return out; }
-  };
+let map = new Map(), t = null;
+const persist = () => { clearTimeout(t); t = setTimeout(async () => { try { await fs.promises.mkdir(path.dirname(file), { recursive: true }); const tmp = file + '.tmp'; await fs.promises.writeFile(tmp, JSON.stringify(Object.fromEntries(map))); await fs.promises.rename(tmp, file); } catch (e) { console.error('kv', e.message); } }, 150); };
+return {
+kind: 'file',
+async init() { try { map = new Map(Object.entries(JSON.parse(await fs.promises.readFile(file, 'utf8')))); } catch { map = new Map(); } },
+async get(k) { return map.has(k) ? map.get(k) : null; },
+async set(k, v) { map.set(k, v); persist(); },
+async del(k) { map.delete(k); persist(); },
+async list(p) { const out = []; for (const [k, v] of map) if (k.startsWith(p)) out.push(v); return out; }
+};
 }
 function supabaseKV(url, key) {
-  const base = url.replace(/\/$/, '') + '/rest/v1/direct_kv';
-  // New keys (sb_secret_/sb_publishable_) are not JWTs: apikey header only.
-  // Legacy anon/service_role keys are JWTs and also need Authorization: Bearer.
-  const isNewKey = key.startsWith('sb_');
-  const H = {
-    apikey: key,
-    'Content-Type': 'application/json',
-    'User-Agent': 'DIRECT-server/1.0',
-    ...(isNewKey ? {} : { Authorization: 'Bearer ' + key })
-  };
-  const readErr = async r => {
-    let body = ''; try { body = (await r.text()).slice(0, 500); } catch { /* ignore */ }
-    let code = ''; try { code = JSON.parse(body).code || ''; } catch { /* ignore */ }
-    return { status: r.status, code, body };
-  };
-  const explain = ({ status, code, body }) => {
-    if (code === '42501' || /permission denied for (table|relation)/i.test(body))
-      return 'Missing GRANT for service_role on public.direct_kv. Run in Supabase SQL editor: '
-        + 'grant select, insert, update, delete on table public.direct_kv to service_role;';
-    if (code === 'PGRST205' || status === 404)
-      return 'Table public.direct_kv not found (or Data API disabled). Create it: '
-        + 'create table if not exists public.direct_kv (k text primary key, v jsonb not null);';
-    if (status === 401)
-      return 'API key rejected. Use a Secret key (sb_secret_...) or legacy service_role key from '
-        + 'Settings -> API Keys, and make sure SUPABASE_URL points to the SAME project.';
-    if (/secret API key in browser/i.test(body))
-      return 'Supabase treated the request as a browser (User-Agent check).';
-    return 'Supabase error ' + status + (code ? ' [' + code + ']' : '') + ': ' + (body || '(empty body)');
-  };
-  const req = async (m, q, b, x) => {
-    const r = await fetch(base + (q || ''), { method: m, headers: { ...H, ...(x || {}) }, body: b ? JSON.stringify(b) : undefined });
-    if (!r.ok) { const e = explain(await readErr(r)); console.error('Supabase:', e); throw new Error('kv ' + r.status); }
-    return r;
-  };
-  return {
-    kind: 'supabase (' + (isNewKey ? 'new secret key' : 'legacy JWT key') + ')',
-    async init() {
-      const probe = { k: '__direct_probe__', v: { t: Date.now() } };
-      const steps = [
-        ['read', () => fetch(base + '?select=k&limit=1', { headers: H })],
-        ['write', () => fetch(base, { method: 'POST', headers: { ...H, Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify(probe) })],
-        ['delete', () => fetch(base + '?k=eq.__direct_probe__', { method: 'DELETE', headers: H })]
-      ];
-      for (const [name, run] of steps) {
-        let r;
-        try { r = await run(); }
-        catch (err) { throw new Error('Cannot reach Supabase (' + name + '): ' + err.message + ' — check SUPABASE_URL.'); }
-        if (!r.ok) throw new Error(explain(await readErr(r)) + ' [step: ' + name + ']');
-      }
-    },
-    async get(k) { const j = await (await req('GET', '?k=eq.' + encodeURIComponent(k) + '&select=v')).json(); return j[0] ? j[0].v : null; },
-    async set(k, v) { await req('POST', '', { k, v }, { Prefer: 'resolution=merge-duplicates,return=minimal' }); },
-    async del(k) { await req('DELETE', '?k=eq.' + encodeURIComponent(k)); },
-    async list(p) { const j = await (await req('GET', '?k=like.' + encodeURIComponent(p) + '*&select=v')).json(); return j.map(x => x.v); }
-  };
+const base = url.replace(/\/$/, '') + '/rest/v1/direct_kv';
+// New keys (sb_secret_/sb_publishable_) are not JWTs: apikey header only.
+// Legacy anon/service_role keys are JWTs and also need Authorization: Bearer.
+const isNewKey = key.startsWith('sb_');
+const H = {
+apikey: key,
+'Content-Type': 'application/json',
+'User-Agent': 'DIRECT-server/1.0',
+...(isNewKey ? {} : { Authorization: 'Bearer ' + key })
+};
+const readErr = async r => {
+let body = ''; try { body = (await r.text()).slice(0, 500); } catch { /* ignore */ }
+let code = ''; try { code = JSON.parse(body).code || ''; } catch { /* ignore */ }
+return { status: r.status, code, body };
+};
+const explain = ({ status, code, body }) => {
+if (code === '42501' || /permission denied for (table|relation)/i.test(body))
+return 'Missing GRANT for service_role on public.direct_kv. Run in Supabase SQL editor: '
++ 'grant select, insert, update, delete on table public.direct_kv to service_role;';
+if (code === 'PGRST205' || status === 404)
+return 'Table public.direct_kv not found (or Data API disabled). Create it: '
++ 'create table if not exists public.direct_kv (k text primary key, v jsonb not null);';
+if (status === 401)
+return 'API key rejected. Use a Secret key (sb_secret_...) or legacy service_role key from '
++ 'Settings -> API Keys, and make sure SUPABASE_URL points to the SAME project.';
+if (/secret API key in browser/i.test(body))
+return 'Supabase treated the request as a browser (User-Agent check).';
+return 'Supabase error ' + status + (code ? ' [' + code + ']' : '') + ': ' + (body || '(empty body)');
+};
+const req = async (m, q, b, x) => {
+const r = await fetch(base + (q || ''), { method: m, headers: { ...H, ...(x || {}) }, body: b ? JSON.stringify(b) : undefined });
+if (!r.ok) { const e = explain(await readErr(r)); console.error('Supabase:', e); throw new Error('kv ' + r.status); }
+return r;
+};
+return {
+kind: 'supabase (' + (isNewKey ? 'new secret key' : 'legacy JWT key') + ')',
+async init() {
+const probe = { k: '__direct_probe__', v: { t: Date.now() } };
+const steps = [
+['read', () => fetch(base + '?select=k&limit=1', { headers: H })],
+['write', () => fetch(base, { method: 'POST', headers: { ...H, Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify(probe) })],
+['delete', () => fetch(base + '?k=eq.__direct_probe__', { method: 'DELETE', headers: H })]
+];
+for (const [name, run] of steps) {
+let r;
+try { r = await run(); }
+catch (err) { throw new Error('Cannot reach Supabase (' + name + '): ' + err.message + ' — check SUPABASE_URL.'); }
+if (!r.ok) throw new Error(explain(await readErr(r)) + ' [step: ' + name + ']');
+}
+},
+async get(k) { const j = await (await req('GET', '?k=eq.' + encodeURIComponent(k) + '&select=v')).json(); return j[0] ? j[0].v : null; },
+async set(k, v) { await req('POST', '', { k, v }, { Prefer: 'resolution=merge-duplicates,return=minimal' }); },
+async del(k) { await req('DELETE', '?k=eq.' + encodeURIComponent(k)); },
+async list(p) { const j = await (await req('GET', '?k=like.' + encodeURIComponent(p) + '*&select=v')).json(); return j.map(x => x.v); }
+};
 }
 const SB_URL = (process.env.SUPABASE_URL || '').trim();
 const SB_KEY = (process.env.SUPABASE_SERVICE_KEY || '').trim();
 const KV = (SB_URL && SB_KEY) ? supabaseKV(SB_URL, SB_KEY) : fileKV(process.env.DATA_FILE || path.join(__dirname, 'data', 'direct.json'));
-
 /* ---------------- helpers ---------------- */
 async function hashPw(pw) { const salt = crypto.randomBytes(16); const h = await scrypt(pw, salt, 64); return { salt: salt.toString('hex'), hash: h.toString('hex') }; }
 async function verifyPw(pw, rec) { try { const h = await scrypt(pw, Buffer.from(rec.salt, 'hex'), 64); return crypto.timingSafeEqual(h, Buffer.from(rec.hash, 'hex')); } catch { return false; } }
-const pub = u => ({ id: u.id, nickname: u.nickname, name: u.name || '', avatar: u.avatar || '', gender: u.gender || 'n' });
+const pub = u => ({ id: u.id, nickname: u.nickname, name: u.name || '', avatar: safeAvatar(u.avatar), gender: u.gender || 'n' });
 const newId = () => crypto.randomBytes(9).toString('base64url');
 const newToken = () => crypto.randomBytes(24).toString('base64url');
 const hits = new Map();
@@ -100,224 +97,221 @@ function rateOk(ip) { const now = Date.now(); let r = hits.get(ip); if (!r || no
 const nickKey = n => 'name:' + n.toLowerCase();
 const readIndex = v => typeof v === 'string' ? v : v?.id || null;
 const cleanName = v => String(v || '').replace(/[\u0000-\u001f]/g, '').trim().slice(0, 40);
-const validAvatar = a => !a || (/^data:image\/(png|jpeg|webp);base64,/.test(a) && a.length <= 200000);
+// Only a pure base64 data URL is allowed: quotes, spaces and angle brackets can never
+// reach the client, where avatars are interpolated into innerHTML.
+const AVATAR_RE = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/;
+const AVATAR_MAX = 200000;
+const validAvatar = a => !a || (AVATAR_RE.test(a) && a.length <= AVATAR_MAX);
+// Output guard: neutralises anything stored before the strict validation existed.
+const safeAvatar = a => (typeof a === 'string' && a.length <= AVATAR_MAX && AVATAR_RE.test(a)) ? a : '';
 const validGender = g => ['f', 'm', 'n'].includes(g);
-
 async function requireAuth(req, res, next) {
-  try {
-    const h = req.headers.authorization || '';
-    const tok = h.startsWith('Bearer ') ? h.slice(7) : '';
-    if (!tok) return res.status(401).json({ error: 'unauthorized' });
-    const s = await KV.get('sess:' + tok);
-    if (!s || s.exp < Date.now()) return res.status(401).json({ error: 'unauthorized' });
-    const u = await KV.get('user:' + s.userId);
-    if (!u) return res.status(401).json({ error: 'unauthorized' });
-    req.user = u; req.token = tok; next();
-  } catch { res.status(503).json({ error: 'storage' }); }
+try {
+const h = req.headers.authorization || '';
+const tok = h.startsWith('Bearer ') ? h.slice(7) : '';
+if (!tok) return res.status(401).json({ error: 'unauthorized' });
+const s = await KV.get('sess:' + tok);
+if (!s || s.exp < Date.now()) return res.status(401).json({ error: 'unauthorized' });
+const u = await KV.get('user:' + s.userId);
+if (!u) return res.status(401).json({ error: 'unauthorized' });
+req.user = u; req.token = tok; next();
+} catch { res.status(503).json({ error: 'storage' }); }
 }
 const contactsOf = uid => KV.get('contacts:' + uid).then(v => v || []);
 async function addContact(uid, peer) {
-  if (!uid || !peer || uid === peer) return;
-  const list = await contactsOf(uid);
-  if (list.some(c => c.id === peer)) return;
-  list.unshift({ id: peer, at: Date.now(), alias: '', photo: '' });
-  await KV.set('contacts:' + uid, list.slice(0, 300));
+if (!uid || !peer || uid === peer) return;
+const list = await contactsOf(uid);
+if (list.some(c => c.id === peer)) return;
+list.unshift({ id: peer, at: Date.now(), alias: '', photo: '' });
+await KV.set('contacts:' + uid, list.slice(0, 300));
 }
 async function addHistory(uid, peer, entry) {
-  if (!uid || !peer || uid === peer) return;
-  const k = 'hist:' + uid + ':' + peer;
-  const list = (await KV.get(k)) || [];
-  list.unshift({ at: Date.now(), ...entry });
-  await KV.set(k, list.slice(0, 50));
+if (!uid || !peer || uid === peer) return;
+const k = 'hist:' + uid + ':' + peer;
+const list = (await KV.get(k)) || [];
+list.unshift({ at: Date.now(), ...entry });
+await KV.set(k, list.slice(0, 50));
 }
 const touchSeen = uid => { if (uid) KV.set('seen:' + uid, Date.now()).catch(() => {}); };
 async function presenceOf(uid) {
-  const set = online.get(uid);
-  const on = !!set && [...set].some(w => w.readyState === WebSocket.OPEN);
-  return { online: on, lastSeen: (await KV.get('seen:' + uid)) || null };
+const set = online.get(uid);
+const on = !!set && [...set].some(w => w.readyState === WebSocket.OPEN);
+return { online: on, lastSeen: (await KV.get('seen:' + uid)) || null };
 }
-
 function buildIceServers(label = '') {
-  const stun = (process.env.STUN_URLS ?? 'stun:stun.l.google.com:19302,stun:stun1.l.google.com:19302').split(',').map(s => s.trim()).filter(Boolean);
-  const servers = []; if (stun.length) servers.push({ urls: stun });
-  const turnUrls = (process.env.TURN_URLS ?? '').split(',').map(s => s.trim()).filter(Boolean);
-  const secret = process.env.TURN_SECRET, user = process.env.TURN_USERNAME, pass = process.env.TURN_PASSWORD;
-  if (turnUrls.length && secret) {
-    const ttl = Math.max(60, parseInt(process.env.TURN_TTL_SECONDS ?? '3600', 10) || 3600);
-    const username = `${Math.floor(Date.now() / 1000) + ttl}${label ? ':' + label : ''}`;
-    servers.push({ urls: turnUrls, username, credential: crypto.createHmac('sha1', secret).update(username).digest('base64') });
-  } else if (turnUrls.length && user && pass) servers.push({ urls: turnUrls, username: user, credential: pass });
-  return servers;
+const stun = (process.env.STUN_URLS ?? 'stun:stun.l.google.com:19302,stun:stun1.l.google.com:19302').split(',').map(s => s.trim()).filter(Boolean);
+const servers = []; if (stun.length) servers.push({ urls: stun });
+const turnUrls = (process.env.TURN_URLS ?? '').split(',').map(s => s.trim()).filter(Boolean);
+const secret = process.env.TURN_SECRET, user = process.env.TURN_USERNAME, pass = process.env.TURN_PASSWORD;
+if (turnUrls.length && secret) {
+const ttl = Math.max(60, parseInt(process.env.TURN_TTL_SECONDS ?? '3600', 10) || 3600);
+const username = `${Math.floor(Date.now() / 1000) + ttl}${label ? ':' + label : ''}`;
+servers.push({ urls: turnUrls, username, credential: crypto.createHmac('sha1', secret).update(username).digest('base64') });
+} else if (turnUrls.length && user && pass) servers.push({ urls: turnUrls, username: user, credential: pass });
+return servers;
 }
-
 /* ---------------- HTTP API ---------------- */
 const app = express();
 app.disable('x-powered-by');
 app.use((req, res, next) => {
-  res.setHeader('X-Content-Type-Options', 'nosniff');
-  res.setHeader('Referrer-Policy', 'no-referrer');
-  res.setHeader('Permissions-Policy', 'camera=(self), microphone=(self), display-capture=()');
-  res.setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; connect-src 'self' ws: wss:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'");
-  next();
+res.setHeader('X-Content-Type-Options', 'nosniff');
+res.setHeader('Referrer-Policy', 'no-referrer');
+res.setHeader('Permissions-Policy', 'camera=(self), microphone=(self), display-capture=()');
+res.setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; connect-src 'self' ws: wss:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'");
+next();
 });
 app.get('/healthz', (_q, r) => r.type('text').send('ok'));
 app.use('/api', express.json({ limit: '300kb' }));
 const ipOf = r => r.headers['x-forwarded-for']?.split(',')[0].trim() || r.socket.remoteAddress;
 const fail = (r, code, st = 400) => r.status(st).json({ error: code });
-
 app.post('/api/register', async (req, res) => {
-  try {
-    if (!rateOk(ipOf(req))) return fail(res, 'rate', 429);
-    const nick = String(req.body?.nickname || '').trim(), pass = String(req.body?.password || '');
-    if (!NICK_RE.test(nick)) return fail(res, 'badNick');
-    if (pass.length < 6) return fail(res, 'badPass');
-    const gender = String(req.body?.gender || '');
-    if (!validGender(gender)) return fail(res, 'gender');
-    const name = cleanName(req.body?.name);
-    const avatar = String(req.body?.avatar || '');
-    if (!validAvatar(avatar)) return fail(res, 'avatar');
-    if (await KV.get(nickKey(nick))) return fail(res, 'nickTaken');
-    const id = newId();
-    const user = { id, nickname: nick, pass: await hashPw(pass), name, avatar, gender, createdAt: Date.now() };
-    await KV.set('user:' + id, user); await KV.set(nickKey(nick), { id, nickname: nick });
-    const token = newToken(); await KV.set('sess:' + token, { userId: id, exp: Date.now() + SESSION_TTL });
-    touchSeen(id);
-    res.json({ token, user: pub(user) });
-  } catch { fail(res, 'storage', 503); }
+try {
+if (!rateOk(ipOf(req))) return fail(res, 'rate', 429);
+const nick = String(req.body?.nickname || '').trim(), pass = String(req.body?.password || '');
+if (!NICK_RE.test(nick)) return fail(res, 'badNick');
+if (pass.length < 6) return fail(res, 'badPass');
+const gender = String(req.body?.gender || '');
+if (!validGender(gender)) return fail(res, 'gender');
+const name = cleanName(req.body?.name);
+const avatar = String(req.body?.avatar || '');
+if (!validAvatar(avatar)) return fail(res, 'avatar');
+if (await KV.get(nickKey(nick))) return fail(res, 'nickTaken');
+const id = newId();
+const user = { id, nickname: nick, pass: await hashPw(pass), name, avatar, gender, createdAt: Date.now() };
+await KV.set('user:' + id, user); await KV.set(nickKey(nick), { id, nickname: nick });
+const token = newToken(); await KV.set('sess:' + token, { userId: id, exp: Date.now() + SESSION_TTL });
+touchSeen(id);
+res.json({ token, user: pub(user) });
+} catch { fail(res, 'storage', 503); }
 });
 app.post('/api/login', async (req, res) => {
-  try {
-    if (!rateOk(ipOf(req))) return fail(res, 'rate', 429);
-    const nick = String(req.body?.nickname || '').trim(), pass = String(req.body?.password || '');
-    const id = readIndex(await KV.get(nickKey(nick)));
-    const u = id ? await KV.get('user:' + id) : null;
-    if (!u || !(await verifyPw(pass, u.pass))) return fail(res, 'badLogin', 401);
-    const token = newToken(); await KV.set('sess:' + token, { userId: u.id, exp: Date.now() + SESSION_TTL });
-    touchSeen(u.id);
-    res.json({ token, user: pub(u) });
-  } catch { fail(res, 'storage', 503); }
+try {
+if (!rateOk(ipOf(req))) return fail(res, 'rate', 429);
+const nick = String(req.body?.nickname || '').trim(), pass = String(req.body?.password || '');
+const id = readIndex(await KV.get(nickKey(nick)));
+const u = id ? await KV.get('user:' + id) : null;
+if (!u || !(await verifyPw(pass, u.pass))) return fail(res, 'badLogin', 401);
+const token = newToken(); await KV.set('sess:' + token, { userId: u.id, exp: Date.now() + SESSION_TTL });
+touchSeen(u.id);
+res.json({ token, user: pub(u) });
+} catch { fail(res, 'storage', 503); }
 });
 app.post('/api/logout', requireAuth, async (req, res) => {
-  try { await KV.del('sess:' + req.token); touchSeen(req.user.id); res.json({ ok: true }); } catch { fail(res, 'storage', 503); }
+try { await KV.del('sess:' + req.token); touchSeen(req.user.id); res.json({ ok: true }); } catch { fail(res, 'storage', 503); }
 });
 app.get('/api/me', requireAuth, (req, res) => res.json({ user: pub(req.user) }));
 app.patch('/api/me', requireAuth, async (req, res) => {
-  try {
-    const u = req.user, b = req.body || {};
-    if (b.nickname !== undefined) {
-      const nick = String(b.nickname).trim();
-      if (!NICK_RE.test(nick)) return fail(res, 'badNick');
-      const nk = nickKey(nick), ok = nickKey(u.nickname);
-      if (nk !== ok) { if (await KV.get(nk)) return fail(res, 'nickTaken'); await KV.del(ok); }
-      u.nickname = nick; await KV.set(nk, { id: u.id, nickname: nick });
-    }
-    if (b.password) {
-      if (String(b.password).length < 6) return fail(res, 'badPass');
-      if (!(await verifyPw(String(b.currentPassword || ''), u.pass))) return fail(res, 'currentPass', 403);
-      u.pass = await hashPw(String(b.password));
-    }
-    if (b.name !== undefined) u.name = cleanName(b.name);
-    if (b.gender !== undefined) { if (!validGender(b.gender)) return fail(res, 'gender'); u.gender = b.gender; }
-    if (b.avatar !== undefined) {
-      const a = String(b.avatar || '');
-      if (!validAvatar(a)) return fail(res, 'avatar');
-      u.avatar = a;
-    }
-    await KV.set('user:' + u.id, u); res.json({ user: pub(u) });
-  } catch { fail(res, 'storage', 503); }
+try {
+const u = req.user, b = req.body || {};
+if (b.nickname !== undefined) {
+const nick = String(b.nickname).trim();
+if (!NICK_RE.test(nick)) return fail(res, 'badNick');
+const nk = nickKey(nick), ok = nickKey(u.nickname);
+if (nk !== ok) { if (await KV.get(nk)) return fail(res, 'nickTaken'); await KV.del(ok); }
+u.nickname = nick; await KV.set(nk, { id: u.id, nickname: nick });
+}
+if (b.password) {
+if (String(b.password).length < 6) return fail(res, 'badPass');
+if (!(await verifyPw(String(b.currentPassword || ''), u.pass))) return fail(res, 'currentPass', 403);
+u.pass = await hashPw(String(b.password));
+}
+if (b.name !== undefined) u.name = cleanName(b.name);
+if (b.gender !== undefined) { if (!validGender(b.gender)) return fail(res, 'gender'); u.gender = b.gender; }
+if (b.avatar !== undefined) {
+const a = String(b.avatar || '');
+if (!validAvatar(a)) return fail(res, 'avatar');
+u.avatar = a;
+}
+await KV.set('user:' + u.id, u); res.json({ user: pub(u) });
+} catch { fail(res, 'storage', 503); }
 });
-
 app.get('/api/stats', requireAuth, async (req, res) => {
-  try {
-    const uid = req.user.id;
-    const lists = await KV.list('hist:' + uid + ':');
-    let calls = 0, ms = 0;
-    for (const l of lists) for (const e of (l || [])) { calls++; if (e.status === 'completed') ms += e.duration || 0; }
-    res.json({ contacts: (await contactsOf(uid)).length, calls, ms, since: req.user.createdAt || null });
-  } catch { fail(res, 'storage', 503); }
+try {
+const uid = req.user.id;
+const lists = await KV.list('hist:' + uid + ':');
+let calls = 0, ms = 0;
+for (const l of lists) for (const e of (l || [])) { calls++; if (e.status === 'completed') ms += e.duration || 0; }
+res.json({ contacts: (await contactsOf(uid)).length, calls, ms, since: req.user.createdAt || null });
+} catch { fail(res, 'storage', 503); }
 });
-
 app.post('/api/presence', requireAuth, async (req, res) => {
-  try {
-    const ids = Array.isArray(req.body?.ids) ? req.body.ids.slice(0, 60) : [];
-    const out = {};
-    for (const id of ids) if (typeof id === 'string' && ID_RE.test(id)) out[id] = await presenceOf(id);
-    res.json({ presence: out });
-  } catch { fail(res, 'storage', 503); }
+try {
+const ids = Array.isArray(req.body?.ids) ? req.body.ids.slice(0, 60) : [];
+const out = {};
+for (const id of ids) if (typeof id === 'string' && ID_RE.test(id)) out[id] = await presenceOf(id);
+res.json({ presence: out });
+} catch { fail(res, 'storage', 503); }
 });
-
 app.get('/api/contacts', requireAuth, async (req, res) => {
-  try {
-    const list = await contactsOf(req.user.id);
-    const out = [];
-    for (const c of list) {
-      const u = await KV.get('user:' + c.id);
-      if (u) out.push({ user: pub(u), at: c.at, alias: c.alias || '', photo: c.photo || '', presence: await presenceOf(u.id) });
-    }
-    res.json({ contacts: out });
-  } catch { fail(res, 'storage', 503); }
+try {
+const list = await contactsOf(req.user.id);
+const out = [];
+for (const c of list) {
+const u = await KV.get('user:' + c.id);
+if (u) out.push({ user: pub(u), at: c.at, alias: c.alias || '', photo: safeAvatar(c.photo), presence: await presenceOf(u.id) });
+}
+res.json({ contacts: out });
+} catch { fail(res, 'storage', 503); }
 });
 app.post('/api/contacts', requireAuth, async (req, res) => {
-  try {
-    const nick = String(req.body?.nickname || '').trim();
-    const id = readIndex(await KV.get(nickKey(nick)));
-    const u = id ? await KV.get('user:' + id) : null;
-    if (!u) return fail(res, 'noUser', 404);
-    if (u.id === req.user.id) return fail(res, 'self');
-    await addContact(req.user.id, u.id);
-    res.json({ contact: { user: pub(u), at: Date.now(), alias: '', photo: '', presence: await presenceOf(u.id) } });
-  } catch { fail(res, 'storage', 503); }
+try {
+const nick = String(req.body?.nickname || '').trim();
+const id = readIndex(await KV.get(nickKey(nick)));
+const u = id ? await KV.get('user:' + id) : null;
+if (!u) return fail(res, 'noUser', 404);
+if (u.id === req.user.id) return fail(res, 'self');
+await addContact(req.user.id, u.id);
+res.json({ contact: { user: pub(u), at: Date.now(), alias: '', photo: '', presence: await presenceOf(u.id) } });
+} catch { fail(res, 'storage', 503); }
 });
 app.patch('/api/contacts/:id', requireAuth, async (req, res) => {
-  try {
-    const list = await contactsOf(req.user.id);
-    const c = list.find(x => x.id === req.params.id);
-    if (!c) return fail(res, 'noUser', 404);
-    if (req.body?.name !== undefined) c.alias = cleanName(req.body.name);
-    if (req.body?.photo !== undefined) {
-      const p = String(req.body.photo || '');
-      if (!validAvatar(p)) return fail(res, 'avatar');
-      c.photo = p;
-    }
-    await KV.set('contacts:' + req.user.id, list);
-    const u = await KV.get('user:' + c.id);
-    res.json({ contact: { user: pub(u), at: c.at, alias: c.alias || '', photo: c.photo || '', presence: await presenceOf(u.id) } });
-  } catch { fail(res, 'storage', 503); }
+try {
+const list = await contactsOf(req.user.id);
+const c = list.find(x => x.id === req.params.id);
+if (!c) return fail(res, 'noUser', 404);
+if (req.body?.name !== undefined) c.alias = cleanName(req.body.name);
+if (req.body?.photo !== undefined) {
+const p = String(req.body.photo || '');
+if (!validAvatar(p)) return fail(res, 'avatar');
+c.photo = p;
+}
+await KV.set('contacts:' + req.user.id, list);
+const u = await KV.get('user:' + c.id);
+res.json({ contact: { user: pub(u), at: c.at, alias: c.alias || '', photo: safeAvatar(c.photo), presence: await presenceOf(u.id) } });
+} catch { fail(res, 'storage', 503); }
 });
 app.delete('/api/contacts/:id', requireAuth, async (req, res) => {
-  try {
-    const list = (await contactsOf(req.user.id)).filter(c => c.id !== req.params.id);
-    await KV.set('contacts:' + req.user.id, list); res.json({ ok: true });
-  } catch { fail(res, 'storage', 503); }
+try {
+const list = (await contactsOf(req.user.id)).filter(c => c.id !== req.params.id);
+await KV.set('contacts:' + req.user.id, list); res.json({ ok: true });
+} catch { fail(res, 'storage', 503); }
 });
 app.get('/api/search', requireAuth, async (req, res) => {
-  try {
-    const q = String(req.query.q || '').trim().toLowerCase();
-    if (q.length < 2) return res.json({ users: [] });
-    const idx = await KV.list('name:');
-    const mine = new Map((await contactsOf(req.user.id)).map(c => [c.id, c]));
-    const out = [];
-    for (const e of idx) {
-      if (out.length >= 20) break;
-      let id = readIndex(e), nick = typeof e === 'string' ? null : e.nickname;
-      if (!id) continue;
-      if (!nick) { const u = await KV.get('user:' + id); if (!u) continue; nick = u.nickname; }
-      if (id === req.user.id || !nick.toLowerCase().includes(q)) continue;
-      const u = await KV.get('user:' + id); if (!u) continue;
-      const c = mine.get(id);
-      out.push({ ...pub(u), saved: mine.has(id), alias: c?.alias || '', photo: c?.photo || '', presence: await presenceOf(id) });
-    }
-    res.json({ users: out });
-  } catch { fail(res, 'storage', 503); }
+try {
+const q = String(req.query.q || '').trim().toLowerCase();
+if (q.length < 2) return res.json({ users: [] });
+const idx = await KV.list('name:');
+const mine = new Map((await contactsOf(req.user.id)).map(c => [c.id, c]));
+const out = [];
+for (const e of idx) {
+if (out.length >= 20) break;
+let id = readIndex(e), nick = typeof e === 'string' ? null : e.nickname;
+if (!id) continue;
+if (!nick) { const u = await KV.get('user:' + id); if (!u) continue; nick = u.nickname; }
+if (id === req.user.id || !nick.toLowerCase().includes(q)) continue;
+const u = await KV.get('user:' + id); if (!u) continue;
+const c = mine.get(id);
+out.push({ ...pub(u), saved: mine.has(id), alias: c?.alias || '', photo: safeAvatar(c?.photo), presence: await presenceOf(id) });
+}
+res.json({ users: out });
+} catch { fail(res, 'storage', 503); }
 });
 app.get('/api/history/:peer', requireAuth, async (req, res) => {
-  try { res.json({ history: (await KV.get('hist:' + req.user.id + ':' + req.params.peer)) || [] }); }
-  catch { fail(res, 'storage', 503); }
+try { res.json({ history: (await KV.get('hist:' + req.user.id + ':' + req.params.peer)) || [] }); }
+catch { fail(res, 'storage', 503); }
 });
-
 app.use(express.static(path.join(__dirname, 'public')));
 const server = http.createServer(app);
-
 /* ---------------- live rooms + presence ---------------- */
 const rooms = new Map();
 const online = new Map();
@@ -327,188 +321,183 @@ const newRoomId = () => { let id; do { id = newId(); } while (rooms.has(id)); re
 const socketsOf = uid => [...(online.get(uid) || [])].filter(w => w.readyState === WebSocket.OPEN);
 const freeSockets = uid => socketsOf(uid).filter(w => !w.meta.roomId);
 const broadcastPresence = uid => {
-  presenceOf(uid).then(p => {
-    for (const ws of wss.clients) if (ws.userId && ws.userId !== uid && ws.readyState === WebSocket.OPEN) send(ws, { type: 'presence', id: uid, ...p });
-  }).catch(() => {});
+presenceOf(uid).then(p => {
+for (const ws of wss.clients) if (ws.userId && ws.userId !== uid && ws.readyState === WebSocket.OPEN) send(ws, { type: 'presence', id: uid, ...p });
+}).catch(() => {});
 };
-
 function finalizeRoom(r, status) {
-  if (r.finalized) return; r.finalized = true;
-  const a = r.aUser, b = r.bUser;
-  if (!a || !b || a === b) return;
-  const dur = r.pairedAt ? Date.now() - r.pairedAt : 0;
-  const st = status || (r.pairedAt ? 'completed' : 'cancelled');
-  addHistory(a, b, { dir: 'out', status: st, duration: dur }).catch(() => {});
-  addHistory(b, a, { dir: 'in', status: st === 'completed' ? 'completed' : st === 'declined' ? 'declined' : 'missed', duration: dur }).catch(() => {});
-  if (st === 'completed') { addContact(a, b).catch(() => {}); addContact(b, a).catch(() => {}); }
+if (r.finalized) return; r.finalized = true;
+const a = r.aUser, b = r.bUser;
+if (!a || !b || a === b) return;
+const dur = r.pairedAt ? Date.now() - r.pairedAt : 0;
+const st = status || (r.pairedAt ? 'completed' : 'cancelled');
+addHistory(a, b, { dir: 'out', status: st, duration: dur }).catch(() => {});
+addHistory(b, a, { dir: 'in', status: st === 'completed' ? 'completed' : st === 'declined' ? 'declined' : 'missed', duration: dur }).catch(() => {});
+if (st === 'completed') { addContact(a, b).catch(() => {}); addContact(b, a).catch(() => {}); }
 }
 function dropRoom(r, status) {
-  finalizeRoom(r, status);
-  clearTimeout(r.ringTimer);
-  for (const s of r.seats.values()) { clearTimeout(s.graceTimer); if (s.ws) s.ws.meta = { ...s.ws.meta, roomId: null, token: null }; }
-  rooms.delete(r.id);
+finalizeRoom(r, status);
+clearTimeout(r.ringTimer);
+for (const s of r.seats.values()) { clearTimeout(s.graceTimer); if (s.ws) s.ws.meta = { ...s.ws.meta, roomId: null, token: null }; }
+rooms.delete(r.id);
 }
 function removeSeat(r, s, reason) {
-  clearTimeout(s.graceTimer);
-  if (r.pairedAt) finalizeRoom(r, 'completed');
-  r.seats.delete(s.token);
-  const p = otherSeat(r, s.token);
-  if (p) send(p.ws, { type: reason });
-  if (!r.seats.size) dropRoom(r);
+clearTimeout(s.graceTimer);
+if (r.pairedAt) finalizeRoom(r, 'completed');
+r.seats.delete(s.token);
+const p = otherSeat(r, s.token);
+if (p) send(p.ws, { type: reason });
+if (!r.seats.size) dropRoom(r);
 }
 function holdSeat(r, s) {
-  s.ws = null;
-  const p = otherSeat(r, s.token);
-  if (p) send(p.ws, { type: 'peer-disconnected' });
-  s.graceTimer = setTimeout(() => removeSeat(r, s, 'peer-left'), GRACE_MS);
+s.ws = null;
+const p = otherSeat(r, s.token);
+if (p) send(p.ws, { type: 'peer-disconnected' });
+s.graceTimer = setTimeout(() => removeSeat(r, s, 'peer-left'), GRACE_MS);
 }
 function seatUser(r, ws, id, role) {
-  const token = newToken();
-  r.seats.set(token, { token, role, ws, graceTimer: null, userId: ws.userId || null });
-  if (ws.userId) { if (role === 'initiator') r.aUser = ws.userId; else r.bUser = ws.userId; }
-  if (role === 'responder') { r.paired = true; r.pairedAt = Date.now(); }
-  ws.meta = { ...ws.meta, roomId: id, token };
-  return token;
+const token = newToken();
+r.seats.set(token, { token, role, ws, graceTimer: null, userId: ws.userId || null });
+if (ws.userId) { if (role === 'initiator') r.aUser = ws.userId; else r.bUser = ws.userId; }
+if (role === 'responder') { r.paired = true; r.pairedAt = Date.now(); }
+ws.meta = { ...ws.meta, roomId: id, token };
+return token;
 }
-
 const allowedOrigins = (process.env.ALLOWED_ORIGINS ?? '').split(',').map(s => s.trim()).filter(Boolean);
 const wss = new WebSocketServer({ server, path: '/ws', maxPayload: 256 * 1024, verifyClient: ({ origin }) => !allowedOrigins.length || allowedOrigins.includes(origin) });
-
 wss.on('connection', (ws, req) => {
-  ws.isAlive = true; ws.userId = null; ws.meta = { roomId: null, token: null };
-  const ip = ipOf(req);
-  ws.on('pong', () => { ws.isAlive = true; });
-  ws.on('message', async raw => {
-    let m; try { m = JSON.parse(raw); } catch { return; }
-    if (!m || typeof m.type !== 'string') return;
-    const r = ws.meta.roomId ? rooms.get(ws.meta.roomId) : null;
-    const s = r ? r.seats.get(ws.meta.token) : null;
-    try {
-      switch (m.type) {
-        case 'auth': {
-          const sess = await KV.get('sess:' + String(m.token || ''));
-          if (!sess || sess.exp < Date.now()) return send(ws, { type: 'auth-failed' });
-          const u = await KV.get('user:' + sess.userId);
-          if (!u) return send(ws, { type: 'auth-failed' });
-          const wasOffline = !socketsOf(u.id).length;
-          ws.userId = u.id;
-          if (!online.has(u.id)) online.set(u.id, new Set());
-          online.get(u.id).add(ws);
-          touchSeen(u.id);
-          send(ws, { type: 'authed', user: pub(u) });
-          if (wasOffline) broadcastPresence(u.id);
-          break;
-        }
-        case 'create': {
-          if (!rateOk(ip) || ws.meta.roomId) return;
-          const id = newRoomId(); const rr = { id, seats: new Map(), createdAt: Date.now(), paired: false }; rooms.set(id, rr);
-          const token = seatUser(rr, ws, id, 'initiator');
-          send(ws, { type: 'created', id, token, role: 'initiator', iceServers: buildIceServers(id) });
-          break;
-        }
-        case 'join': {
-          if (!rateOk(ip) || ws.meta.roomId) return;
-          const id = String(m.id ?? '');
-          if (!ID_RE.test(id)) return send(ws, { type: 'error', code: 'not-found', fatal: true });
-          const rr = rooms.get(id);
-          if (!rr) return send(ws, { type: 'error', code: 'not-found', fatal: true });
-          if (rr.seats.size >= 2) return send(ws, { type: 'error', code: 'room-full', fatal: true });
-          const token = seatUser(rr, ws, id, 'responder');
-          send(ws, { type: 'joined', id, token, role: 'responder', iceServers: buildIceServers(id) });
-          const p = otherSeat(rr, token); if (p) send(p.ws, { type: 'peer-joined' });
-          break;
-        }
-        case 'call': {
-          if (!rateOk(ip) || ws.meta.roomId || !ws.userId) return send(ws, { type: 'call-failed', code: 'unauthorized' });
-          const target = await KV.get('user:' + String(m.to || ''));
-          if (!target) return send(ws, { type: 'call-failed', code: 'noUser' });
-          if (target.id === ws.userId) return send(ws, { type: 'call-failed', code: 'self' });
-          const peers = freeSockets(target.id);
-          if (!peers.length) return send(ws, { type: 'call-failed', code: 'unavailable' });
-          const me = await KV.get('user:' + ws.userId);
-          const id = newRoomId();
-          const rr = { id, seats: new Map(), createdAt: Date.now(), paired: false, calleeId: target.id, bUser: target.id, ringing: true };
-          rooms.set(id, rr);
-          const token = seatUser(rr, ws, id, 'initiator');
-          send(ws, { type: 'created', id, token, role: 'initiator', direct: true, callee: pub(target), iceServers: buildIceServers(id) });
-          for (const p of peers) send(p, { type: 'incoming', id, from: pub(me) });
-          rr.ringTimer = setTimeout(() => {
-            const live = rooms.get(id); if (!live) return;
-            for (const p of socketsOf(live.calleeId)) send(p, { type: 'incoming-cancel', id });
-            const initiator = [...live.seats.values()][0];
-            if (initiator) send(initiator.ws, { type: 'call-timeout' });
-            dropRoom(live, 'missed');
-          }, RING_MS);
-          break;
-        }
-        case 'accept': {
-          const rr = rooms.get(String(m.id || ''));
-          if (!rr || !rr.ringing || rr.calleeId !== ws.userId || ws.meta.roomId) return send(ws, { type: 'call-failed', code: 'not-found' });
-          if (rr.seats.size >= 2) return send(ws, { type: 'call-failed', code: 'room-full' });
-          clearTimeout(rr.ringTimer); rr.ringing = false;
-          const token = seatUser(rr, ws, rr.id, 'responder');
-          send(ws, { type: 'joined', id: rr.id, token, role: 'responder', iceServers: buildIceServers(rr.id) });
-          const p = otherSeat(rr, token); if (p) send(p.ws, { type: 'peer-joined' });
-          for (const w of socketsOf(rr.calleeId)) if (w !== ws) send(w, { type: 'incoming-cancel', id: rr.id });
-          break;
-        }
-        case 'decline': {
-          const rr = rooms.get(String(m.id || ''));
-          if (!rr || rr.calleeId !== ws.userId) return;
-          const initiator = [...rr.seats.values()][0];
-          if (initiator) send(initiator.ws, { type: 'declined' });
-          for (const w of socketsOf(rr.calleeId)) send(w, { type: 'incoming-cancel', id: rr.id });
-          dropRoom(rr, 'declined');
-          break;
-        }
-        case 'resume': {
-          if (!rateOk(ip)) return;
-          const id = String(m.id ?? ''), token = String(m.token ?? '');
-          const rr = ID_RE.test(id) ? rooms.get(id) : null; const ss = rr?.seats.get(token);
-          if (!rr || !ss) return send(ws, { type: 'resume-failed' });
-          clearTimeout(ss.graceTimer);
-          if (ss.ws && ss.ws !== ws) { send(ss.ws, { type: 'superseded' }); ss.ws.close(); }
-          ss.ws = ws; ws.meta = { ...ws.meta, roomId: id, token };
-          const p = otherSeat(rr, token);
-          send(ws, { type: 'resumed', role: ss.role, peerPresent: !!p, iceServers: buildIceServers(id) });
-          if (p) send(p.ws, { type: 'peer-reconnected' });
-          break;
-        }
-        case 'signal': { if (!r || !s || s.ws !== ws || !m.data || typeof m.data !== 'object') return; const p = otherSeat(r, s.token); if (p) send(p.ws, { type: 'signal', data: m.data }); break; }
-        case 'restart-request':
-        case 'media-state': { if (!r || !s || s.ws !== ws) return; const p = otherSeat(r, s.token); if (p) send(p.ws, m.type === 'media-state' ? { type: 'media-state', mic: !!m.mic, cam: !!m.cam } : { type: 'restart-request' }); break; }
-        case 'leave': {
-          if (r && s && s.ws === ws) {
-            if (r.ringing) { for (const w of socketsOf(r.calleeId)) send(w, { type: 'incoming-cancel', id: r.id }); dropRoom(r, 'cancelled'); }
-            else removeSeat(r, s, 'peer-left');
-          }
-          ws.meta = { ...ws.meta, roomId: null, token: null };
-          break;
-        }
-        case 'ping': send(ws, { type: 'pong' }); break;
-      }
-    } catch { send(ws, { type: 'error', code: 'storage' }); }
-  });
-  ws.on('close', () => {
-    const uid = ws.userId;
-    if (uid && online.has(uid)) {
-      online.get(uid).delete(ws);
-      if (!online.get(uid).size) { online.delete(uid); touchSeen(uid); broadcastPresence(uid); }
-    }
-    const r = ws.meta.roomId ? rooms.get(ws.meta.roomId) : null;
-    const s = r ? r.seats.get(ws.meta.token) : null;
-    if (r && s && s.ws === ws) { if (r.ringing) { for (const w of socketsOf(r.calleeId)) send(w, { type: 'incoming-cancel', id: r.id }); dropRoom(r, 'cancelled'); } else holdSeat(r, s); }
-  });
+ws.isAlive = true; ws.userId = null; ws.meta = { roomId: null, token: null };
+const ip = ipOf(req);
+ws.on('pong', () => { ws.isAlive = true; });
+ws.on('message', async raw => {
+let m; try { m = JSON.parse(raw); } catch { return; }
+if (!m || typeof m.type !== 'string') return;
+const r = ws.meta.roomId ? rooms.get(ws.meta.roomId) : null;
+const s = r ? r.seats.get(ws.meta.token) : null;
+try {
+switch (m.type) {
+case 'auth': {
+const sess = await KV.get('sess:' + String(m.token || ''));
+if (!sess || sess.exp < Date.now()) return send(ws, { type: 'auth-failed' });
+const u = await KV.get('user:' + sess.userId);
+if (!u) return send(ws, { type: 'auth-failed' });
+const wasOffline = !socketsOf(u.id).length;
+ws.userId = u.id;
+if (!online.has(u.id)) online.set(u.id, new Set());
+online.get(u.id).add(ws);
+touchSeen(u.id);
+send(ws, { type: 'authed', user: pub(u) });
+if (wasOffline) broadcastPresence(u.id);
+break;
+}
+case 'create': {
+if (!rateOk(ip) || ws.meta.roomId) return;
+const id = newRoomId(); const rr = { id, seats: new Map(), createdAt: Date.now(), paired: false }; rooms.set(id, rr);
+const token = seatUser(rr, ws, id, 'initiator');
+send(ws, { type: 'created', id, token, role: 'initiator', iceServers: buildIceServers(id) });
+break;
+}
+case 'join': {
+if (!rateOk(ip) || ws.meta.roomId) return;
+const id = String(m.id ?? '');
+if (!ID_RE.test(id)) return send(ws, { type: 'error', code: 'not-found', fatal: true });
+const rr = rooms.get(id);
+if (!rr) return send(ws, { type: 'error', code: 'not-found', fatal: true });
+if (rr.seats.size >= 2) return send(ws, { type: 'error', code: 'room-full', fatal: true });
+const token = seatUser(rr, ws, id, 'responder');
+send(ws, { type: 'joined', id, token, role: 'responder', iceServers: buildIceServers(id) });
+const p = otherSeat(rr, token); if (p) send(p.ws, { type: 'peer-joined' });
+break;
+}
+case 'call': {
+if (!rateOk(ip) || ws.meta.roomId || !ws.userId) return send(ws, { type: 'call-failed', code: 'unauthorized' });
+const target = await KV.get('user:' + String(m.to || ''));
+if (!target) return send(ws, { type: 'call-failed', code: 'noUser' });
+if (target.id === ws.userId) return send(ws, { type: 'call-failed', code: 'self' });
+const peers = freeSockets(target.id);
+if (!peers.length) return send(ws, { type: 'call-failed', code: 'unavailable' });
+const me = await KV.get('user:' + ws.userId);
+const id = newRoomId();
+const rr = { id, seats: new Map(), createdAt: Date.now(), paired: false, calleeId: target.id, bUser: target.id, ringing: true };
+rooms.set(id, rr);
+const token = seatUser(rr, ws, id, 'initiator');
+send(ws, { type: 'created', id, token, role: 'initiator', direct: true, callee: pub(target), iceServers: buildIceServers(id) });
+for (const p of peers) send(p, { type: 'incoming', id, from: pub(me) });
+rr.ringTimer = setTimeout(() => {
+const live = rooms.get(id); if (!live) return;
+for (const p of socketsOf(live.calleeId)) send(p, { type: 'incoming-cancel', id });
+const initiator = [...live.seats.values()][0];
+if (initiator) send(initiator.ws, { type: 'call-timeout' });
+dropRoom(live, 'missed');
+}, RING_MS);
+break;
+}
+case 'accept': {
+const rr = rooms.get(String(m.id || ''));
+if (!rr || !rr.ringing || rr.calleeId !== ws.userId || ws.meta.roomId) return send(ws, { type: 'call-failed', code: 'not-found' });
+if (rr.seats.size >= 2) return send(ws, { type: 'call-failed', code: 'room-full' });
+clearTimeout(rr.ringTimer); rr.ringing = false;
+const token = seatUser(rr, ws, rr.id, 'responder');
+send(ws, { type: 'joined', id: rr.id, token, role: 'responder', iceServers: buildIceServers(rr.id) });
+const p = otherSeat(rr, token); if (p) send(p.ws, { type: 'peer-joined' });
+for (const w of socketsOf(rr.calleeId)) if (w !== ws) send(w, { type: 'incoming-cancel', id: rr.id });
+break;
+}
+case 'decline': {
+const rr = rooms.get(String(m.id || ''));
+if (!rr || rr.calleeId !== ws.userId) return;
+const initiator = [...rr.seats.values()][0];
+if (initiator) send(initiator.ws, { type: 'declined' });
+for (const w of socketsOf(rr.calleeId)) send(w, { type: 'incoming-cancel', id: rr.id });
+dropRoom(rr, 'declined');
+break;
+}
+case 'resume': {
+if (!rateOk(ip)) return;
+const id = String(m.id ?? ''), token = String(m.token ?? '');
+const rr = ID_RE.test(id) ? rooms.get(id) : null; const ss = rr?.seats.get(token);
+if (!rr || !ss) return send(ws, { type: 'resume-failed' });
+clearTimeout(ss.graceTimer);
+if (ss.ws && ss.ws !== ws) { send(ss.ws, { type: 'superseded' }); ss.ws.close(); }
+ss.ws = ws; ws.meta = { ...ws.meta, roomId: id, token };
+const p = otherSeat(rr, token);
+send(ws, { type: 'resumed', role: ss.role, peerPresent: !!p, iceServers: buildIceServers(id) });
+if (p) send(p.ws, { type: 'peer-reconnected' });
+break;
+}
+case 'signal': { if (!r || !s || s.ws !== ws || !m.data || typeof m.data !== 'object') return; const p = otherSeat(r, s.token); if (p) send(p.ws, { type: 'signal', data: m.data }); break; }
+case 'restart-request':
+case 'media-state': { if (!r || !s || s.ws !== ws) return; const p = otherSeat(r, s.token); if (p) send(p.ws, m.type === 'media-state' ? { type: 'media-state', mic: !!m.mic, cam: !!m.cam } : { type: 'restart-request' }); break; }
+case 'leave': {
+if (r && s && s.ws === ws) {
+if (r.ringing) { for (const w of socketsOf(r.calleeId)) send(w, { type: 'incoming-cancel', id: r.id }); dropRoom(r, 'cancelled'); }
+else removeSeat(r, s, 'peer-left');
+}
+ws.meta = { ...ws.meta, roomId: null, token: null };
+break;
+}
+case 'ping': send(ws, { type: 'pong' }); break;
+}
+} catch { send(ws, { type: 'error', code: 'storage' }); }
 });
-
+ws.on('close', () => {
+const uid = ws.userId;
+if (uid && online.has(uid)) {
+online.get(uid).delete(ws);
+if (!online.get(uid).size) { online.delete(uid); touchSeen(uid); broadcastPresence(uid); }
+}
+const r = ws.meta.roomId ? rooms.get(ws.meta.roomId) : null;
+const s = r ? r.seats.get(ws.meta.token) : null;
+if (r && s && s.ws === ws) { if (r.ringing) { for (const w of socketsOf(r.calleeId)) send(w, { type: 'incoming-cancel', id: r.id }); dropRoom(r, 'cancelled'); } else holdSeat(r, s); }
+});
+});
 const hb = setInterval(() => { for (const ws of wss.clients) { if (!ws.isAlive) { ws.terminate(); continue; } ws.isAlive = false; ws.ping(); } }, 25000);
 const sweep = setInterval(() => {
-  const now = Date.now();
-  for (const r of rooms.values()) if (!r.paired && !r.ringing && r.seats.size === 1 && now - r.createdAt > WAIT_TTL_MS) { for (const s of r.seats.values()) { clearTimeout(s.graceTimer); send(s.ws, { type: 'room-expired' }); } dropRoom(r); }
-  for (const [ip, rec] of hits) if (now - rec.t > 300000) hits.delete(ip);
-  for (const uid of online.keys()) touchSeen(uid);
+const now = Date.now();
+for (const r of rooms.values()) if (!r.paired && !r.ringing && r.seats.size === 1 && now - r.createdAt > WAIT_TTL_MS) { for (const s of r.seats.values()) { clearTimeout(s.graceTimer); send(s.ws, { type: 'room-expired' }); } dropRoom(r); }
+for (const [ip, rec] of hits) if (now - rec.t > 300000) hits.delete(ip);
+for (const uid of online.keys()) touchSeen(uid);
 }, 60000);
-
 KV.init().then(() => server.listen(PORT, () => console.log(`DIRECT on :${PORT} · store=${KV.kind} · TURN ${process.env.TURN_URLS ? 'on' : 'off'}`)))
-  .catch(e => { console.error('Store init failed:', e.message); process.exit(1); });
+.catch(e => { console.error('Store init failed:', e.message); process.exit(1); });
 process.on('SIGINT', () => { clearInterval(hb); clearInterval(sweep); for (const ws of wss.clients) ws.terminate(); server.close(() => process.exit(0)); setTimeout(() => process.exit(0), 1500); });
