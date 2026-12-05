@@ -646,7 +646,7 @@ body.in-call .tabbar{display:none}
           <button class="btn btn-soft" id="card-photo-choose"><svg class="ic"><use href="#i-image"/></svg><span data-i18n="card.photoChoose">Choose photo</span></button>
           <button class="btn btn-ghost" id="card-photo-reset" data-i18n="card.photoReset">Use profile photo</button>
         </div>
-        <input type="file" id="card-photo-file" accept="image/*" hidden>
+        <input type="file" id="card-photo-file" accept="image/jpeg,image/png,image/webp,image/avif,image/gif,image/bmp" hidden>
       </div>
       <p class="group-note" style="margin:0" data-i18n="card.nameHint"></p>
       <p class="field-error" id="card-error" hidden></p>
@@ -674,7 +674,7 @@ body.in-call .tabbar{display:none}
         <button class="btn btn-soft" id="btn-avatar-choose"><svg class="ic"><use href="#i-image"/></svg><span data-i18n="profile.choose">Choose image</span></button>
         <button class="btn btn-ghost" id="btn-avatar-remove" data-i18n="profile.remove">Remove</button>
       </div>
-      <input type="file" id="avatar-file" accept="image/*" hidden>
+      <input type="file" id="avatar-file" accept="image/jpeg,image/png,image/webp,image/avif,image/gif,image/bmp" hidden>
     </div>
     <form id="form-profile" class="form-stack" autocomplete="off">
       <div class="form-field"><label data-i18n="profile.name">Display name</label><input id="profile-name" type="text" maxlength="40"></div>
@@ -708,7 +708,7 @@ body.in-call .tabbar{display:none}
             <button class="btn btn-soft" type="button" id="btn-auth-avatar"><svg class="ic"><use href="#i-image"/></svg><span data-i18n="auth.photo">Add photo</span></button>
             <button class="btn btn-ghost" type="button" id="btn-auth-avatar-clear" data-i18n="profile.remove" hidden>Remove</button>
           </div>
-          <input type="file" id="auth-avatar-file" accept="image/*" hidden>
+          <input type="file" id="auth-avatar-file" accept="image/jpeg,image/png,image/webp,image/avif,image/gif,image/bmp" hidden>
         </div>
         <p class="group-note" data-i18n="auth.laterNote"></p>
       </div>
@@ -803,7 +803,8 @@ en:{
  'gender.label':'Gender','gender.f':'Female','gender.m':'Male','gender.n':'Not specified','gender.hint':'Used only to word messages about this person correctly.',
  'auth.nick':'Nickname','auth.pass':'Password','auth.confirm':'Confirm password','auth.name':'Display name','auth.optional':'(optional)','auth.photo':'Add photo','auth.laterNote':'Name and photo are optional — you can add or change them any time in your profile.','auth.submitLogin':'Log in','auth.submitRegister':'Create account','auth.toRegister':'No account? Create one','auth.toLogin':'Have an account? Log in',
  'toast.loggedIn':'Logged in','toast.registered':'Account created','toast.loggedOut':'Logged out','toast.profileSaved':'Profile updated','toast.contactAdded':'Contact added','toast.contactRemoved':'Contact removed','toast.camOn':'Camera enabled.','toast.camUnavail':'Camera unavailable — check permissions.','toast.noMic':'No microphone available.','toast.noCam':'No camera active.','toast.oneCam':'Only one camera found.','toast.camSwitchFail':'Could not switch camera.','toast.front':'Front camera','toast.rear':'Rear camera','toast.audioFail':'Could not apply the audio setting.','toast.copyFail':'Copy failed — long-press the link.','toast.peerDrop':'{name} lost connection — waiting…','toast.peerBack':'{name} is back.','toast.hostReconnect':'{name} is reconnecting — try again in a moment.','toast.sigReconnect':'Signalling reconnecting — the call continues.','toast.retryConn':'Retrying connection…','toast.noCamFound':'No camera — audio only.','toast.camBusy':'Camera is busy — audio only for now.','toast.camBlocked':'Camera blocked — audio only.','toast.micUnavail':'Microphone unavailable — video only.','toast.swapped':'Views swapped',
- 'err.roomFull':'This call already has two people.','err.notFound':'This call does not exist or has ended.','err.rejected':'The server rejected the request.','err.server':'Cannot reach the DIRECT server.','err.denied':'DIRECT needs camera and microphone access. Allow them in Chrome site permissions, then retry.','err.insecure':'Open DIRECT over HTTPS.','err.noDevice':'No usable camera or microphone found.','err.badLink':'That does not look like a DIRECT link.','err.nickTaken':'Nickname is already taken.','err.badNick':'Nickname: 3–24 letters, digits, _ . -','err.badPass':'Password must be at least 6 characters.','err.passMatch':'Passwords do not match.','err.badLogin':'Wrong nickname or password.','err.currentPass':'Current password is incorrect.','err.storage':'Storage unavailable. Try later.','err.network':'Network error.','err.avatar':'Image too large or unsupported.','err.rate':'Too many requests.','err.noUser':'No user with that nickname.','err.self':'You cannot add yourself.','err.unavailable':'This person is offline or busy.','err.unauthorized':'Please log in.','err.gender':'Choose one of the options.','err.busySelf':'You are already in a call.','err.error':'Something went wrong.',
+ 'err.roomFull':'This call already has two people.','err.notFound':'This call does not exist or has ended.','err.rejected':'The server rejected the request.','err.server':'Cannot reach the DIRECT server.','err.denied':'DIRECT needs camera and microphone access. Allow them in Chrome site permissions, then retry.','err.insecure':'Open DIRECT over HTTPS.','err.noDevice':'No usable camera or microphone found.','err.badLink':'That does not look like a DIRECT link.','err.nickTaken':'Nickname is already taken.','err.badNick':'Nickname: 3–24 letters, digits, _ . -','err.badPass':'Password must be at least 6 characters.','err.passMatch':'Passwords do not match.','err.badLogin':'Wrong nickname or password.','err.currentPass':'Current password is incorrect.','err.storage':'Storage unavailable. Try later.','err.network':'Network error.','err.rate':'Too many requests.','err.noUser':'No user with that nickname.','err.self':'You cannot add yourself.','err.unavailable':'This person is offline or busy.','err.unauthorized':'Please log in.','err.gender':'Choose one of the options.','err.busySelf':'You are already in a call.','err.error':'Something went wrong.',
+ 'err.imgFormat':'This format is not supported. Use JPG, PNG, WebP or AVIF.','err.imgDecode':'Could not read this image. Try another file.','err.imgSize':'This image cannot be compressed enough. Try a smaller photo.','err.avatar':'The server rejected the image. Try another one.',
  'privacy.title':'Privacy','privacy.h1':'Direct means direct','privacy.p1':'Audio and video travel straight to the other device, DTLS-SRTP encrypted. Our server only introduces you.','privacy.h2':'What the other side can see','privacy.p2':'A direct connection reveals your IP address to the person you call. With a TURN relay the media stays encrypted.','privacy.h3':'What we keep','privacy.p3':'Accounts store a nickname, a hashed password, gender, an optional name and photo, contacts with your own names and photos, call history and the time of your last visit. Media is never recorded.','privacy.h4':'Your hardware','privacy.p4':'Camera and microphone are released the moment a call ends.',
  'diag.resOut':'Video resolution · out','diag.resIn':'Video resolution · in','diag.fpsOut':'Frame rate · out','diag.fpsIn':'Frame rate · in','diag.vbrOut':'Video bitrate · out','diag.vbrIn':'Video bitrate · in','diag.abrOut':'Audio bitrate · out','diag.abrIn':'Audio bitrate · in','diag.rtt':'Round-trip time','diag.lossOut':'Packet loss · out','diag.lossIn':'Packet loss · in','diag.jitter':'Jitter · video in','diag.route':'Route','diag.cand':'Candidate pair','diag.codecOut':'Codec · out','diag.codecIn':'Codec · in','diag.limit':'Encoder limited by','diag.cap':'Capacity (est.)','diag.direct':'Direct P2P','diag.relay':'TURN relay','diag.peerReported':'peer-reported'
 },
@@ -836,7 +837,8 @@ uk:{
  'gender.label':'Стать','gender.f':'Жіноча','gender.m':'Чоловіча','gender.n':'Не вказувати','gender.hint':'Потрібна лише для правильних формулювань у повідомленнях про людину.',
  'auth.nick':'Нікнейм','auth.pass':'Пароль','auth.confirm':'Підтвердіть пароль','auth.name':'Ім’я','auth.optional':'(необов’язково)','auth.photo':'Додати фото','auth.laterNote':'Ім’я та фото необов’язкові — їх можна додати або змінити будь-коли у профілі.','auth.submitLogin':'Увійти','auth.submitRegister':'Створити акаунт','auth.toRegister':'Немає акаунта? Створіть','auth.toLogin':'Є акаунт? Увійдіть',
  'toast.loggedIn':'Ви увійшли','toast.registered':'Акаунт створено','toast.loggedOut':'Ви вийшли','toast.profileSaved':'Профіль оновлено','toast.contactAdded':'Контакт додано','toast.contactRemoved':'Контакт видалено','toast.camOn':'Камеру ввімкнено.','toast.camUnavail':'Камера недоступна — перевірте дозволи.','toast.noMic':'Немає мікрофона.','toast.noCam':'Камера не активна.','toast.oneCam':'Лише одна камера.','toast.camSwitchFail':'Не вдалося перемкнути камеру.','toast.front':'Фронтальна камера','toast.rear':'Основна камера','toast.audioFail':'Не вдалося застосувати налаштування аудіо.','toast.copyFail':'Не вдалося скопіювати.','toast.peerDrop':'{name}: з’єднання перервано — очікуємо…','toast.peerBack':{f:'{name} повернулася.',m:'{name} повернувся.',n:'{name} знову на зв’язку.'},'toast.hostReconnect':'{name} перепідключається — спробуйте за мить.','toast.sigReconnect':'Сигналізація перепідключається — розмова триває.','toast.retryConn':'Повтор з’єднання…','toast.noCamFound':'Камеру не знайдено — лише аудіо.','toast.camBusy':'Камера зайнята — поки лише аудіо.','toast.camBlocked':'Камеру заблоковано — лише аудіо.','toast.micUnavail':'Мікрофон недоступний — лише відео.','toast.swapped':'Вікна поміняно',
- 'err.roomFull':'У дзвінку вже двоє.','err.notFound':'Дзвінок не існує або завершився.','err.rejected':'Сервер відхилив запит.','err.server':'Немає зв’язку з сервером DIRECT.','err.denied':'DIRECT потрібен доступ до камери й мікрофона. Дозвольте їх у налаштуваннях сайту Chrome й повторіть.','err.insecure':'Відкрийте DIRECT через HTTPS.','err.noDevice':'Не знайдено камери чи мікрофона.','err.badLink':'Це не схоже на посилання DIRECT.','err.nickTaken':'Нікнейм уже зайнятий.','err.badNick':'Нікнейм: 3–24 літери, цифри, _ . -','err.badPass':'Пароль має бути не менше 6 символів.','err.passMatch':'Паролі не збігаються.','err.badLogin':'Невірний нікнейм або пароль.','err.currentPass':'Поточний пароль невірний.','err.storage':'Сховище недоступне.','err.network':'Помилка мережі.','err.avatar':'Зображення завелике.','err.rate':'Забагато запитів.','err.noUser':'Немає користувача з таким нікнеймом.','err.self':'Не можна додати себе.','err.unavailable':'Людина офлайн або зайнята.','err.unauthorized':'Увійдіть в акаунт.','err.gender':'Оберіть один із варіантів.','err.busySelf':'Ви вже у дзвінку.','err.error':'Щось пішло не так.',
+ 'err.roomFull':'У дзвінку вже двоє.','err.notFound':'Дзвінок не існує або завершився.','err.rejected':'Сервер відхилив запит.','err.server':'Немає зв’язку з сервером DIRECT.','err.denied':'DIRECT потрібен доступ до камери й мікрофона. Дозвольте їх у налаштуваннях сайту Chrome й повторіть.','err.insecure':'Відкрийте DIRECT через HTTPS.','err.noDevice':'Не знайдено камери чи мікрофона.','err.badLink':'Це не схоже на посилання DIRECT.','err.nickTaken':'Нікнейм уже зайнятий.','err.badNick':'Нікнейм: 3–24 літери, цифри, _ . -','err.badPass':'Пароль має бути не менше 6 символів.','err.passMatch':'Паролі не збігаються.','err.badLogin':'Невірний нікнейм або пароль.','err.currentPass':'Поточний пароль невірний.','err.storage':'Сховище недоступне.','err.network':'Помилка мережі.','err.rate':'Забагато запитів.','err.noUser':'Немає користувача з таким нікнеймом.','err.self':'Не можна додати себе.','err.unavailable':'Людина офлайн або зайнята.','err.unauthorized':'Увійдіть в акаунт.','err.gender':'Оберіть один із варіантів.','err.busySelf':'Ви вже у дзвінку.','err.error':'Щось пішло не так.',
+ 'err.imgFormat':'Цей формат не підтримується. Використайте JPG, PNG, WebP або AVIF.','err.imgDecode':'Не вдалося прочитати це зображення. Спробуйте інший файл.','err.imgSize':'Це зображення не вдається достатньо стиснути. Спробуйте менше фото.','err.avatar':'Сервер відхилив зображення. Спробуйте інше.',
  'privacy.title':'Приватність','privacy.h1':'Пряме означає пряме','privacy.p1':'Аудіо й відео йдуть прямо на інший пристрій, шифровані DTLS-SRTP. Сервер лише знайомить вас.','privacy.h2':'Що бачить інший','privacy.p2':'Пряме з’єднання показує вашу IP-адресу співрозмовнику. З TURN-релеєм медіа лишається шифрованим.','privacy.h3':'Що ми зберігаємо','privacy.p3':'Акаунти зберігають нікнейм, хеш пароля, стать, необов’язкові ім’я та фото, контакти з вашими назвами й зображеннями, історію дзвінків і час останнього візиту. Медіа ніколи не записується.','privacy.h4':'Ваше обладнання','privacy.p4':'Камера й мікрофон вивільняються в момент завершення дзвінка.',
  'diag.resOut':'Роздільність відео · вих','diag.resIn':'Роздільність відео · вх','diag.fpsOut':'Частота кадрів · вих','diag.fpsIn':'Частота кадрів · вх','diag.vbrOut':'Бітрейт відео · вих','diag.vbrIn':'Бітрейт відео · вх','diag.abrOut':'Бітрейт аудіо · вих','diag.abrIn':'Бітрейт аудіо · вх','diag.rtt':'Час туди-назад','diag.lossOut':'Втрата пакетів · вих','diag.lossIn':'Втрата пакетів · вх','diag.jitter':'Джитер · відео вх','diag.route':'Маршрут','diag.cand':'Пара кандидатів','diag.codecOut':'Кодек · вих','diag.codecIn':'Кодек · вх','diag.limit':'Обмеження кодера','diag.cap':'Пропускна здатність (оцінка)','diag.direct':'Пряме P2P','diag.relay':'TURN релей','diag.peerReported':'за даними співрозмовника'
 }
@@ -1159,7 +1161,7 @@ function showScreen(name){
   updateCallbar();syncPresenceLoop();
   if(name==='home')requestAnimationFrame(fitTagline);
 }
-function toast(text,kind='info'){const box=$('toasts');while(box.children.length>=3)box.firstChild.remove();const el=document.createElement('div');el.className='toast '+kind;el.textContent=text;box.append(el);setTimeout(()=>el.remove(),2800);}
+function toast(text,kind='info'){const box=$('toasts');while(box.children.length>=3)box.firstChild.remove();const el=document.createElement('div');el.className='toast '+kind;el.textContent=text;box.append(el);setTimeout(()=>el.remove(),3600);}
 const setIcon=(b,n)=>b.querySelector('use')?.setAttribute('href','#i-'+n);
 function fitTagline(){const mark=document.querySelector('.brand-mark'),span=$('brand-tag-text');if(!mark||!span)return;const target=mark.getBoundingClientRect().width;if(!target)return;span.style.letterSpacing='0px';span.style.marginRight='0px';const nat=span.getBoundingClientRect().width,len=(span.textContent||'').length;if(!nat||!len)return;let ex=(target-nat)/len;if(ex<0)ex=0;span.style.letterSpacing=ex.toFixed(2)+'px';span.style.marginRight=(-ex).toFixed(2)+'px';}
 function openLayer(sheet,scrim){closePop();closeLayer(true);S.layer={sheet,scrim};sheet.hidden=false;scrim.hidden=false;requestAnimationFrame(()=>{sheet.classList.add('show');scrim.classList.add('show');});showCallUi();}
@@ -1386,20 +1388,45 @@ function fillAuthText(){
   $('auth-confirm-wrap').hidden=!reg;$('auth-extra').hidden=!reg;
 }
 function resetRegExtras(){S.regAvatar=null;S.regGender=null;$('auth-avatar').innerHTML='<svg class="ic"><use href="#i-user"/></svg>';$('btn-auth-avatar-clear').hidden=true;buildGenderUI();}
-function readImage(file,cb){
-  if(!file)return;const img=new Image(),url=URL.createObjectURL(file);
-  img.onload=()=>{
-    URL.revokeObjectURL(url);
-    for(const [size,q] of [[512,.82],[384,.78],[256,.72]]){
-      const c=document.createElement('canvas');c.width=c.height=size;const ctx=c.getContext('2d');
-      const sc=Math.max(size/img.width,size/img.height),w=img.width*sc,h=img.height*sc;
-      ctx.drawImage(img,(size-w)/2,(size-h)/2,w,h);
+
+/* ---- image pipeline: decode → square crop → progressive JPEG downscale ---- */
+const IMG_LIMIT=190000;
+const IMG_STEPS=[[512,.82],[448,.8],[384,.78],[320,.75],[256,.72],[192,.7]];
+const IMG_BAD_TYPE=/^image\/(heic|heif|heic-sequence|heif-sequence|tiff|x-tiff|svg\+xml)$/i;
+const IMG_BAD_EXT=/\.(heic|heif|tif|tiff|svg)$/i;
+async function decodeImage(file){
+  if(typeof createImageBitmap==='function'){
+    try{return await createImageBitmap(file,{imageOrientation:'from-image'});}catch{}
+    try{return await createImageBitmap(file);}catch{}
+  }
+  return await new Promise((res,rej)=>{
+    const url=URL.createObjectURL(file),img=new Image();
+    img.onload=()=>{URL.revokeObjectURL(url);res(img);};
+    img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('decode'));};
+    img.src=url;
+  });
+}
+async function readImage(file,cb){
+  if(!file)return;
+  if(IMG_BAD_TYPE.test(file.type||'')||IMG_BAD_EXT.test(file.name||'')){toast(t('err.imgFormat'),'bad');return;}
+  let bmp;
+  try{bmp=await decodeImage(file);}catch{toast(t('err.imgDecode'),'bad');return;}
+  const w=bmp.naturalWidth||bmp.width,h=bmp.naturalHeight||bmp.height;
+  if(!w||!h){try{bmp.close?.();}catch{}toast(t('err.imgDecode'),'bad');return;}
+  try{
+    for(const [size,q] of IMG_STEPS){
+      const c=document.createElement('canvas');c.width=c.height=size;
+      const ctx=c.getContext('2d');
+      if(!ctx){toast(t('err.imgDecode'),'bad');return;}
+      ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+      const sc=Math.max(size/w,size/h),dw=w*sc,dh=h*sc;
+      ctx.drawImage(bmp,(size-dw)/2,(size-dh)/2,dw,dh);
       const data=c.toDataURL('image/jpeg',q);
-      if(data.length<=190000){cb(data);return;}
+      if(data&&data.startsWith('data:image/jpeg')&&data.length<=IMG_LIMIT){cb(data);return;}
     }
-    toast(t('err.avatar'),'bad');
-  };
-  img.onerror=()=>{URL.revokeObjectURL(url);toast(t('err.avatar'),'bad');};img.src=url;
+    toast(t('err.imgSize'),'bad');
+  }catch{toast(t('err.imgDecode'),'bad');}
+  finally{try{bmp.close?.();}catch{}}
 }
 async function submitAuth(e){
   e.preventDefault();const err=$('auth-error');err.hidden=true;
