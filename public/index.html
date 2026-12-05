@@ -316,7 +316,7 @@ display:flex;flex-direction:column;gap:10px;transform-origin:top right;animation
 .card-sheet{overflow:hidden}
 #contact-card{left:0;right:0;top:0;bottom:0;width:100%;max-height:none;height:100dvh;border:none;border-radius:0;transform:translateY(100%);background:var(--ink-950)}
 #contact-card.show{transform:translateY(0)}
-#contact-card .sheet-body{width:100%;max-width:660px;margin-inline:auto;padding-top:18px}
+#contact-card .sheet-body{width:100%;max-width:660px;margin-inline:auto;padding-top:18px;gap:16px}
 .card-hero{position:relative;flex:none;width:100%;height:220px;background:var(--ink-800);overflow:hidden;touch-action:none;cursor:grab;transition:height .3s var(--ease)}
 .card-hero.dragging{transition:none;cursor:grabbing}
 .card-hero-bg{position:absolute;inset:-10%;background-size:cover;background-position:center;filter:blur(28px) saturate(1.25);transform:scale(1.08);opacity:0;transition:opacity .3s var(--ease)}
@@ -340,9 +340,19 @@ background:rgba(4,6,10,.62);border:1px solid var(--line-soft);padding:6px 11px;b
 .card-actions{display:grid;grid-template-columns:1fr auto auto;gap:8px}
 .card-actions .btn{padding:13px 16px;font-size:14.5px}
 .card-actions .btn.sq{width:48px;padding:0}
+.card-orig{display:flex;align-items:center;gap:11px;width:100%;text-align:left;cursor:pointer;
+background:var(--ink-900);border:1px solid var(--line-soft);border-radius:14px;padding:9px 11px;transition:border-color var(--dur)}
+.card-orig:active{transform:scale(.99);border-color:rgba(76,195,255,.4)}
+.card-orig .th{width:40px;height:40px;border-radius:11px;overflow:hidden;background:var(--ink-700);display:grid;place-items:center;flex:none;font:700 16px var(--font-display);color:var(--cyan)}
+.card-orig .th img{width:100%;height:100%;object-fit:cover}
+.card-orig .tx{flex:1;min-width:0}
+.card-orig .t1{font:600 13px var(--font-display)}
+.card-orig .t2{font:400 11px var(--font-mono);color:var(--fg-faint);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card-orig .ic{width:16px;height:16px;color:var(--fg-faint)}
 .card-edit{display:flex;flex-direction:column;gap:13px;background:var(--ink-900);border:1px solid var(--line-soft);border-radius:16px;padding:14px}
 .card-photo-row{display:flex;align-items:center;gap:12px}
-.card-photo-prev{width:58px;height:58px;border-radius:15px;overflow:hidden;background:var(--ink-700);display:grid;place-items:center;flex:none;font:700 21px var(--font-display);color:var(--mint)}
+.card-photo-prev{width:58px;height:58px;border-radius:15px;overflow:hidden;background:var(--ink-700);display:grid;place-items:center;flex:none;font:700 21px var(--font-display);color:var(--mint);border:1px solid var(--line-soft);padding:0;cursor:pointer}
+.card-photo-prev:active{transform:scale(.96)}
 .card-photo-prev img{width:100%;height:100%;object-fit:cover}
 .card-edit-btns{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .ed{position:fixed;inset:0;z-index:52;display:flex;flex-direction:column;animation:screenIn .2s var(--ease);
@@ -369,7 +379,9 @@ background:linear-gradient(180deg,rgba(20,28,40,.92),var(--ink-900))}
 .ed-row{display:flex;align-items:center;gap:12px;min-width:0}
 .ed-lab{flex:none;width:78px;font:600 9.5px var(--font-display);letter-spacing:.14em;text-transform:uppercase;color:var(--fg-faint)}
 .ed-val{flex:none;width:56px;text-align:right;font:600 12px var(--font-mono);color:var(--mint)}
-input[type=range]{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:24px;background:transparent;cursor:pointer}
+.ed-slider{position:relative;flex:1;min-width:0;display:flex;align-items:center;padding-bottom:6px}
+.ed-zero{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:3.8%;min-width:12px;height:3px;border-radius:2px;background:rgba(54,241,180,.55);pointer-events:none}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;min-width:0;height:24px;background:transparent;cursor:pointer}
 input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,rgba(54,241,180,.55),rgba(76,195,255,.5));border:1px solid var(--line-soft)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8px;border-radius:50%;background:var(--grad-brand);border:2px solid var(--ink-950);box-shadow:0 2px 10px rgba(54,241,180,.45)}
 input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,rgba(54,241,180,.55),rgba(76,195,255,.5));border:1px solid var(--line-soft)}
@@ -381,11 +393,14 @@ font:600 9.5px var(--font-display);letter-spacing:.06em;text-align:center;transi
 .ed-tool .ic{width:18px;height:18px}
 .ed-tool:active{transform:scale(.95)}
 .ed-tool.active{background:rgba(54,241,180,.14);border-color:rgba(54,241,180,.45);color:var(--mint)}
-.ed-out-box{cursor:default;color:var(--cyan);border-color:rgba(76,195,255,.32);background:rgba(76,195,255,.08)}
-.ed-out-box:active{transform:none}
-.ed-out-box span:first-child{font:600 12px var(--font-mono)}
-.ed-out-l{font:600 8.5px var(--font-display);letter-spacing:.14em;text-transform:uppercase;color:var(--fg-faint)}
 .ed-foot{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pv{position:fixed;inset:0;z-index:53;display:flex;flex-direction:column;animation:screenIn .18s var(--ease);background:rgba(2,4,8,.98)}
+.pv-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(10px + var(--safe-t)) 14px 10px;border-bottom:1px solid var(--line-soft)}
+.pv-head .tx{min-width:0}
+.pv-t1{font:700 15px var(--font-display);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pv-t2{font:400 11px var(--font-mono);color:var(--fg-faint);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pv-stage{flex:1;min-height:0;display:grid;place-items:center;padding:16px 16px calc(16px + var(--safe-b))}
+.pv-stage img{max-width:100%;max-height:100%;object-fit:contain;border-radius:16px;border:1px solid var(--line-soft);box-shadow:0 20px 60px rgba(0,0,0,.7)}
 .toasts{position:fixed;top:calc(14px + var(--safe-t));left:50%;transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;width:max-content;max-width:92vw}
 .toast{background:rgba(14,20,29,.96);border:1px solid var(--line-soft);border-left:3px solid var(--mint);padding:10px 14px;border-radius:12px;font-size:13.5px;max-width:92vw;animation:toastIn .22s var(--ease)}
 .toast.warn{border-left-color:var(--amber)}.toast.bad{border-left-color:var(--red)}.toast.info{border-left-color:var(--cyan)}
@@ -459,6 +474,7 @@ body.has-callbar .lobby,body.has-callbar #screen-home .lobby{padding-bottom:calc
 <symbol id="i-mirror-v" viewBox="0 0 24 24"><line x1="2" y1="12" x2="22" y2="12" stroke-dasharray="3 3"/><polyline points="6 9 12 3 18 9"/><polyline points="6 15 12 21 18 15"/></symbol>
 <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/></symbol>
 <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><rect x="3" y="3" width="18" height="18" rx="2" stroke-opacity=".35"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></symbol>
 </svg>
 <section class="screen screen-lobby" id="screen-home">
 <div class="lobby">
@@ -683,12 +699,18 @@ body.has-callbar .lobby,body.has-callbar #screen-home .lobby{padding-bottom:calc
 <button class="btn btn-danger sq" id="card-remove" aria-label="Remove"><svg class="ic"><use href="#i-trash"/></svg></button>
 <button class="btn btn-soft sq" id="card-add" aria-label="Add" hidden><svg class="ic"><use href="#i-plus"/></svg></button>
 </div>
+<button class="card-orig" id="card-orig" hidden>
+<span class="th" id="card-orig-th"></span>
+<span class="tx"><span class="t1" id="card-orig-t1">Profile photo</span><span class="t2" id="card-orig-t2"></span></span>
+<svg class="ic"><use href="#i-eye"/></svg>
+</button>
 <div class="card-edit" id="card-edit-block" hidden>
 <div class="form-field"><label data-i18n="card.name">Name in your contacts</label><input id="card-name-input" type="text" maxlength="40"></div>
 <div class="card-photo-row">
-<span class="card-photo-prev" id="card-photo-prev"></span>
+<button type="button" class="card-photo-prev" id="card-photo-prev" aria-label="View photo"></button>
 <div class="avatar-btns" style="flex:1">
 <button class="btn btn-soft" id="card-photo-choose"><svg class="ic"><use href="#i-image"/></svg><span data-i18n="card.photoChoose">Choose photo</span></button>
+<button class="btn btn-soft" id="card-photo-edit" disabled><svg class="ic"><use href="#i-edit"/></svg><span data-i18n="card.editPhoto">Edit photo</span></button>
 <button class="btn btn-ghost" id="card-photo-reset" data-i18n="card.photoReset">Use profile photo</button>
 </div>
 <input type="file" id="card-photo-file" accept="image/jpeg,image/png,image/webp,image/avif,image/gif,image/bmp" hidden>
@@ -772,27 +794,33 @@ body.has-callbar .lobby,body.has-callbar #screen-home .lobby{padding-bottom:calc
 <div class="ed-frame" id="ed-frame">
 <canvas id="ed-canvas"></canvas>
 <div class="ed-grid" id="ed-grid"><i></i><i></i><i></i><i></i></div>
-<div class="ed-round" id="ed-round" hidden></div>
+<div class="ed-round" id="ed-round"></div>
 </div>
 </div>
 <div class="ed-dock">
-<div class="ed-row"><span class="ed-lab" id="ed-lab-zoom">Zoom</span><input type="range" id="ed-zoom" min="100" max="400" step="1" value="100"><span class="ed-val" id="ed-zoom-val">100%</span></div>
-<div class="ed-row"><span class="ed-lab" id="ed-lab-rot">Rotation</span><input type="range" id="ed-rot" min="-180" max="180" step="1" value="0"><span class="ed-val" id="ed-rot-val">0°</span></div>
+<div class="ed-row"><span class="ed-lab" id="ed-lab-zoom">Zoom</span><span class="ed-slider"><input type="range" id="ed-zoom" min="100" max="400" step="1" value="100"></span><span class="ed-val" id="ed-zoom-val">100%</span></div>
+<div class="ed-row"><span class="ed-lab" id="ed-lab-rot">Rotation</span><span class="ed-slider"><input type="range" id="ed-rot" min="-187" max="187" step="1" value="0"><span class="ed-zero"></span></span><span class="ed-val" id="ed-rot-val">0°</span></div>
 <div class="ed-tools">
 <button class="ed-tool" id="ed-left"><svg class="ic"><use href="#i-rot-left"/></svg><span>−90°</span></button>
 <button class="ed-tool" id="ed-right"><svg class="ic"><use href="#i-rot-right"/></svg><span>+90°</span></button>
 <button class="ed-tool" id="ed-mirror-h"><svg class="ic"><use href="#i-mirror-h"/></svg><span id="ed-mh-l">Mirror</span></button>
 <button class="ed-tool" id="ed-mirror-v"><svg class="ic"><use href="#i-mirror-v"/></svg><span id="ed-mv-l">Flip</span></button>
 <button class="ed-tool active" id="ed-grid-btn"><svg class="ic"><use href="#i-grid"/></svg><span id="ed-grid-l">Grid</span></button>
-<button class="ed-tool" id="ed-round-btn"><svg class="ic"><use href="#i-circle"/></svg><span id="ed-round-l">Round</span></button>
+<button class="ed-tool active" id="ed-round-btn"><svg class="ic"><use href="#i-circle"/></svg><span id="ed-round-l">Round</span></button>
 <button class="ed-tool" id="ed-reset"><svg class="ic"><use href="#i-swap"/></svg><span id="ed-reset-l">Reset</span></button>
-<div class="ed-tool ed-out-box"><span id="ed-out">512×512</span><span class="ed-out-l" id="ed-out-l">Output</span></div>
 </div>
 <div class="ed-foot">
 <button class="btn btn-ghost" id="ed-cancel">Cancel</button>
 <button class="btn btn-primary" id="ed-apply"><svg class="ic"><use href="#i-check"/></svg><span id="ed-apply-l">Apply</span></button>
 </div>
 </div>
+</div>
+<div class="pv" id="photo-viewer" hidden role="dialog" aria-modal="true">
+<header class="pv-head">
+<div class="tx"><div class="pv-t1" id="pv-t1"></div><div class="pv-t2" id="pv-t2"></div></div>
+<button class="icon-btn" id="pv-close" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+</header>
+<div class="pv-stage" id="pv-stage"><img id="pv-img" alt=""></div>
 </div>
 <div class="callbar" id="callbar" hidden>
 <button class="callbar-main" id="callbar-return" aria-label="Return to call">
@@ -846,9 +874,11 @@ en:{
 'contacts.title':'Contacts','contacts.searchPh':'Search in DIRECT','contacts.global':'Global DIRECT search','contacts.saved':'Saved contacts','contacts.empty':'No contacts yet. Find a nickname above, or call someone — they are added automatically.','contacts.login':'Log in on the Profile tab to search people and keep contacts.','contacts.add':'Add','contacts.added':'Saved','contacts.call':'Call','contacts.edit':'Edit contact','contacts.remove':'Remove contact','contacts.noResults':'Nothing found.',
 'presence.online':'Online','presence.lastSeen':{f:'Last seen {time}',m:'Last seen {time}',n:'Last seen {time}'},'presence.never':'No visits yet',
 'time.now':'just now','time.min':'{n} min ago','time.hour':'{n} h ago','time.day':'{n} d ago',
-'card.call':'Call','card.edit':'Edit contact','card.remove':'Remove contact','card.add':'Add to contacts','card.custom':'Your version','card.name':'Name in your contacts','card.nameHint':'Only you see this name and photo. Leave the field empty to use the profile name.','card.photoChoose':'Choose photo','card.photoReset':'Use profile photo','card.save':'Save','card.cancel':'Cancel','card.saved':'Contact updated','card.history':'Call history','card.noHistory':'No calls yet.','card.profileName':'Profile name: {name}',
+'card.call':'Call','card.edit':'Edit contact','card.remove':'Remove contact','card.add':'Add to contacts','card.custom':'Your version','card.name':'Name in your contacts','card.nameHint':'Only you see this name and photo. Leave the field empty to use the profile name.','card.photoChoose':'Choose photo','card.editPhoto':'Edit photo','card.photoReset':'Use profile photo','card.save':'Save','card.cancel':'Cancel','card.saved':'Contact updated','card.history':'Call history','card.noHistory':'No calls yet.','card.profileName':'Profile name: {name}',
+'card.profilePhoto':'Profile photo','card.profilePhotoSub':'How @{nick} looks to everyone','card.yourPhoto':'Your photo','card.viewPhoto':'View photo',
 'card.expand':'Show square photo','card.collapse':'Show wide photo','card.pullHint':'Pull down for 1:1',
-'ed.title':'Adjust photo','ed.hint':'Drag to move · pinch or scroll to zoom','ed.zoom':'Zoom','ed.rotate':'Rotation','ed.mirrorH':'Mirror','ed.mirrorV':'Flip','ed.grid':'Grid','ed.round':'Round','ed.reset':'Reset','ed.out':'Output','ed.cancel':'Cancel','ed.apply':'Apply','ed.left':'Rotate left 90°','ed.right':'Rotate right 90°',
+'pv.close':'Close',
+'ed.title':'Adjust photo','ed.hint':'Drag to move · pinch or scroll to zoom','ed.zoom':'Zoom','ed.rotate':'Rotation','ed.mirrorH':'Mirror','ed.mirrorV':'Flip','ed.grid':'Grid','ed.round':'Round','ed.reset':'Reset','ed.cancel':'Cancel','ed.apply':'Apply','ed.left':'Rotate left 90°','ed.right':'Rotate right 90°',
 'confirm.removeTitle':'Remove contact?','confirm.removeText':'{name} will disappear from your list. Call history is kept and comes back if you add this contact again.','confirm.remove':'Remove','confirm.cancel':'Cancel',
 'hist.completed':'Completed','hist.missed':'Missed','hist.declined':'Declined','hist.cancelled':'Cancelled',
 'incoming.label':'Incoming DIRECT call','incoming.accept':'Accept','incoming.decline':'Decline',
@@ -869,7 +899,7 @@ en:{
 'profile.title':'Profile','profile.guestTitle':'Anonymous','profile.guestSub':'Not signed in','profile.guestNote':'Create an account to call people by nickname, keep contacts and see who is online.','profile.edit':'Edit profile','profile.editTitle':'Edit profile','profile.memberSince':'Member since','profile.gender':'Gender','profile.youOnline':'You are online','profile.stats.contacts':'Contacts','profile.stats.calls':'Calls','profile.stats.time':'Talk time','profile.choose':'Choose image','profile.editPhoto':'Edit photo','profile.remove':'Remove','profile.name':'Display name','profile.nick':'Nickname','profile.currentPass':'Current password','profile.newPass':'New password','profile.save':'Save changes','profile.logout':'Log out','profile.passHint':'Leave blank to keep the current password.',
 'gender.label':'Gender','gender.f':'Female','gender.m':'Male','gender.n':'Not specified','gender.hint':'Used only to word messages about this person correctly.',
 'auth.nick':'Nickname','auth.pass':'Password','auth.confirm':'Confirm password','auth.name':'Display name','auth.optional':'(optional)','auth.photo':'Add photo','auth.laterNote':'Name and photo are optional — you can add or change them any time in your profile.','auth.submitLogin':'Log in','auth.submitRegister':'Create account','auth.toRegister':'No account? Create one','auth.toLogin':'Have an account? Log in',
-'toast.loggedIn':'Logged in','toast.registered':'Account created','toast.loggedOut':'Logged out','toast.profileSaved':'Profile updated','toast.contactAdded':'Contact added','toast.contactRemoved':'Contact removed','toast.camOn':'Camera enabled.','toast.camUnavail':'Camera unavailable — check permissions.','toast.noMic':'No microphone available.','toast.noCam':'No camera active.','toast.oneCam':'Only one camera found.','toast.camSwitchFail':'Could not switch camera.','toast.front':'Front camera','toast.rear':'Rear camera','toast.audioFail':'Could not apply the audio setting.','toast.copyFail':'Copy failed — long-press the link.','toast.peerDrop':'{name} lost connection — waiting…','toast.peerBack':'{name} is back.','toast.hostReconnect':'{name} is reconnecting — try again in a moment.','toast.sigReconnect':'Signalling reconnecting — the call continues.','toast.retryConn':'Retrying connection…','toast.noCamFound':'No camera — audio only.','toast.camBusy':'Camera is busy — audio only for now.','toast.camBlocked':'Camera blocked — audio only.','toast.micUnavail':'Microphone unavailable — video only.','toast.swapped':'Views swapped',
+'toast.loggedIn':'Logged in','toast.registered':'Account created','toast.loggedOut':'Logged out','toast.profileSaved':'Profile updated','toast.contactAdded':'Contact added','toast.contactRemoved':'Contact removed','toast.camOn':'Camera enabled.','toast.camUnavail':'Camera unavailable — check permissions.','toast.noMic':'No microphone available.','toast.noCam':'No camera active.','toast.oneCam':'Only one camera found.','toast.camSwitchFail':'Could not switch camera.','toast.front':'Front camera','toast.rear':'Rear camera','toast.audioFail':'Could not apply the audio setting.','toast.copyFail':'Copy failed — long-press the link.','toast.peerDrop':'{name} lost connection — waiting…','toast.peerBack':'{name} is back.','toast.hostReconnect':'{name} is reconnecting — try again in a moment.','toast.sigReconnect':'Signalling reconnecting — the call continues.','toast.retryConn':'Retrying connection…','toast.noCamFound':'No camera — audio only.','toast.camBusy':'Camera is busy — audio only for now.','toast.camBlocked':'Camera blocked — audio only.','toast.micUnavail':'Microphone unavailable — video only.','toast.swapped':'Views swapped','toast.noPhoto':'No photo to show.',
 'err.roomFull':'This call already has two people.','err.notFound':'This call does not exist or has ended.','err.rejected':'The server rejected the request.','err.server':'Cannot reach the DIRECT server.','err.denied':'DIRECT needs camera and microphone access. Allow them in Chrome site permissions, then retry.','err.insecure':'Open DIRECT over HTTPS.','err.noDevice':'No usable camera or microphone found.','err.badLink':'That does not look like a DIRECT link.','err.nickTaken':'Nickname is already taken.','err.badNick':'Nickname: 3–24 letters, digits, _ . -','err.badPass':'Password must be at least 6 characters.','err.passMatch':'Passwords do not match.','err.badLogin':'Wrong nickname or password.','err.currentPass':'Current password is incorrect.','err.storage':'Storage unavailable. Try later.','err.network':'Network error.','err.rate':'Too many requests.','err.noUser':'No user with that nickname.','err.self':'You cannot add yourself.','err.unavailable':'This person is offline or busy.','err.unauthorized':'Please log in.','err.gender':'Choose one of the options.','err.busySelf':'You are already in a call.','err.error':'Something went wrong.',
 'err.imgFormat':'This format is not supported. Use JPG, PNG, WebP or AVIF.','err.imgDecode':'Could not read this image. Try another file.','err.imgSize':'This image cannot be compressed enough. Try a smaller photo.','err.avatar':'The server rejected the image. Try another one.',
 'privacy.title':'Privacy','privacy.h1':'Direct means direct','privacy.p1':'Audio and video travel straight to the other device, DTLS-SRTP encrypted. Our server only introduces you.','privacy.h2':'What the other side can see','privacy.p2':'A direct connection reveals your IP address to the person you call. With a TURN relay the media stays encrypted.','privacy.h3':'What we keep','privacy.p3':'Accounts store a nickname, a hashed password, gender, an optional name and photo, contacts with your own names and photos, call history and the time of your last visit. Media is never recorded.','privacy.h4':'Your hardware','privacy.p4':'Camera and microphone are released the moment a call ends.',
@@ -882,9 +912,11 @@ uk:{
 'contacts.title':'Контакти','contacts.searchPh':'Пошук у DIRECT','contacts.global':'Глобальний пошук DIRECT','contacts.saved':'Збережені контакти','contacts.empty':'Контактів поки немає. Знайдіть нікнейм вище або комусь подзвоніть — контакт додасться автоматично.','contacts.login':'Увійдіть на вкладці «Профіль», щоб шукати людей і зберігати контакти.','contacts.add':'Додати','contacts.added':'Збережено','contacts.call':'Виклик','contacts.edit':'Змінити контакт','contacts.remove':'Видалити контакт','contacts.noResults':'Нічого не знайдено.',
 'presence.online':'У мережі','presence.lastSeen':{f:'Була в мережі {time}',m:'Був у мережі {time}',n:'Останній візит {time}'},'presence.never':'Ще не було візитів',
 'time.now':'щойно','time.min':'{n} хв тому','time.hour':'{n} год тому','time.day':'{n} дн. тому',
-'card.call':'Виклик','card.edit':'Змінити контакт','card.remove':'Видалити контакт','card.add':'Додати в контакти','card.custom':'Ваша версія','card.name':'Ім’я у ваших контактах','card.nameHint':'Це ім’я та фото бачите лише ви. Порожнє поле — ім’я з профілю.','card.photoChoose':'Обрати фото','card.photoReset':'Фото з профілю','card.save':'Зберегти','card.cancel':'Скасувати','card.saved':'Контакт оновлено','card.history':'Історія дзвінків','card.noHistory':'Дзвінків ще не було.','card.profileName':'Ім’я в профілі: {name}',
+'card.call':'Виклик','card.edit':'Змінити контакт','card.remove':'Видалити контакт','card.add':'Додати в контакти','card.custom':'Ваша версія','card.name':'Ім’я у ваших контактах','card.nameHint':'Це ім’я та фото бачите лише ви. Порожнє поле — ім’я з профілю.','card.photoChoose':'Обрати фото','card.editPhoto':'Редагувати фото','card.photoReset':'Фото з профілю','card.save':'Зберегти','card.cancel':'Скасувати','card.saved':'Контакт оновлено','card.history':'Історія дзвінків','card.noHistory':'Дзвінків ще не було.','card.profileName':'Ім’я в профілі: {name}',
+'card.profilePhoto':'Фото профілю','card.profilePhotoSub':'Так @{nick} бачать усі','card.yourPhoto':'Ваше фото','card.viewPhoto':'Переглянути фото',
 'card.expand':'Показати фото 1:1','card.collapse':'Показати широке фото','card.pullHint':'Тягніть вниз — 1:1',
-'ed.title':'Налаштування фото','ed.hint':'Тягніть, щоб рухати · щипок або колесо — масштаб','ed.zoom':'Масштаб','ed.rotate':'Поворот','ed.mirrorH':'Дзеркало','ed.mirrorV':'Відбити','ed.grid':'Сітка','ed.round':'Кругле','ed.reset':'Скинути','ed.out':'Результат','ed.cancel':'Скасувати','ed.apply':'Застосувати','ed.left':'Поворот −90°','ed.right':'Поворот +90°',
+'pv.close':'Закрити',
+'ed.title':'Налаштування фото','ed.hint':'Тягніть, щоб рухати · щипок або колесо — масштаб','ed.zoom':'Масштаб','ed.rotate':'Поворот','ed.mirrorH':'Дзеркало','ed.mirrorV':'Відбити','ed.grid':'Сітка','ed.round':'Кругле','ed.reset':'Скинути','ed.cancel':'Скасувати','ed.apply':'Застосувати','ed.left':'Поворот −90°','ed.right':'Поворот +90°',
 'confirm.removeTitle':'Видалити контакт?','confirm.removeText':'{name} зникне зі списку. Історію дзвінків буде збережено — вона повернеться, якщо додати цей контакт знову.','confirm.remove':'Видалити','confirm.cancel':'Скасувати',
 'hist.completed':'Завершено','hist.missed':'Пропущено','hist.declined':'Відхилено','hist.cancelled':'Скасовано',
 'incoming.label':'Вхідний дзвінок DIRECT','incoming.accept':'Прийняти','incoming.decline':'Відхилити',
@@ -905,7 +937,7 @@ uk:{
 'profile.title':'Профіль','profile.guestTitle':'Анонім','profile.guestSub':'Без входу в акаунт','profile.guestNote':'Створіть акаунт, щоб дзвонити за нікнеймом, зберігати контакти й бачити, хто в мережі.','profile.edit':'Редагувати профіль','profile.editTitle':'Редагування профілю','profile.memberSince':'У DIRECT з','profile.gender':'Стать','profile.youOnline':'Ви в мережі','profile.stats.contacts':'Контакти','profile.stats.calls':'Дзвінки','profile.stats.time':'Час розмов','profile.choose':'Обрати зображення','profile.editPhoto':'Редагувати фото','profile.remove':'Прибрати','profile.name':'Ім’я','profile.nick':'Нікнейм','profile.currentPass':'Поточний пароль','profile.newPass':'Новий пароль','profile.save':'Зберегти зміни','profile.logout':'Вийти','profile.passHint':'Лишіть порожнім, щоб не змінювати пароль.',
 'gender.label':'Стать','gender.f':'Жіноча','gender.m':'Чоловіча','gender.n':'Не вказувати','gender.hint':'Потрібна лише для правильних формулювань у повідомленнях про людину.',
 'auth.nick':'Нікнейм','auth.pass':'Пароль','auth.confirm':'Підтвердіть пароль','auth.name':'Ім’я','auth.optional':'(необов’язково)','auth.photo':'Додати фото','auth.laterNote':'Ім’я та фото необов’язкові — їх можна додати або змінити будь-коли у профілі.','auth.submitLogin':'Увійти','auth.submitRegister':'Створити акаунт','auth.toRegister':'Немає акаунта? Створіть','auth.toLogin':'Є акаунт? Увійдіть',
-'toast.loggedIn':'Ви увійшли','toast.registered':'Акаунт створено','toast.loggedOut':'Ви вийшли','toast.profileSaved':'Профіль оновлено','toast.contactAdded':'Контакт додано','toast.contactRemoved':'Контакт видалено','toast.camOn':'Камеру ввімкнено.','toast.camUnavail':'Камера недоступна — перевірте дозволи.','toast.noMic':'Немає мікрофона.','toast.noCam':'Камера не активна.','toast.oneCam':'Лише одна камера.','toast.camSwitchFail':'Не вдалося перемкнути камеру.','toast.front':'Фронтальна камера','toast.rear':'Основна камера','toast.audioFail':'Не вдалося застосувати налаштування аудіо.','toast.copyFail':'Не вдалося скопіювати.','toast.peerDrop':'{name}: з’єднання перервано — очікуємо…','toast.peerBack':{f:'{name} повернулася.',m:'{name} повернувся.',n:'{name} знову на зв’язку.'},'toast.hostReconnect':'{name} перепідключається — спробуйте за мить.','toast.sigReconnect':'Сигналізація перепідключається — розмова триває.','toast.retryConn':'Повтор з’єднання…','toast.noCamFound':'Камеру не знайдено — лише аудіо.','toast.camBusy':'Камера зайнята — поки лише аудіо.','toast.camBlocked':'Камеру заблоковано — лише аудіо.','toast.micUnavail':'Мікрофон недоступний — лише відео.','toast.swapped':'Вікна поміняно',
+'toast.loggedIn':'Ви увійшли','toast.registered':'Акаунт створено','toast.loggedOut':'Ви вийшли','toast.profileSaved':'Профіль оновлено','toast.contactAdded':'Контакт додано','toast.contactRemoved':'Контакт видалено','toast.camOn':'Камеру ввімкнено.','toast.camUnavail':'Камера недоступна — перевірте дозволи.','toast.noMic':'Немає мікрофона.','toast.noCam':'Камера не активна.','toast.oneCam':'Лише одна камера.','toast.camSwitchFail':'Не вдалося перемкнути камеру.','toast.front':'Фронтальна камера','toast.rear':'Основна камера','toast.audioFail':'Не вдалося застосувати налаштування аудіо.','toast.copyFail':'Не вдалося скопіювати.','toast.peerDrop':'{name}: з’єднання перервано — очікуємо…','toast.peerBack':{f:'{name} повернулася.',m:'{name} повернувся.',n:'{name} знову на зв’язку.'},'toast.hostReconnect':'{name} перепідключається — спробуйте за мить.','toast.sigReconnect':'Сигналізація перепідключається — розмова триває.','toast.retryConn':'Повтор з’єднання…','toast.noCamFound':'Камеру не знайдено — лише аудіо.','toast.camBusy':'Камера зайнята — поки лише аудіо.','toast.camBlocked':'Камеру заблоковано — лише аудіо.','toast.micUnavail':'Мікрофон недоступний — лише відео.','toast.swapped':'Вікна поміняно','toast.noPhoto':'Немає фото для показу.',
 'err.roomFull':'У дзвінку вже двоє.','err.notFound':'Дзвінок не існує або завершився.','err.rejected':'Сервер відхилив запит.','err.server':'Немає зв’язку з сервером DIRECT.','err.denied':'DIRECT потрібен доступ до камери й мікрофона. Дозвольте їх у налаштуваннях сайту Chrome й повторіть.','err.insecure':'Відкрийте DIRECT через HTTPS.','err.noDevice':'Не знайдено камери чи мікрофона.','err.badLink':'Це не схоже на посилання DIRECT.','err.nickTaken':'Нікнейм уже зайнятий.','err.badNick':'Нікнейм: 3–24 літери, цифри, _ . -','err.badPass':'Пароль має бути не менше 6 символів.','err.passMatch':'Паролі не збігаються.','err.badLogin':'Невірний нікнейм або пароль.','err.currentPass':'Поточний пароль невірний.','err.storage':'Сховище недоступне.','err.network':'Помилка мережі.','err.rate':'Забагато запитів.','err.noUser':'Немає користувача з таким нікнеймом.','err.self':'Не можна додати себе.','err.unavailable':'Людина офлайн або зайнята.','err.unauthorized':'Увійдіть в акаунт.','err.gender':'Оберіть один із варіантів.','err.busySelf':'Ви вже у дзвінку.','err.error':'Щось пішло не так.',
 'err.imgFormat':'Цей формат не підтримується. Використайте JPG, PNG, WebP або AVIF.','err.imgDecode':'Не вдалося прочитати це зображення. Спробуйте інший файл.','err.imgSize':'Це зображення не вдається достатньо стиснути. Спробуйте менше фото.','err.avatar':'Сервер відхилив зображення. Спробуйте інше.',
 'privacy.title':'Приватність','privacy.h1':'Пряме означає пряме','privacy.p1':'Аудіо й відео йдуть прямо на інший пристрій, шифровані DTLS-SRTP. Сервер лише знайомить вас.','privacy.h2':'Що бачить інший','privacy.p2':'Пряме з’єднання показує вашу IP-адресу співрозмовнику. З TURN-релеєм медіа лишається шифрованим.','privacy.h3':'Що ми зберігаємо','privacy.p3':'Акаунти зберігають нікнейм, хеш пароля, стать, необов’язкові ім’я та фото, контакти з вашими назвами й зображеннями, історію дзвінків і час останнього візиту. Медіа ніколи не записується.','privacy.h4':'Ваше обладнання','privacy.p4':'Камера й мікрофон вивільняються в момент завершення дзвінка.',
@@ -939,6 +971,8 @@ $('card-remove').setAttribute('aria-label',t('card.remove'));
 $('card-add').setAttribute('aria-label',t('card.add'));
 $('card-close').setAttribute('aria-label',t('card.cancel'));
 $('card-pull-text').textContent=t('card.pullHint');
+$('pv-close').setAttribute('aria-label',t('pv.close'));
+$('card-photo-prev').setAttribute('aria-label',t('card.viewPhoto'));
 edLabels();
 fillAuthText();buildGenderUI();remountAll();
 if(['waiting','joining','calling'].includes(S.phase))configurePrep(S.prepMode);
@@ -1203,45 +1237,64 @@ const S={lang:'en',screen:'home',phase:'idle',prepMode:'waiting',endReason:null,
 stream:null,remoteStream:null,swapped:false,facing:'user',micOn:true,camOn:true,multiCam:true,
 quality:{priority:'balanced',res:'auto',fps:30},scaleIdx:0,
 prefs:{ec:true,ns:true,agc:true},peerMic:true,peerCam:true,
-session:null,diag:null,lastView:null,callStart:0,waitStart:0,clockInt:null,connectTimeout:null,connectAttempts:0,wakeLock:null,layer:null,pop:null,
+session:null,diag:null,lastView:null,callStart:0,waitStart:0,clockInt:null,connectTimeout:null,connectAttempts:0,wakeLock:null,layer:null,pop:null,popBack:null,
 busy:false,flipBusy:false,audioBusy:false,retryAction:null,offlineToasted:false,pipCorner:'br',
 auth:null,authMode:'login',pendingAvatar:null,regAvatar:null,regGender:null,profileGender:null,stats:null,
 profileBaseAvatar:'',profileBaseName:'',profileBaseNick:'',profileBaseGender:'n',
 contacts:[],global:[],query:'',searchTimer:null,history:{},presence:{},presenceInt:null,
 card:null,cardDraft:null,cardEditing:false,
-peer:null,incoming:null,tab:'home',returnTab:'home'};
+peer:null,incoming:null,incomingBack:null,tab:'home',returnTab:'home'};
 const store={get(k){try{return localStorage.getItem(k);}catch{return null;}},set(k,v){try{localStorage.setItem(k,v);}catch{}},del(k){try{localStorage.removeItem(k);}catch{}}};
 const sess={get(){try{return JSON.parse(sessionStorage.getItem('direct-session')??'null');}catch{return null;}},set(v){try{sessionStorage.setItem('direct-session',JSON.stringify(v));}catch{}},clear(){try{sessionStorage.removeItem('direct-session');}catch{}}};
 const signaling=new Signaling();
 const screens={home:$('screen-home'),contacts:$('screen-contacts'),settings:$('screen-settings'),profile:$('screen-profile'),prep:$('screen-prep'),call:$('screen-call'),ended:$('screen-ended')};
 const isLive=()=>LIVE_PHASES.includes(S.phase);
+/* ---- system Back button ---- */
+const backStack=[];let backGuard=false,backSkip=0,backTimer=null;
+function backApply(){
+backTimer=null;
+const need=backStack.length>0||S.screen!=='home';
+if(need&&!backGuard){backGuard=true;try{history.pushState({direct:1},'',location.href);}catch{}}
+else if(!need&&backGuard){backGuard=false;backSkip++;try{history.back();}catch{backSkip--;}}
+}
+function backSync(){clearTimeout(backTimer);backTimer=setTimeout(backApply,0);}
+function backOpen(fn){const tok={fn};backStack.push(tok);backSync();return tok;}
+function backClose(tok){if(!tok)return;const i=backStack.indexOf(tok);if(i>=0)backStack.splice(i,1);backSync();}
+window.addEventListener('popstate',()=>{
+if(backSkip>0){backSkip--;return;}
+backGuard=false;
+const tok=backStack.pop();
+if(tok){try{tok.fn();}catch{}backSync();return;}
+if(S.screen!=='home'){showScreen('home');backSync();}
+});
 function showScreen(name){
 S.screen=name;
 for(const[k,el]of Object.entries(screens))el.hidden=k!==name;
 document.body.classList.toggle('in-call',name==='call');
 if(['home','contacts','settings','profile'].includes(name)){S.tab=name;for(const b of document.querySelectorAll('.tab'))b.classList.toggle('active',b.dataset.tab===name);}
 if(name!=='call')closePop();
-updateCallbar();syncPresenceLoop();
+updateCallbar();syncPresenceLoop();backSync();
 if(name==='home')requestAnimationFrame(fitTagline);
 }
 function toast(text,kind='info'){const box=$('toasts');while(box.children.length>=3)box.firstChild.remove();const el=document.createElement('div');el.className='toast '+kind;el.textContent=text;box.append(el);setTimeout(()=>el.remove(),3600);}
 const setIcon=(b,n)=>b.querySelector('use')?.setAttribute('href','#i-'+n);
 function fitTagline(){const mark=document.querySelector('.brand-mark'),span=$('brand-tag-text');if(!mark||!span)return;const target=mark.getBoundingClientRect().width;if(!target)return;span.style.letterSpacing='0px';span.style.marginRight='0px';const nat=span.getBoundingClientRect().width,len=(span.textContent||'').length;if(!nat||!len)return;let ex=(target-nat)/len;if(ex<0)ex=0;span.style.letterSpacing=ex.toFixed(2)+'px';span.style.marginRight=(-ex).toFixed(2)+'px';}
-function openLayer(sheet,scrim){closeImageEditor(false);closePop();closeLayer(true);S.layer={sheet,scrim};sheet.hidden=false;scrim.hidden=false;requestAnimationFrame(()=>{sheet.classList.add('show');scrim.classList.add('show');});showCallUi();}
+function openLayer(sheet,scrim){closeImageEditor(false);closePhotoViewer();closePop();closeLayer(true);S.layer={sheet,scrim,back:null};sheet.hidden=false;scrim.hidden=false;S.layer.back=backOpen(()=>closeLayer(true));requestAnimationFrame(()=>{sheet.classList.add('show');scrim.classList.add('show');});showCallUi();}
 function closeLayer(instant=false){
-if(!S.layer)return;const{sheet,scrim}=S.layer;S.layer=null;
+if(!S.layer)return;const{sheet,scrim,back}=S.layer;S.layer=null;backClose(back);
 sheet.classList.remove('show');scrim.classList.remove('show');
 if(sheet===$('contact-card')){S.card=null;S.cardEditing=false;S.cardDraft=null;CA.p=0;}
 if(instant){sheet.hidden=true;scrim.hidden=true;}else setTimeout(()=>{sheet.hidden=true;scrim.hidden=true;},300);
 showCallUi();syncPresenceLoop();
 }
-let confirmResolve=null;
+let confirmResolve=null,confirmBack=null;
 function askConfirm(title,text,ok){
 $('confirm-title').textContent=title;$('confirm-text').textContent=text;$('confirm-ok').textContent=ok;$('confirm-cancel').textContent=t('confirm.cancel');
 $('confirm-scrim').hidden=false;$('confirm-modal').hidden=false;
+confirmBack=backOpen(()=>closeConfirm(false));
 return new Promise(r=>{confirmResolve=r;});
 }
-function closeConfirm(v){$('confirm-scrim').hidden=true;$('confirm-modal').hidden=true;if(confirmResolve){const r=confirmResolve;confirmResolve=null;r(v);}}
+function closeConfirm(v){$('confirm-scrim').hidden=true;$('confirm-modal').hidden=true;backClose(confirmBack);confirmBack=null;if(confirmResolve){const r=confirmResolve;confirmResolve=null;r(v);}}
 function showCallUi(){screens.call.classList.remove('idle');}
 function toggleCallUi(){if(S.pop){closePop();return;}screens.call.classList.toggle('idle');}
 function positionPop(){
@@ -1262,6 +1315,7 @@ S.pop=which;
 $('pop-scrim').hidden=false;
 const pop=which==='audio'?$('pop-audio'):$('pop-video');
 pop.hidden=false;
+S.popBack=backOpen(closePop);
 syncMounts();positionPop();
 $('btn-quick-audio').classList.toggle('accent',which==='audio');
 $('btn-quick-video').classList.toggle('accent',which==='video');
@@ -1269,7 +1323,8 @@ $('btn-quick-audio').setAttribute('aria-expanded',String(which==='audio'));
 $('btn-quick-video').setAttribute('aria-expanded',String(which==='video'));
 }
 function closePop(){
-S.pop=null;
+if(!S.pop){$('pop-scrim').hidden=true;$('pop-audio').hidden=true;$('pop-video').hidden=true;return;}
+S.pop=null;backClose(S.popBack);S.popBack=null;
 $('pop-scrim').hidden=true;$('pop-audio').hidden=true;$('pop-video').hidden=true;
 $('btn-quick-audio').classList.remove('accent');$('btn-quick-video').classList.remove('accent');
 $('btn-quick-audio').setAttribute('aria-expanded','false');
@@ -1319,6 +1374,23 @@ for(const u of S.global)u.presence=S.presence[u.id]||u.presence;
 if(!screens.contacts.hidden)renderContacts();
 if(S.card)paintPresence($('card-pres'),cardDisplay());
 }catch{}
+}
+/* ---- photo viewer ---- */
+const PV={open:false,back:null};
+function openPhotoViewer(src,title,sub){
+const p=safePhoto(src);
+if(!p){toast(t('toast.noPhoto'),'warn');return;}
+PV.open=true;
+$('pv-img').src=p;
+$('pv-t1').textContent=title||'';
+$('pv-t2').textContent=sub||'';
+$('photo-viewer').hidden=false;
+PV.back=backOpen(closePhotoViewer);
+}
+function closePhotoViewer(){
+if(!PV.open)return;
+PV.open=false;$('photo-viewer').hidden=true;$('pv-img').removeAttribute('src');
+backClose(PV.back);PV.back=null;
 }
 function vidRes(s){return s&&s.w&&s.h?s.w+'×'+s.h:null;}
 function vidFps(s){return s&&s.fps!=null?s.fps+' '+t('hud.fps'):null;}
@@ -1439,8 +1511,7 @@ $('stat-time').textContent=st?fmtTotal(st.ms):'—';
 $('prof-since').textContent=st?.since?new Date(st.since).toLocaleDateString(S.lang==='uk'?'uk-UA':'en-GB',{day:'2-digit',month:'long',year:'numeric'}):'—';
 const pa=S.pendingAvatar!==null?safePhoto(S.pendingAvatar):null;
 $('profile-avatar').innerHTML=pa?'<img src="'+pa+'" alt="">':(S.pendingAvatar!==null?initialOf(u):avatarHTML(u));
-const editable=S.pendingAvatar!==null?safePhoto(S.pendingAvatar):safePhoto(u.avatar);
-$('btn-avatar-edit').disabled=!editable;
+$('btn-avatar-edit').disabled=!(S.pendingAvatar!==null?safePhoto(S.pendingAvatar):safePhoto(u.avatar));
 }
 buildGenderUI();syncProfileSave();
 }
@@ -1468,10 +1539,14 @@ $('auth-confirm-wrap').hidden=!reg;$('auth-extra').hidden=!reg;
 syncAuthSubmit();
 }
 function resetRegExtras(){S.regAvatar=null;S.regGender=null;$('auth-avatar').innerHTML='<svg class="ic"><use href="#i-user"/></svg>';$('btn-auth-avatar-clear').hidden=true;buildGenderUI();syncAuthSubmit();}
+/* ---- photo editor ---- */
 const IMG_LIMIT=190000;
 const IMG_BAD_TYPE=/^image\/(heic|heif|heic-sequence|heif-sequence|tiff|x-tiff|svg\+xml)$/i;
 const IMG_BAD_EXT=/\.(heic|heif|tif|tiff|svg)$/i;
 const ED_STEPS=[[512,.85],[448,.82],[384,.78],[320,.75],[256,.72],[192,.7]];
+const ROT_BAND=7,ROT_RAW=187;
+const rotRawToDeg=r=>Math.abs(r)<=ROT_BAND?0:(r>0?r-ROT_BAND:r+ROT_BAND);
+const rotDegToRaw=d=>d===0?0:(d>0?d+ROT_BAND:d-ROT_BAND);
 async function decodeImage(file){
 if(typeof createImageBitmap==='function'){
 try{return await createImageBitmap(file,{imageOrientation:'from-image'});}catch{}
@@ -1484,7 +1559,7 @@ img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('decode'));};
 img.src=url;
 });
 }
-const ED={open:false,img:null,W:0,H:0,V:0,zoom:1,angle:0,mx:1,my:1,tx:0,ty:0,size:512,grid:true,round:false,cb:null,raf:0,ptrs:new Map(),drag:null,pinch:null};
+const ED={open:false,img:null,W:0,H:0,V:0,zoom:1,angle:0,mx:1,my:1,tx:0,ty:0,size:512,grid:true,round:true,cb:null,back:null,raf:0,ptrs:new Map(),drag:null,pinch:null};
 function edCover(){
 const c=Math.abs(Math.cos(ED.angle)),s=Math.abs(Math.sin(ED.angle));
 return ED.V*(c+s)/Math.min(ED.W,ED.H);
@@ -1529,12 +1604,11 @@ function edSync(){
 $('ed-zoom').value=String(Math.round(ED.zoom*100));
 $('ed-zoom-val').textContent=Math.round(ED.zoom*100)+'%';
 const deg=Math.round(ED.angle*180/Math.PI);
-$('ed-rot').value=String(deg);
+$('ed-rot').value=String(rotDegToRaw(deg));
 $('ed-rot-val').textContent=deg+'°';
 const tog=(id,on)=>{const b=$(id);b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));};
 tog('ed-mirror-h',ED.mx<0);tog('ed-mirror-v',ED.my<0);tog('ed-grid-btn',ED.grid);tog('ed-round-btn',ED.round);
 $('ed-grid').hidden=!ED.grid;$('ed-round').hidden=!ED.round;
-$('ed-out').textContent=ED.size+'×'+ED.size;
 edQueue();
 }
 function edLabels(){
@@ -1549,7 +1623,6 @@ $('ed-mv-l').textContent=t('ed.mirrorV');
 $('ed-grid-l').textContent=t('ed.grid');
 $('ed-round-l').textContent=t('ed.round');
 $('ed-reset-l').textContent=t('ed.reset');
-$('ed-out-l').textContent=t('ed.out');
 $('ed-left').setAttribute('aria-label',t('ed.left'));$('ed-left').title=t('ed.left');
 $('ed-right').setAttribute('aria-label',t('ed.right'));$('ed-right').title=t('ed.right');
 $('ed-mirror-h').setAttribute('aria-label',t('ed.mirrorH'));
@@ -1594,6 +1667,7 @@ ED.open=false;$('img-editor').hidden=true;
 if(ED.raf){cancelAnimationFrame(ED.raf);ED.raf=0;}
 try{ED.img?.close?.();}catch{}
 ED.img=null;ED.cb=null;ED.ptrs.clear();ED.drag=null;ED.pinch=null;
+backClose(ED.back);ED.back=null;
 $('ed-frame').classList.remove('dragging');
 }
 function closeImageEditor(apply){
@@ -1610,8 +1684,10 @@ if(!w||!h){try{img.close?.();}catch{}toast(t('err.imgDecode'),'bad');return;}
 closeImageEditor(false);
 ED.img=img;ED.W=w;ED.H=h;ED.cb=cb;ED.V=0;
 ED.zoom=1;ED.angle=0;ED.mx=1;ED.my=1;ED.tx=0;ED.ty=0;
+ED.grid=true;ED.round=true;
 ED.open=true;
 $('img-editor').hidden=false;
+ED.back=backOpen(()=>closeImageEditor(false));
 edLabels();edLayout();edSync();
 requestAnimationFrame(()=>{edLayout();edSync();});
 }
@@ -1660,7 +1736,7 @@ frame.addEventListener('pointercancel',edUp);
 frame.addEventListener('wheel',e=>{if(!ED.open)return;e.preventDefault();ED.zoom=clamp(ED.zoom*Math.exp(-e.deltaY*0.0016),1,4);edSync();},{passive:false});
 frame.addEventListener('dblclick',()=>{if(ED.open)edReset();});
 $('ed-zoom').addEventListener('input',e=>{ED.zoom=clamp(Number(e.target.value)/100,1,4);edSync();});
-$('ed-rot').addEventListener('input',e=>{ED.angle=Number(e.target.value)*Math.PI/180;edSync();});
+$('ed-rot').addEventListener('input',e=>{ED.angle=rotRawToDeg(Number(e.target.value))*Math.PI/180;edSync();});
 $('ed-left').addEventListener('click',()=>edRotate(-90));
 $('ed-right').addEventListener('click',()=>edRotate(90));
 $('ed-mirror-h').addEventListener('click',()=>{ED.mx=-ED.mx;edSync();});
@@ -1672,6 +1748,8 @@ $('ed-close').addEventListener('click',()=>closeImageEditor(false));
 $('ed-cancel').addEventListener('click',()=>closeImageEditor(false));
 $('ed-apply').addEventListener('click',()=>closeImageEditor(true));
 $('img-editor').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName!=='BUTTON'){e.preventDefault();closeImageEditor(true);}});
+$('pv-close').addEventListener('click',closePhotoViewer);
+$('pv-stage').addEventListener('click',e=>{if(e.target===$('pv-stage'))closePhotoViewer();});
 }
 async function submitAuth(e){
 e.preventDefault();const err=$('auth-error');err.hidden=true;
@@ -1804,7 +1882,7 @@ if(edit&&S.card.saved)startCardEdit();
 function cardDisplay(){const c=S.card;return {alias:c.alias,name:c.baseName,nickname:c.nickname,photo:c.photo,avatar:c.basePhoto,gender:c.gender,presence:c.presence,id:c.id};}
 function renderCard(){
 const c=S.card;if(!c)return;
-const d=cardDisplay(),name=displayName(d),photo=displayPhoto(d);
+const d=cardDisplay(),name=displayName(d),photo=displayPhoto(d),base=safePhoto(c.basePhoto);
 $('card-photo').hidden=!photo;$('card-fallback').hidden=!!photo;
 if(photo)$('card-photo').src=photo;else $('card-initial').textContent=initialOf(d);
 $('card-hero-bg').style.backgroundImage=photo?'url("'+photo+'")':'none';
@@ -1814,6 +1892,12 @@ paintPresence($('card-pres'),d);
 $('card-badge').hidden=!(c.alias||c.photo);
 $('card-edit').hidden=!c.saved;$('card-remove').hidden=!c.saved;$('card-add').hidden=c.saved;
 $('card-edit-block').hidden=!S.cardEditing;
+$('card-orig').hidden=!base;
+if(base){
+$('card-orig-th').innerHTML='<img src="'+base+'" alt="">';
+$('card-orig-t1').textContent=t('card.profilePhoto');
+$('card-orig-t2').textContent=t('card.profilePhotoSub',{nick:c.nickname});
+}
 renderCardHistory();syncCardSave();
 }
 function startCardEdit(){
@@ -1829,6 +1913,7 @@ function renderCardDraft(){
 const p=safePhoto(S.cardDraft?.photo||S.card.basePhoto);
 $('card-photo-prev').innerHTML=p?'<img src="'+p+'" alt="">':initialOf(cardDisplay());
 $('card-photo-reset').hidden=!S.cardDraft?.photo;
+$('card-photo-edit').disabled=!p;
 syncCardSave();
 }
 async function saveCard(){
@@ -1891,6 +1976,19 @@ d=null;
 hero.addEventListener('pointerup',cardUp);
 hero.addEventListener('pointercancel',()=>{if(d){hero.classList.remove('dragging');snapCard(CA.p>0.4?1:0);d=null;}});
 $('card-aspect').addEventListener('click',()=>snapCard(CA.p>0.5?0:1));
+$('card-orig').addEventListener('click',()=>{if(S.card)openPhotoViewer(S.card.basePhoto,t('card.profilePhoto'),'@'+S.card.nickname);});
+$('card-photo-prev').addEventListener('click',()=>{
+if(!S.card)return;
+const own=safePhoto(S.cardDraft?.photo);
+if(own)openPhotoViewer(own,t('card.yourPhoto'),'@'+S.card.nickname);
+else openPhotoViewer(S.card.basePhoto,t('card.profilePhoto'),'@'+S.card.nickname);
+});
+$('card-photo-edit').addEventListener('click',()=>{
+if(!S.card)return;
+const src=safePhoto(S.cardDraft?.photo)||safePhoto(S.card.basePhoto);
+if(!src)return;
+editImageData(src,data=>{if(!S.cardDraft)S.cardDraft={name:$('card-name-input').value,photo:''};S.cardDraft.photo=data;renderCardDraft();});
+});
 }
 const videoTrack=()=>S.stream?.getVideoTracks()[0]??null;
 const audioTrack=()=>S.stream?.getAudioTracks()[0]??null;
@@ -2031,7 +2129,7 @@ function endCall(reason){
 if(S.phase==='ended')return;
 S.endVars=peerVars();
 lastDuration=S.callStart?Date.now()-S.callStart:0;S.phase='ended';S.endReason=reason;
-clearTimeout(S.connectTimeout);stopClock();closePop();
+clearTimeout(S.connectTimeout);stopClock();closePop();closePhotoViewer();
 S.diag?.stop();S.diag=null;S.session?.close();S.session=null;releaseWakeLock();closeLayer(true);hideIncoming();
 if(S.roomId)signaling.send({type:'leave'});
 signaling.clearSession();sess.clear();stopMedia();
@@ -2107,8 +2205,14 @@ const peer=S.peer;S.phase='idle';S.roomId=null;S.token=null;S.role=null;S.retryA
 if(wasCalling){S.endVars={name:peer?displayName(peer):t('who.subscriber'),g:peer?.gender||'m'};lastDuration=0;S.phase='ended';S.endReason='cancelled';renderEnd('cancelled');showScreen('ended');}
 else showScreen(S.returnTab||S.tab||'home');
 }
-function showIncoming(d){S.incoming=d;S.peer=withAlias(d.from);$('incoming-avatar').innerHTML=avatarHTML(S.peer);$('incoming-who').textContent=displayName(S.peer);$('incoming').hidden=false;}
-function hideIncoming(){S.incoming=null;$('incoming').hidden=true;}
+function showIncoming(d){
+S.incoming=d;S.peer=withAlias(d.from);
+$('incoming-avatar').innerHTML=avatarHTML(S.peer);
+$('incoming-who').textContent=displayName(S.peer);
+$('incoming').hidden=false;
+backClose(S.incomingBack);S.incomingBack=backOpen(declineIncoming);
+}
+function hideIncoming(){S.incoming=null;$('incoming').hidden=true;backClose(S.incomingBack);S.incomingBack=null;}
 async function acceptIncoming(){
 if(!S.incoming)return;const id=S.incoming.id;const btn=$('btn-accept');btn.classList.add('loading');
 beginPhase('joining','join');
@@ -2254,7 +2358,8 @@ $('privacy-handle').addEventListener('click',()=>closeLayer());
 $('privacy-scrim').addEventListener('click',()=>closeLayer());
 document.addEventListener('keydown',e=>{
 if(e.key!=='Escape')return;
-if(ED.open)closeImageEditor(false);
+if(PV.open)closePhotoViewer();
+else if(ED.open)closeImageEditor(false);
 else if(confirmResolve)closeConfirm(false);
 else if(S.pop)closePop();
 else closeLayer();
