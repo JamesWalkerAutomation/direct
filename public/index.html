@@ -44,18 +44,22 @@ button{font-family:inherit;color:inherit}
 .screen-lobby{display:grid;overflow-y:auto}
 .screen-call{display:block;overflow:hidden;background:#000}
 @keyframes screenIn{from{opacity:0}to{opacity:1}}
+@keyframes swipeNext{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+@keyframes swipePrev{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
+.screen.swipe-next{animation:swipeNext .26s var(--ease)}
+.screen.swipe-prev{animation:swipePrev .26s var(--ease)}
 .lobby{margin:auto;width:min(460px,100%);padding:calc(22px + var(--safe-t)) 20px calc(var(--tabs-h) + var(--safe-b) + 20px);display:flex;flex-direction:column;gap:16px}
 #screen-contacts .lobby,#screen-settings .lobby,#screen-profile .lobby{margin:0 auto}
 #screen-home{overflow:hidden}
-#screen-home .lobby{height:100%;justify-content:center;overflow:hidden;gap:clamp(12px,3vh,20px);padding:calc(14px + var(--safe-t)) 22px calc(var(--tabs-h) + var(--safe-b) + 14px)}
-#screen-home .brand{margin-bottom:clamp(8px,2.2vh,20px)}
+#screen-home .lobby{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:10px;overflow:hidden;padding:calc(14px + var(--safe-t)) 22px calc(var(--tabs-h) + var(--safe-b) + 10px)}
+.home-main{align-self:center;width:100%;min-height:0;display:flex;flex-direction:column;gap:clamp(12px,3vh,20px)}
+.home-privacy{justify-self:center;align-self:end;padding:8px 12px;margin-bottom:2px}
+#screen-home .brand{margin-bottom:clamp(6px,2vh,18px)}
 body.has-callbar .lobby{padding-bottom:calc(var(--tabs-h) + var(--safe-b) + 90px)}
 body.has-callbar #screen-home{overflow-y:auto}
 body.has-callbar #screen-home .lobby{height:auto;min-height:100%;padding-bottom:calc(var(--tabs-h) + var(--safe-b) + 90px)}
 .brand{display:grid;justify-items:center;width:max-content;max-width:100%;margin-inline:auto}
 .brand-mark{font-family:var(--font-title);font-optical-sizing:auto;font-weight:400;font-variation-settings:"BLED" 0,"SCAN" 0;font-size:clamp(26px,min(10.5vw,8vh),52px);letter-spacing:.14em;padding-left:.14em;line-height:1;text-align:center;white-space:nowrap;max-width:100%}
-.brand-tag{font-family:var(--font-brand);width:100%;margin-top:clamp(8px,1.6vh,12px);color:var(--fg-dim);font-size:clamp(11px,2.3vh,15px);line-height:1.2;white-space:nowrap;text-align:center}
-#brand-tag-text{display:inline-block;white-space:nowrap}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
 #screen-prep{overflow:hidden}
 #screen-prep .lobby{height:100%;margin:0 auto;justify-content:center;overflow:hidden;gap:clamp(7px,1.5vh,13px);padding:calc(10px + var(--safe-t)) 20px calc(var(--tabs-h) + var(--safe-b) + 10px)}
@@ -165,9 +169,9 @@ font:400 12px var(--font-mono);color:var(--fg-dim)}
 .pop-group+.pop-group{margin-top:16px}
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:rgba(8,12,19,.96);border-top:1px solid var(--line-soft);padding:6px 6px calc(6px + var(--safe-b))}
 body.in-call .tabbar{display:none}
-.tab{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;cursor:pointer;color:var(--fg-faint);font:600 10.5px var(--font-display);padding:6px 2px;border-radius:12px;transition:color var(--dur)}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;cursor:pointer;color:var(--fg-faint);font:600 10.5px var(--font-display);padding:6px 2px;border-radius:12px;transition:color var(--dur),background var(--dur)}
 .tab .ic{width:21px;height:21px}
-.tab.active{color:var(--mint)}
+.tab.active{color:var(--mint);background:rgba(54,241,180,.08)}
 .tab:active{transform:scale(.95)}
 .callbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--tabs-h) + var(--safe-b) + 10px);z-index:35;
 width:min(460px,calc(100% - 20px));display:flex;align-items:center;gap:8px;padding:8px;border-radius:20px;overflow:hidden;
@@ -198,8 +202,9 @@ border:1px solid rgba(54,241,180,.30);box-shadow:0 14px 34px rgba(0,0,0,.55),0 0
 .remote-placeholder{position:absolute;inset:0;z-index:1;display:grid;place-content:center;justify-items:center;gap:18px;background:radial-gradient(600px 400px at 50% 40%,rgba(76,195,255,.08),transparent),var(--ink-950);transition:opacity .3s}
 .remote-placeholder.gone{opacity:0;pointer-events:none}
 .connect-ring{width:64px;height:64px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--mint);animation:rot 1s linear infinite}
-.ph-cam{width:40px;height:40px;color:var(--fg-faint)}
-#placeholder-text{color:var(--fg-dim);font-size:14px}
+.ph-line{display:flex;align-items:center;justify-content:center;gap:10px;max-width:min(440px,calc(100vw - 44px));text-align:left}
+.ph-cam{width:26px;height:26px;color:var(--fg-faint)}
+#placeholder-text{color:var(--fg-dim);font-size:14.5px;min-width:0}
 .scrim{position:absolute;left:0;right:0;height:170px;z-index:2;pointer-events:none;transition:opacity .25s}
 .scrim-top{top:0;background:linear-gradient(180deg,rgba(4,6,10,.88),transparent)}
 .scrim-bottom{bottom:0;background:linear-gradient(0deg,rgba(4,6,10,.85),transparent)}
@@ -447,7 +452,7 @@ background:radial-gradient(900px 420px at 12% 0%,rgba(76,195,255,.10),transparen
 @media (orientation:landscape) and (max-height:520px){
 :root{--tabs-h:52px}
 .lobby{gap:12px;width:min(620px,100%)}
-#screen-home .lobby{gap:clamp(7px,1.8vh,12px)}
+.home-main{gap:clamp(7px,1.8vh,12px)}
 .brand-mark{font-size:clamp(22px,min(8vw,7vh),36px)}
 #screen-prep .prep-sub{display:none}
 .preview-card,.rings{height:clamp(80px,20vh,130px)}
@@ -469,7 +474,7 @@ body.has-callbar .lobby,body.has-callbar #screen-home .lobby{padding-bottom:calc
 .ed-tool{padding:6px 4px}
 .ed-stage{padding:8px}
 }
-@media (max-width:359px){.controls{gap:8px;padding:8px 10px}.ctl{width:48px;height:48px}.ctl-end{width:58px;height:50px}.tab{font-size:9.5px}.contact-btns .btn{width:40px}.callbar-name{font-size:13.5px}.card-actions .btn{padding:12px 10px;font-size:13px}.card-actions .btn.sq{width:42px}.stat b{font-size:17px}.vh-val{font-size:10.5px}.status-pill{font-size:11.5px;padding:6px 10px}.icon-btn.small{width:31px;height:31px}.diag{column-gap:9px}.diag dt{font-size:11.5px}.diag dd{font-size:11px}.pop .chip{padding:6px 8px;font-size:11px}.ed-lab{width:62px}.ed-val{width:48px}.ed-tool{font-size:8.5px}.hist-when{font-size:10px}.hist-dur{min-width:38px}.peer-muted{font-size:11.5px;padding:7px 11px}}
+@media (max-width:359px){.controls{gap:8px;padding:8px 10px}.ctl{width:48px;height:48px}.ctl-end{width:58px;height:50px}.tab{font-size:9.5px}.contact-btns .btn{width:40px}.callbar-name{font-size:13.5px}.card-actions .btn{padding:12px 10px;font-size:13px}.card-actions .btn.sq{width:42px}.stat b{font-size:17px}.vh-val{font-size:10.5px}.status-pill{font-size:11.5px;padding:6px 10px}.icon-btn.small{width:31px;height:31px}.diag{column-gap:9px}.diag dt{font-size:11.5px}.diag dd{font-size:11px}.pop .chip{padding:6px 8px;font-size:11px}.ed-lab{width:62px}.ed-val{width:48px}.ed-tool{font-size:8.5px}.hist-when{font-size:10px}.hist-dur{min-width:38px}.peer-muted{font-size:11.5px;padding:7px 11px}.home-privacy{font-size:12px}}
 @media (prefers-reduced-motion:reduce){.rings i,.dot.ok,.dot.warn,.live-mini,.unlock,.incoming .avatar,.callbar::before,.pres.on .pd,.pop,.card-pull-hint{animation:none}*{transition-duration:.01ms!important}}
 </style>
 </head>
@@ -519,10 +524,8 @@ body.has-callbar .lobby,body.has-callbar #screen-home .lobby{padding-bottom:calc
 </svg>
 <section class="screen screen-lobby" id="screen-home">
 <div class="lobby">
-<header class="brand">
-<div class="brand-mark">DIRECT</div>
-<p class="brand-tag"><span id="brand-tag-text">nothing in between</span></p>
-</header>
+<div class="home-main">
+<header class="brand"><div class="brand-mark">DIRECT</div></header>
 <button id="btn-create" class="btn btn-primary btn-xl"><svg class="ic"><use href="#i-video"/></svg><span data-i18n="home.create">Create call</span></button>
 <div class="or"><span data-i18n="home.or">or join with a link</span></div>
 <form id="form-join" class="join-row" autocomplete="off">
@@ -530,7 +533,8 @@ body.has-callbar .lobby,body.has-callbar #screen-home .lobby{padding-bottom:calc
 <button class="btn btn-ghost" type="submit" data-i18n="home.join">Join</button>
 </form>
 <p id="join-error" class="field-error" hidden></p>
-<button class="linklike" id="btn-privacy-home" data-i18n="home.privacy">How DIRECT handles privacy</button>
+</div>
+<button class="linklike home-privacy" id="btn-privacy-home" data-i18n="home.privacy">How DIRECT handles privacy</button>
 </div>
 </section>
 <section class="screen screen-lobby" id="screen-contacts" hidden>
@@ -556,7 +560,6 @@ body.has-callbar .lobby,body.has-callbar #screen-home .lobby{padding-bottom:calc
 </section>
 <section class="group"><h3 data-i18n="settings.video">Video quality</h3><div id="set-video-mount"></div></section>
 <section class="group"><h3 data-i18n="settings.audio">Audio</h3><div id="set-audio-mount"></div></section>
-<button class="linklike" id="btn-privacy-settings" data-i18n="settings.privacy">Privacy</button>
 </div>
 </section>
 <section class="screen screen-lobby" id="screen-profile" hidden>
@@ -634,8 +637,7 @@ body.has-callbar .lobby,body.has-callbar #screen-home .lobby{padding-bottom:calc
 <video id="remote-video" autoplay playsinline></video>
 <div class="remote-placeholder" id="remote-placeholder">
 <div class="connect-ring" id="placeholder-ring"></div>
-<svg class="ic ph-cam" id="placeholder-cam" hidden><use href="#i-video-off"/></svg>
-<p id="placeholder-text">Connecting…</p>
+<div class="ph-line"><svg class="ic ph-cam" id="placeholder-cam" hidden><use href="#i-video-off"/></svg><p id="placeholder-text">Connecting…</p></div>
 </div>
 <div class="scrim scrim-top"></div><div class="scrim scrim-bottom"></div>
 <div class="tap-zone" id="tap-zone"></div>
@@ -941,7 +943,7 @@ en:{
 'call.connecting':'Connecting…','call.connected':'Connected','call.reconnecting':'Reconnecting…','call.lostRetry':'Connection lost — retrying…','call.peerCamOff':'{name} · camera off','call.peerMicOff':'{name} · microphone off','call.unlock':'Tap to hear the other side','call.direct':'Direct','call.relay':'Relay',
 'end.ok':'OK',
 'end.local.t':'Call ended','end.local.s':'Nothing was recorded.','end.peer.t':'{name} left the call','end.peer.s':'The call is over. Nothing was recorded.','end.lost.t':'Connection lost','end.lost.s':'The connection could not be restored.','end.expired.t':'This call link expired','end.expired.s':'Create a new call.','end.superseded.t':'Opened in another tab','end.superseded.s':'The call continued elsewhere.','end.insecure.t':'HTTPS required','end.insecure.s':'Open DIRECT over HTTPS in Chrome.','end.unsupported.t':'Browser not supported','end.unsupported.s':'Please use Google Chrome for Android.','end.declined.t':'Call declined','end.declined.s':'{name} declined the call.','end.missed.t':'No answer','end.missed.s':'{name} did not answer.','end.unavailable.t':'Not available','end.unavailable.s':'{name} is offline or already in a call.','end.cancelled.t':'Call cancelled','end.cancelled.s':'Nothing was recorded.','end.duration':'Duration {d}',
-'settings.title':'Settings','settings.language':'Language','settings.video':'Video quality','settings.audio':'Audio','settings.ec':'Echo cancellation','settings.ecSub':'Recommended on speakerphone','settings.ns':'Noise suppression','settings.nsSub':'Turn off for music','settings.agc':'Auto gain control','settings.agcSub':'Levels your voice','settings.privacy':'Privacy',
+'settings.title':'Settings','settings.language':'Language','settings.video':'Video quality','settings.audio':'Audio','settings.ec':'Echo cancellation','settings.ecSub':'Recommended on speakerphone','settings.ns':'Noise suppression','settings.nsSub':'Turn off for music','settings.agc':'Auto gain control','settings.agcSub':'Levels your voice',
 'q.priority':'Priority','q.resolution':'Maximum resolution','q.framerate':'Maximum frame rate','q.smooth':'Smooth','q.balanced':'Balanced','q.detail':'Sharp','q.res.auto':'Auto','q.res.1080':'1080p','q.res.720':'720p','q.res.480':'480p','q.res.360':'360p','q.fps.60':'60 fps','q.fps.30':'30 fps','q.fps.24':'24 fps','q.fps.15':'15 fps',
 'q.note.smooth':'Motion stays fluid. When the network weakens, resolution drops first and the frame rate is protected.','q.note.balanced':'A compromise between sharpness and fluidity, with a frame-rate safety floor.','q.note.detail':'The picture stays as sharp as possible. The frame rate may fall, but the safety floor still applies.',
 'q.floorNote':'Safety floor: if the frame rate drops below a usable level, DIRECT lowers the resolution until motion recovers, then raises it again when the network improves.',
@@ -979,7 +981,7 @@ uk:{
 'call.connecting':'З’єднання…','call.connected':'З’єднано','call.reconnecting':'Перепідключення…','call.lostRetry':'З’єднання втрачено — повтор…','call.peerCamOff':'{name} — камера вимкнена','call.peerMicOff':'{name} — мікрофон вимкнено','call.unlock':'Торкніться, щоб чути співрозмовника','call.direct':'Пряме','call.relay':'Релей',
 'end.ok':'OK',
 'end.local.t':'Розмову завершено','end.local.s':'Нічого не записано.','end.peer.t':{f:'{name} завершила розмову',m:'{name} завершив розмову',n:'{name}: розмову завершено'},'end.peer.s':'Розмову завершено. Нічого не записано.','end.lost.t':'З’єднання втрачено','end.lost.s':'Не вдалося відновити з’єднання.','end.expired.t':'Посилання застаріло','end.expired.s':'Створіть новий дзвінок.','end.superseded.t':'Відкрито в іншій вкладці','end.superseded.s':'Розмову продовжено в іншому місці.','end.insecure.t':'Потрібен HTTPS','end.insecure.s':'Відкрийте DIRECT через HTTPS у Chrome.','end.unsupported.t':'Браузер не підтримується','end.unsupported.s':'Використайте Google Chrome для Android.','end.declined.t':'Виклик відхилено','end.declined.s':{f:'{name} відхилила дзвінок.',m:'{name} відхилив дзвінок.',n:'{name}: дзвінок відхилено.'},'end.missed.t':'Немає відповіді','end.missed.s':{f:'{name} не відповіла.',m:'{name} не відповів.',n:'{name}: немає відповіді.'},'end.unavailable.t':'Недоступно','end.unavailable.s':'{name} зараз офлайн або вже розмовляє.','end.cancelled.t':'Виклик скасовано','end.cancelled.s':'Нічого не записано.','end.duration':'Тривалість {d}',
-'settings.title':'Налаштування','settings.language':'Мова','settings.video':'Якість відео','settings.audio':'Аудіо','settings.ec':'Придушення луни','settings.ecSub':'Рекомендовано на гучному зв’язку','settings.ns':'Придушення шуму','settings.nsSub':'Вимкніть для музики','settings.agc':'Автопідсилення','settings.agcSub':'Вирівнює гучність голосу','settings.privacy':'Приватність',
+'settings.title':'Налаштування','settings.language':'Мова','settings.video':'Якість відео','settings.audio':'Аудіо','settings.ec':'Придушення луни','settings.ecSub':'Рекомендовано на гучному зв’язку','settings.ns':'Придушення шуму','settings.nsSub':'Вимкніть для музики','settings.agc':'Автопідсилення','settings.agcSub':'Вирівнює гучність голосу',
 'q.priority':'Пріоритет','q.resolution':'Максимальна роздільність','q.framerate':'Максимальна частота кадрів','q.smooth':'Плавність','q.balanced':'Баланс','q.detail':'Чіткість','q.res.auto':'Авто','q.res.1080':'1080p','q.res.720':'720p','q.res.480':'480p','q.res.360':'360p','q.fps.60':'60 к/с','q.fps.30':'30 к/с','q.fps.24':'24 к/с','q.fps.15':'15 к/с',
 'q.note.smooth':'Рух лишається плавним. Коли мережа слабшає, першою падає роздільність, а частота кадрів захищається.','q.note.balanced':'Компроміс між чіткістю та плавністю, із запобіжною межею частоти кадрів.','q.note.detail':'Картинка максимально чітка. Частота кадрів може падати, але запобіжна межа все одно діє.',
 'q.floorNote':'Запобіжна межа: якщо частота кадрів падає нижче придатного рівня, DIRECT знижує роздільність, доки рух не відновиться, і піднімає її назад, коли мережа покращиться.',
@@ -1034,7 +1036,7 @@ if(!screens.contacts.hidden)renderContacts();
 if(S.card)renderCard();
 paintCard(CA.p,false);
 if(S.diag){S.diag.buildDom($('diag'));S.diag.render(S.lastView);}
-updateVideoHud(S.lastView);updateProfileUI();updateCallbar();updateCaptureChips();fitTagline();
+updateVideoHud(S.lastView);updateProfileUI();updateCallbar();updateCaptureChips();
 syncProfileSave();syncAuthSubmit();syncCardSave();
 if(S.pop)positionPop();
 }
@@ -1286,6 +1288,7 @@ const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const ID_RE=/^[A-Za-z0-9_-]{8,24}$/;
 const LIVE_PHASES=['waiting','calling','joining','active'];
+const TAB_ORDER=['home','contacts','settings','profile'];
 const S={lang:'en',screen:'home',phase:'idle',prepMode:'waiting',endReason:null,endVars:null,roomId:null,role:null,token:null,iceServers:[],
 stream:null,remoteStream:null,swapped:false,facing:'user',micOn:true,camOn:true,multiCam:true,callVideo:true,
 quality:{priority:'balanced',res:'auto',fps:30},scaleIdx:0,
@@ -1302,11 +1305,16 @@ const sess={get(){try{return JSON.parse(sessionStorage.getItem('direct-session')
 const signaling=new Signaling();
 const screens={home:$('screen-home'),contacts:$('screen-contacts'),settings:$('screen-settings'),profile:$('screen-profile'),prep:$('screen-prep'),call:$('screen-call'),ended:$('screen-ended')};
 const isLive=()=>LIVE_PHASES.includes(S.phase);
+const cleanURL=()=>location.pathname+location.search;
 const backStack=[];let backGuard=false,backSkip=0,backTimer=null;
 function backApply(){
 backTimer=null;
 const need=backStack.length>0||S.screen!=='home';
-if(need&&!backGuard){backGuard=true;try{history.pushState({direct:1},'',location.href);}catch{}}
+if(need&&!backGuard){
+backGuard=true;
+const url=cleanURL()+((S.roomId&&isLive())?'#'+S.roomId:'');
+try{history.pushState({direct:1},'',url);}catch{}
+}
 else if(!need&&backGuard){backGuard=false;backSkip++;try{history.back();}catch{backSkip--;}}
 }
 function backSync(){clearTimeout(backTimer);backTimer=setTimeout(backApply,0);}
@@ -1319,19 +1327,28 @@ const tok=backStack.pop();
 if(tok){try{tok.fn();}catch{}backSync();return;}
 if(S.screen!=='home'){showScreen('home');backSync();}
 });
-function showScreen(name){
+function showScreen(name,dir){
 S.screen=name;
 for(const[k,el]of Object.entries(screens))el.hidden=k!==name;
 document.body.classList.toggle('in-call',name==='call');
-if(['home','contacts','settings','profile'].includes(name)){S.tab=name;for(const b of document.querySelectorAll('.tab'))b.classList.toggle('active',b.dataset.tab===name);}
+if(TAB_ORDER.includes(name)){S.tab=name;for(const b of document.querySelectorAll('.tab'))b.classList.toggle('active',b.dataset.tab===name);}
 if(name!=='call')closePop();
 updateCallbar();syncPresenceLoop();backSync();
-if(name==='home')requestAnimationFrame(fitTagline);
+if(dir){
+const el=screens[name];
+if(el){el.classList.remove('swipe-next','swipe-prev');void el.offsetWidth;el.classList.add(dir>0?'swipe-next':'swipe-prev');setTimeout(()=>el.classList.remove('swipe-next','swipe-prev'),340);}
+}
 if(name==='call')requestAnimationFrame(syncCallLayout);
+}
+function gotoTab(name,dir){
+if(!TAB_ORDER.includes(name))return;
+if(S.screen===name)return;
+showScreen(name,dir);
+if(name==='contacts'&&S.auth){loadContacts();refreshPresence();}
+if(name==='profile'){updateProfileUI();if(S.auth)loadStats();}
 }
 function toast(text,kind='info'){const box=$('toasts');while(box.children.length>=3)box.firstChild.remove();const el=document.createElement('div');el.className='toast '+kind;el.textContent=text;box.append(el);setTimeout(()=>el.remove(),3600);}
 const setIcon=(b,n)=>b.querySelector('use')?.setAttribute('href','#i-'+n);
-function fitTagline(){const mark=document.querySelector('.brand-mark'),span=$('brand-tag-text');if(!mark||!span)return;const target=mark.getBoundingClientRect().width;if(!target)return;span.style.letterSpacing='0px';span.style.marginRight='0px';const nat=span.getBoundingClientRect().width,len=(span.textContent||'').length;if(!nat||!len)return;let ex=(target-nat)/len;if(ex<0)ex=0;span.style.letterSpacing=ex.toFixed(2)+'px';span.style.marginRight=(-ex).toFixed(2)+'px';}
 function openLayer(sheet,scrim){closeImageEditor(false);closePhotoViewer();closePop();closeLayer(true);S.layer={sheet,scrim,back:null};sheet.hidden=false;scrim.hidden=false;S.layer.back=backOpen(()=>closeLayer(true));requestAnimationFrame(()=>{sheet.classList.add('show');scrim.classList.add('show');});showCallUi();}
 function closeLayer(instant=false){
 if(!S.layer)return;const{sheet,scrim,back}=S.layer;S.layer=null;backClose(back);
@@ -2005,7 +2022,6 @@ $('card-name-input').value=S.card.alias;
 $('card-name-input').placeholder=S.card.baseName||S.card.nickname;
 $('card-error').hidden=true;
 renderCardDraft();renderCard();syncCardSave();
-$('card-name-input').focus();
 }
 function renderCardDraft(){
 const p=safePhoto(S.cardDraft?.photo||S.card.basePhoto);
@@ -2259,7 +2275,7 @@ window.addEventListener('resize',()=>{
 if(!screens.call.hidden)syncCallLayout();
 if(!$('contact-card').hidden)paintCard(CA.p,false);
 if(ED.open)edLayout();
-closePop();fitTagline();
+closePop();
 });
 const fmtDur=ms=>{const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sec=s%60;const mm=String(m).padStart(2,'0'),ss=String(sec).padStart(2,'0');return h?h+':'+mm+':'+ss:mm+':'+ss;};
 async function grabWakeLock(){try{S.wakeLock=await navigator.wakeLock?.request('screen');}catch{S.wakeLock=null;}}
@@ -2332,7 +2348,7 @@ $('btn-unlock').hidden=true;updatePeerMuted();
 if(S.roomId)signaling.send({type:'leave'});
 signaling.clearSession();sess.clear();stopMedia();
 if(!S.auth)signaling.close();
-history.replaceState(null,'',location.pathname+location.search);
+history.replaceState(null,'',cleanURL());
 S.roomId=null;S.token=null;S.role=null;S.iceServers=[];S.callStart=0;S.waitStart=0;S.lastView=null;S.connectAttempts=0;S.facing='user';S.retryAction=null;S.peer=null;S.scaleIdx=0;S.busy=false;S.callVideo=true;S.peerMic=true;S.peerCam=true;
 updateVideoHud(null);updateScaleBadge();renderEnd(reason);showScreen('ended');
 if(S.auth)setTimeout(()=>{loadContacts();loadStats();S.history={};},800);
@@ -2387,7 +2403,7 @@ try{if(!S.stream)await ensureMedia();applyInitialCamera();await signaling.connec
 catch(err){S.retryAction=joinFlow;showPrepError(err.code?mediaErrorText(err):t('err.server'));}
 finally{S.busy=false;$('btn-join-call').classList.remove('loading');}
 }
-function showJoinScreen(id){if(!isLive())S.returnTab=S.tab||'home';S.phase='joining';S.roomId=id;showScreen('prep');configurePrep('join');}
+function showJoinScreen(id){if(!isLive())S.returnTab=S.tab||'home';S.phase='joining';S.roomId=id;showScreen('prep');configurePrep('join');backSync();}
 async function resumeBoot(stored){
 S.returnTab=S.tab||'home';
 S.phase='joining';S.roomId=stored.id;showScreen('prep');configurePrep('join');
@@ -2401,8 +2417,9 @@ if(S.roomId||wasCalling)signaling.send({type:'leave'});
 clearTimeout(S.connectTimeout);
 signaling.clearSession();sess.clear();stopMedia();if(!S.auth)signaling.close();
 stopClock();S.waitStart=0;
-history.replaceState(null,'',location.pathname+location.search);
-const peer=S.peer;S.phase='idle';S.roomId=null;S.token=null;S.role=null;S.retryAction=null;S.peer=null;S.busy=false;S.callVideo=true;
+const peer=S.peer;
+S.phase='idle';S.roomId=null;S.token=null;S.role=null;S.retryAction=null;S.peer=null;S.busy=false;S.callVideo=true;
+history.replaceState(null,'',cleanURL());
 if(wasCalling){S.endVars={name:peer?displayName(peer):t('who.subscriber'),g:peer?.gender||'m'};lastDuration=0;S.phase='ended';S.endReason='cancelled';renderEnd('cancelled');showScreen('ended');}
 else showScreen(S.returnTab||S.tab||'home');
 }
@@ -2429,7 +2446,8 @@ signaling.addEventListener('created',e=>{
 const d=e.detail;S.roomId=d.id;S.token=d.token;S.role='initiator';S.iceServers=d.iceServers;
 signaling.setSession({id:d.id,token:d.token});sess.set({id:d.id,token:d.token});
 if(d.direct){S.phase='calling';S.peer=withAlias(d.callee);showScreen('prep');configurePrep('calling');}
-else{S.phase='waiting';history.replaceState(null,'','#'+d.id);showScreen('prep');configurePrep('waiting');}
+else{S.phase='waiting';showScreen('prep');configurePrep('waiting');}
+backSync();
 });
 signaling.addEventListener('joined',e=>{const d=e.detail;S.roomId=d.id;S.token=d.token;S.iceServers=d.iceServers;signaling.setSession({id:d.id,token:d.token});sess.set({id:d.id,token:d.token});startCall('responder');});
 signaling.addEventListener('peer-joined',()=>{if(S.phase==='waiting'||S.phase==='calling')startCall('initiator');});
@@ -2488,14 +2506,9 @@ try{const old=audioTrack(),at=await acquireAudioTrack(S.prefs);at.enabled=S.micO
 catch{toast(t('toast.audioFail'),'bad');}finally{S.audioBusy=false;}
 }
 function openCallSettings(){openLayer($('sheet'),$('sheet-scrim'));S.diag?.render(S.lastView);updateCaptureChips();}
-for(const b of document.querySelectorAll('.tab'))b.addEventListener('click',()=>{
-const tab=b.dataset.tab;showScreen(tab);
-if(tab==='contacts'&&S.auth){loadContacts();refreshPresence();}
-if(tab==='profile'){updateProfileUI();if(S.auth)loadStats();}
-});
+for(const b of document.querySelectorAll('.tab'))b.addEventListener('click',()=>gotoTab(b.dataset.tab));
 $('btn-create').addEventListener('click',createFlow);
 $('btn-privacy-home').addEventListener('click',()=>openLayer($('privacy-sheet'),$('privacy-scrim')));
-$('btn-privacy-settings').addEventListener('click',()=>openLayer($('privacy-sheet'),$('privacy-scrim')));
 for(const b of $('seg-lang').querySelectorAll('.seg-btn'))b.addEventListener('click',()=>setLang(b.dataset.lang));
 $('contact-search').addEventListener('input',e=>{S.query=e.target.value;clearTimeout(S.searchTimer);S.searchTimer=setTimeout(runGlobal,320);if(S.query.trim().length<2)renderContacts();});
 $('btn-open-login').addEventListener('click',()=>openAuth('login'));
@@ -2577,7 +2590,7 @@ const raw=$('input-join').value.trim();let id=raw;
 if(raw.includes('#'))id=raw.slice(raw.lastIndexOf('#')+1);else if(/^https?:\/\//i.test(raw)){try{id=new URL(raw).hash.slice(1);}catch{id='';}}
 id=id.split(/[/?\s]/)[0];
 if(!ID_RE.test(id)){$('join-error').hidden=false;$('join-error').textContent=t('err.badLink');$('input-join').classList.remove('shake');void $('input-join').offsetWidth;$('input-join').classList.add('shake');return;}
-$('join-error').hidden=true;$('input-join').value='';history.replaceState(null,'','#'+id);showJoinScreen(id);
+$('join-error').hidden=true;$('input-join').value='';showJoinScreen(id);
 });
 $('btn-copy').addEventListener('click',async()=>{
 const url=location.origin+'/#'+S.roomId;let ok=false;
@@ -2586,9 +2599,44 @@ if(ok){setIcon($('btn-copy'),'check');$('copy-label').textContent=t('prep.copied
 else toast(t('toast.copyFail'),'warn');
 });
 $('btn-share').addEventListener('click',async()=>{try{await navigator.share({title:'DIRECT call',url:location.origin+'/#'+S.roomId});}catch(err){if(err?.name!=='AbortError')$('btn-copy').click();}});
+{let sw=null;
+const busyUI=()=>S.layer||S.pop||ED.open||PV.open||confirmResolve||!$('incoming').hidden;
+document.addEventListener('touchstart',e=>{
+sw=null;
+if(!TAB_ORDER.includes(S.screen)||busyUI()||e.touches.length!==1)return;
+const t0=e.target;
+if(!(t0 instanceof Element))return;
+if(t0.closest('input,textarea,select,[contenteditable="true"]'))return;
+const host=screens[S.screen];
+if(!host||!host.contains(t0))return;
+sw={x:e.touches[0].clientX,y:e.touches[0].clientY,t:performance.now()};
+},{passive:true});
+document.addEventListener('touchmove',e=>{
+if(!sw)return;
+if(e.touches.length!==1){sw=null;return;}
+const dx=e.touches[0].clientX-sw.x,dy=e.touches[0].clientY-sw.y;
+if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx))sw=null;
+},{passive:true});
+document.addEventListener('touchcancel',()=>{sw=null;},{passive:true});
+document.addEventListener('touchend',e=>{
+if(!sw)return;
+const t0=e.changedTouches[0];if(!t0){sw=null;return;}
+const dx=t0.clientX-sw.x,dy=t0.clientY-sw.y,dt=performance.now()-sw.t;
+sw=null;
+if(dt>700||Math.abs(dx)<56||Math.abs(dx)<Math.abs(dy)*1.5)return;
+const dir=dx<0?1:-1;
+const i=TAB_ORDER.indexOf(S.tab),j=i+dir;
+if(i<0||j<0||j>=TAB_ORDER.length)return;
+gotoTab(TAB_ORDER[j],dir);
+},{passive:true});}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(S.phase==='active'){grabWakeLock();showCallUi();}if(S.auth){signaling.kick();refreshPresence();}updateCallbar();if(!screens.call.hidden)syncCallLayout();if(!$('contact-card').hidden)paintCard(CA.p,false);if(ED.open)edLayout();}});
 window.addEventListener('pagehide',()=>{stopMedia();releaseWakeLock();signaling.close();});
-window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(S.phase==='idle'&&ID_RE.test(id))showJoinScreen(id);});
+window.addEventListener('hashchange',()=>{
+const id=location.hash.slice(1);
+if(!id||S.phase!=='idle'||id===S.roomId||!ID_RE.test(id))return;
+history.replaceState(null,'',cleanURL());
+showJoinScreen(id);
+});
 async function boot(){
 S.lang=store.get('direct-lang')==='uk'?'uk':'en';
 try{const q=JSON.parse(store.get('direct-quality')??'null');
@@ -2615,13 +2663,11 @@ await loadAuth();
 if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){S.phase='ended';S.endReason='insecure';S.endVars={name:t('who.subscriber'),g:'m'};lastDuration=0;renderEnd('insecure');showScreen('ended');return;}
 if(!window.RTCPeerConnection||!window.WebSocket){S.phase='ended';S.endReason='unsupported';S.endVars={name:t('who.subscriber'),g:'m'};lastDuration=0;renderEnd('unsupported');showScreen('ended');return;}
 const id=location.hash.slice(1),stored=sess.get();
+if(id)history.replaceState(null,'',cleanURL());
 if(stored&&ID_RE.test(stored.id)&&stored.id===id)resumeBoot(stored);
 else if(ID_RE.test(id)){sess.clear();showJoinScreen(id);}
 else showScreen('home');
 if(S.auth){loadContacts();loadStats();}
-requestAnimationFrame(fitTagline);
-if(document.fonts?.ready)document.fonts.ready.then(fitTagline);
-window.addEventListener('load',fitTagline);
 }
 boot();
 </script>
