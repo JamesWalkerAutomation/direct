@@ -228,7 +228,7 @@ border:1px solid rgba(54,241,180,.30);box-shadow:0 14px 34px rgba(0,0,0,.55),0 0
 .icon-btn .ic{width:18px;height:18px}
 .icon-btn.small{width:34px;height:34px}.icon-btn.small .ic{width:16px;height:16px}
 .icon-btn.accent{border-color:rgba(54,241,180,.5);color:var(--mint);background:rgba(54,241,180,.14)}
-.pip{position:absolute;left:0;top:0;z-index:3;width:96px;aspect-ratio:3/4;border-radius:16px;overflow:hidden;border:1.5px solid rgba(232,240,248,.22);box-shadow:0 10px 30px rgba(0,0,0,.6);background:var(--ink-900);touch-action:none;cursor:pointer;will-change:transform;transition:transform .22s var(--ease)}
+.pip{position:absolute;left:0;top:0;z-index:3;width:96px;height:128px;border-radius:16px;overflow:hidden;border:1.5px solid rgba(232,240,248,.22);box-shadow:0 10px 30px rgba(0,0,0,.6);background:var(--ink-900);touch-action:none;cursor:pointer;will-change:transform;transition:transform .22s var(--ease),width .22s var(--ease),height .22s var(--ease)}
 .pip.dragging{transition:none;border-color:var(--mint);cursor:grabbing}
 .pip video{width:100%;height:100%;object-fit:cover}
 .pip-off{position:absolute;inset:0;display:grid;place-items:center;background:var(--ink-900);color:var(--fg-faint)}
@@ -260,8 +260,14 @@ display:flex;flex-direction:column;gap:10px;transform-origin:top right;animation
 .pop .chip-row{gap:5px}
 .pop .toggle-row{padding:0;border-bottom:none}
 .pop .t-title{font-size:13px}
-.unlock{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(110px + var(--safe-b));z-index:5;display:flex;align-items:center;gap:8px;background:var(--grad-brand);color:#03231A;border:none;border-radius:999px;padding:12px 18px;font:600 14px var(--font-display);cursor:pointer;animation:pulse 2s infinite}
+.unlock{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(110px + var(--safe-b));z-index:5;display:flex;align-items:center;gap:8px;background:var(--grad-brand);color:#03231A;border:none;border-radius:999px;padding:12px 18px;font:600 14px var(--font-display);cursor:pointer;animation:pulse 2s infinite;max-width:calc(100% - 28px)}
 .unlock .ic{width:17px;height:17px}
+.peer-muted{position:absolute;left:50%;transform:translateX(-50%);bottom:110px;z-index:4;display:flex;align-items:center;gap:8px;
+max-width:calc(100% - 28px);padding:8px 14px;border-radius:999px;pointer-events:none;
+background:rgba(10,15,22,.86);border:1px solid rgba(255,77,93,.45);color:#FF9AA3;
+font:600 12.5px var(--font-display);box-shadow:0 8px 24px rgba(0,0,0,.45);transition:bottom .2s var(--ease)}
+.peer-muted .ic{width:16px;height:16px;flex:none}
+.peer-muted span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ended{align-items:center;text-align:center}
 .ended-glyph{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:var(--ink-900);border:1px solid var(--line)}
 .ended-glyph .ic{width:36px;height:36px;color:var(--red)}
@@ -447,7 +453,7 @@ background:radial-gradient(900px 420px at 12% 0%,rgba(76,195,255,.10),transparen
 .preview-card,.rings{height:clamp(80px,20vh,130px)}
 .ctl{width:46px;height:46px}.ctl-end{width:56px;height:48px}
 .controls{gap:9px;padding:8px 12px}
-.pip{width:76px}.sheet{max-height:94dvh}
+.sheet{max-height:94dvh}
 .tab{font-size:9.5px}.tab .ic{width:18px;height:18px}
 .call-top{gap:6px}
 .vid-hud{padding:5px 8px;gap:3px;border-radius:11px}
@@ -457,12 +463,13 @@ background:radial-gradient(900px 420px at 12% 0%,rgba(76,195,255,.10),transparen
 .callbar-end{width:34px;height:34px;border-radius:12px}
 .callbar-end .ic{width:18px;height:18px}
 .callbar-name{font-size:13px}
+.peer-muted{font-size:11.5px;padding:6px 12px}
 body.has-callbar .lobby,body.has-callbar #screen-home .lobby{padding-bottom:calc(var(--tabs-h) + var(--safe-b) + 72px)}
 .ed-dock{max-height:62dvh;gap:9px;padding-top:9px}
 .ed-tool{padding:6px 4px}
 .ed-stage{padding:8px}
 }
-@media (max-width:359px){.controls{gap:8px;padding:8px 10px}.ctl{width:48px;height:48px}.ctl-end{width:58px;height:50px}.tab{font-size:9.5px}.contact-btns .btn{width:40px}.callbar-name{font-size:13.5px}.card-actions .btn{padding:12px 10px;font-size:13px}.card-actions .btn.sq{width:42px}.stat b{font-size:17px}.vh-val{font-size:10.5px}.status-pill{font-size:11.5px;padding:6px 10px}.icon-btn.small{width:31px;height:31px}.diag{column-gap:9px}.diag dt{font-size:11.5px}.diag dd{font-size:11px}.pop .chip{padding:6px 8px;font-size:11px}.ed-lab{width:62px}.ed-val{width:48px}.ed-tool{font-size:8.5px}.hist-when{font-size:10px}.hist-dur{min-width:38px}}
+@media (max-width:359px){.controls{gap:8px;padding:8px 10px}.ctl{width:48px;height:48px}.ctl-end{width:58px;height:50px}.tab{font-size:9.5px}.contact-btns .btn{width:40px}.callbar-name{font-size:13.5px}.card-actions .btn{padding:12px 10px;font-size:13px}.card-actions .btn.sq{width:42px}.stat b{font-size:17px}.vh-val{font-size:10.5px}.status-pill{font-size:11.5px;padding:6px 10px}.icon-btn.small{width:31px;height:31px}.diag{column-gap:9px}.diag dt{font-size:11.5px}.diag dd{font-size:11px}.pop .chip{padding:6px 8px;font-size:11px}.ed-lab{width:62px}.ed-val{width:48px}.ed-tool{font-size:8.5px}.hist-when{font-size:10px}.hist-dur{min-width:38px}.peer-muted{font-size:11.5px;padding:7px 11px}}
 @media (prefers-reduced-motion:reduce){.rings i,.dot.ok,.dot.warn,.live-mini,.unlock,.incoming .avatar,.callbar::before,.pres.on .pd,.pop,.card-pull-hint{animation:none}*{transition-duration:.01ms!important}}
 </style>
 </head>
@@ -658,6 +665,7 @@ body.has-callbar .lobby,body.has-callbar #screen-home .lobby{padding-bottom:calc
 <div class="pip-off" id="pip-off" hidden><svg class="ic"><use href="#i-video-off"/></svg></div>
 <div class="pip-badge"><svg class="ic"><use href="#i-swap"/></svg></div>
 </div>
+<div class="peer-muted" id="peer-muted" hidden role="status"><svg class="ic"><use href="#i-mic-off"/></svg><span id="peer-muted-text"></span></div>
 <div class="call-bottom" id="call-bottom">
 <div class="controls">
 <button class="ctl" id="btn-mic"><svg class="ic"><use href="#i-mic"/></svg></button>
@@ -734,7 +742,7 @@ body.has-callbar .lobby,body.has-callbar #screen-home .lobby{padding-bottom:calc
 <div class="card-col card-fixed">
 <div class="card-actions">
 <button class="btn btn-primary" id="card-call"><svg class="ic"><use href="#i-video"/></svg><span data-i18n="card.call">Call</span></button>
-<button class="btn btn-soft sq" id="card-call-audio" aria-label="Audio call"><svg class="ic"><use href="#i-phone"/></svg></button>
+<button class="btn btn-primary sq" id="card-call-audio" aria-label="Audio call"><svg class="ic"><use href="#i-phone"/></svg></button>
 <button class="btn btn-soft sq" id="card-edit" aria-label="Edit"><svg class="ic"><use href="#i-edit"/></svg></button>
 <button class="btn btn-danger sq" id="card-remove" aria-label="Remove"><svg class="ic"><use href="#i-trash"/></svg></button>
 <button class="btn btn-soft sq" id="card-add" aria-label="Add" hidden><svg class="ic"><use href="#i-plus"/></svg></button>
@@ -914,7 +922,7 @@ en:{
 'tab.home':'Home','tab.contacts':'Contacts','tab.settings':'Settings','tab.profile':'Profile',
 'who.subscriber':'Anonymous',
 'home.create':'Create call','home.or':'or join with a link','home.joinPh':'Paste call link or ID','home.join':'Join','home.privacy':'How DIRECT handles privacy',
-'contacts.title':'Contacts','contacts.searchPh':'Search in DIRECT','contacts.global':'Global DIRECT search','contacts.saved':'Saved contacts','contacts.empty':'No contacts yet. Find a nickname above, or call someone — they are added automatically.','contacts.login':'Log in on the Profile tab to search people and keep contacts.','contacts.add':'Add','contacts.added':'Saved','contacts.call':'Call','contacts.audioCall':'Audio call','contacts.edit':'Edit contact','contacts.remove':'Remove contact','contacts.noResults':'Nothing found.',
+'contacts.title':'Contacts','contacts.searchPh':'Search in DIRECT','contacts.global':'Global DIRECT search','contacts.saved':'Saved contacts','contacts.empty':'No contacts yet. Find a nickname above, or call someone — they are added automatically.','contacts.login':'Log in on the Profile tab to search people and keep contacts.','contacts.add':'Add','contacts.added':'Saved','contacts.call':'Video call','contacts.audioCall':'Audio call','contacts.edit':'Edit contact','contacts.remove':'Remove contact','contacts.noResults':'Nothing found.',
 'presence.online':'Online','presence.lastSeen':{f:'Last seen {time}',m:'Last seen {time}',n:'Last seen {time}'},'presence.never':'No visits yet',
 'time.now':'just now','time.min':'{n} min ago','time.hour':'{n} h ago','time.day':'{n} d ago',
 'card.call':'Call','card.audioCall':'Audio call','card.edit':'Edit contact','card.remove':'Remove contact','card.add':'Add to contacts','card.custom':'Your version','card.name':'Name in your contacts','card.nameHint':'Only you see this name and photo. Leave the field empty to use the profile name.','card.photoChoose':'Choose photo','card.editPhoto':'Edit photo','card.photoReset':'Use profile photo','card.save':'Save','card.cancel':'Cancel','card.saved':'Contact updated','card.history':'Call history','card.noHistory':'No calls yet.','card.profileName':'Profile name: {name}',
@@ -930,7 +938,7 @@ en:{
 'hud.out':'OUT','hud.in':'IN','hud.auto':'AUTO','hud.fps':'fps','hud.title':'Current video parameters',
 'quick.audio':'Audio settings','quick.video':'Video parameters',
 'prep.waitTitle':'Waiting for someone to join…','prep.waitSub':'Send your link. The call starts the moment it is opened.','prep.callTitle':'Calling {name}…','prep.callSub':'Ringing. {name} will see your call right away.','prep.joinTitle':'You are invited to a DIRECT call','prep.joinSub':'Room {id} · one-to-one, encrypted, unrecorded.','prep.back':'Back','prep.cancel':'Cancel','prep.copy':'Copy link','prep.copied':'Copied','prep.share':'Share','prep.inviteHint':'Anyone with this link can join — one guest only.','prep.joinCall':'Join call','prep.joinHint':'DIRECT will ask for camera and microphone access. Nothing is recorded.','prep.retry':'Retry','prep.offCam':'Camera is off','prep.offNoCam':'No camera — audio only','prep.offPreview':'Your preview appears after you join','prep.reconnectTitle':'Reconnecting…','prep.reconnectSub':'Restoring your seat in the room.',
-'call.connecting':'Connecting…','call.connected':'Connected','call.reconnecting':'Reconnecting…','call.lostRetry':'Connection lost — retrying…','call.peerCamOff':'{name} · camera off','call.unlock':'Tap to hear the other side','call.peerMuted':'{name} muted','call.direct':'Direct','call.relay':'Relay',
+'call.connecting':'Connecting…','call.connected':'Connected','call.reconnecting':'Reconnecting…','call.lostRetry':'Connection lost — retrying…','call.peerCamOff':'{name} · camera off','call.peerMicOff':'{name} · microphone off','call.unlock':'Tap to hear the other side','call.direct':'Direct','call.relay':'Relay',
 'end.ok':'OK',
 'end.local.t':'Call ended','end.local.s':'Nothing was recorded.','end.peer.t':'{name} left the call','end.peer.s':'The call is over. Nothing was recorded.','end.lost.t':'Connection lost','end.lost.s':'The connection could not be restored.','end.expired.t':'This call link expired','end.expired.s':'Create a new call.','end.superseded.t':'Opened in another tab','end.superseded.s':'The call continued elsewhere.','end.insecure.t':'HTTPS required','end.insecure.s':'Open DIRECT over HTTPS in Chrome.','end.unsupported.t':'Browser not supported','end.unsupported.s':'Please use Google Chrome for Android.','end.declined.t':'Call declined','end.declined.s':'{name} declined the call.','end.missed.t':'No answer','end.missed.s':'{name} did not answer.','end.unavailable.t':'Not available','end.unavailable.s':'{name} is offline or already in a call.','end.cancelled.t':'Call cancelled','end.cancelled.s':'Nothing was recorded.','end.duration':'Duration {d}',
 'settings.title':'Settings','settings.language':'Language','settings.video':'Video quality','settings.audio':'Audio','settings.ec':'Echo cancellation','settings.ecSub':'Recommended on speakerphone','settings.ns':'Noise suppression','settings.nsSub':'Turn off for music','settings.agc':'Auto gain control','settings.agcSub':'Levels your voice','settings.privacy':'Privacy',
@@ -952,7 +960,7 @@ uk:{
 'tab.home':'Головна','tab.contacts':'Контакти','tab.settings':'Налаштування','tab.profile':'Профіль',
 'who.subscriber':'Анонім',
 'home.create':'Створити дзвінок','home.or':'або увійти за посиланням','home.joinPh':'Вставте посилання або ID','home.join':'Увійти','home.privacy':'Як DIRECT захищає приватність',
-'contacts.title':'Контакти','contacts.searchPh':'Пошук у DIRECT','contacts.global':'Глобальний пошук DIRECT','contacts.saved':'Збережені контакти','contacts.empty':'Контактів поки немає. Знайдіть нікнейм вище або комусь подзвоніть — контакт додасться автоматично.','contacts.login':'Увійдіть на вкладці «Профіль», щоб шукати людей і зберігати контакти.','contacts.add':'Додати','contacts.added':'Збережено','contacts.call':'Виклик','contacts.audioCall':'Аудіовиклик','contacts.edit':'Змінити контакт','contacts.remove':'Видалити контакт','contacts.noResults':'Нічого не знайдено.',
+'contacts.title':'Контакти','contacts.searchPh':'Пошук у DIRECT','contacts.global':'Глобальний пошук DIRECT','contacts.saved':'Збережені контакти','contacts.empty':'Контактів поки немає. Знайдіть нікнейм вище або комусь подзвоніть — контакт додасться автоматично.','contacts.login':'Увійдіть на вкладці «Профіль», щоб шукати людей і зберігати контакти.','contacts.add':'Додати','contacts.added':'Збережено','contacts.call':'Відеовиклик','contacts.audioCall':'Аудіовиклик','contacts.edit':'Змінити контакт','contacts.remove':'Видалити контакт','contacts.noResults':'Нічого не знайдено.',
 'presence.online':'У мережі','presence.lastSeen':{f:'Була в мережі {time}',m:'Був у мережі {time}',n:'Останній візит {time}'},'presence.never':'Ще не було візитів',
 'time.now':'щойно','time.min':'{n} хв тому','time.hour':'{n} год тому','time.day':'{n} дн. тому',
 'card.call':'Виклик','card.audioCall':'Аудіовиклик','card.edit':'Змінити контакт','card.remove':'Видалити контакт','card.add':'Додати в контакти','card.custom':'Ваша версія','card.name':'Ім’я у ваших контактах','card.nameHint':'Це ім’я та фото бачите лише ви. Порожнє поле — ім’я з профілю.','card.photoChoose':'Обрати фото','card.editPhoto':'Редагувати фото','card.photoReset':'Фото з профілю','card.save':'Зберегти','card.cancel':'Скасувати','card.saved':'Контакт оновлено','card.history':'Історія дзвінків','card.noHistory':'Дзвінків ще не було.','card.profileName':'Ім’я в профілі: {name}',
@@ -968,7 +976,7 @@ uk:{
 'hud.out':'ВИХ','hud.in':'ВХ','hud.auto':'АВТО','hud.fps':'к/с','hud.title':'Поточні параметри відео',
 'quick.audio':'Налаштування звуку','quick.video':'Параметри відео',
 'prep.waitTitle':'Очікуємо на абонента…','prep.waitSub':'Надішліть посилання. Розмова почнеться, щойно його відкриють.','prep.callTitle':'Викликаємо: {name}','prep.callSub':'Іде виклик. {name} одразу побачить його.','prep.joinTitle':'Вас запрошено на дзвінок DIRECT','prep.joinSub':'Кімната {id} · один на один, шифровано, без запису.','prep.back':'Назад','prep.cancel':'Скасувати','prep.copy':'Копіювати','prep.copied':'Скопійовано','prep.share':'Поділитися','prep.inviteHint':'Будь-хто з посиланням може приєднатися — лише один гість.','prep.joinCall':'Увійти в дзвінок','prep.joinHint':'DIRECT запитає доступ до камери й мікрофона. Нічого не записується.','prep.retry':'Повторити','prep.offCam':'Камера вимкнена','prep.offNoCam':'Немає камери — лише аудіо','prep.offPreview':'Прев’ю з’явиться після входу','prep.reconnectTitle':'Перепідключення…','prep.reconnectSub':'Відновлюємо ваше місце в кімнаті.',
-'call.connecting':'З’єднання…','call.connected':'З’єднано','call.reconnecting':'Перепідключення…','call.lostRetry':'З’єднання втрачено — повтор…','call.peerCamOff':'{name} — камера вимкнена','call.unlock':'Торкніться, щоб чути співрозмовника','call.peerMuted':'{name} без звуку','call.direct':'Пряме','call.relay':'Релей',
+'call.connecting':'З’єднання…','call.connected':'З’єднано','call.reconnecting':'Перепідключення…','call.lostRetry':'З’єднання втрачено — повтор…','call.peerCamOff':'{name} — камера вимкнена','call.peerMicOff':'{name} — мікрофон вимкнено','call.unlock':'Торкніться, щоб чути співрозмовника','call.direct':'Пряме','call.relay':'Релей',
 'end.ok':'OK',
 'end.local.t':'Розмову завершено','end.local.s':'Нічого не записано.','end.peer.t':{f:'{name} завершила розмову',m:'{name} завершив розмову',n:'{name}: розмову завершено'},'end.peer.s':'Розмову завершено. Нічого не записано.','end.lost.t':'З’єднання втрачено','end.lost.s':'Не вдалося відновити з’єднання.','end.expired.t':'Посилання застаріло','end.expired.s':'Створіть новий дзвінок.','end.superseded.t':'Відкрито в іншій вкладці','end.superseded.s':'Розмову продовжено в іншому місці.','end.insecure.t':'Потрібен HTTPS','end.insecure.s':'Відкрийте DIRECT через HTTPS у Chrome.','end.unsupported.t':'Браузер не підтримується','end.unsupported.s':'Використайте Google Chrome для Android.','end.declined.t':'Виклик відхилено','end.declined.s':{f:'{name} відхилила дзвінок.',m:'{name} відхилив дзвінок.',n:'{name}: дзвінок відхилено.'},'end.missed.t':'Немає відповіді','end.missed.s':{f:'{name} не відповіла.',m:'{name} не відповів.',n:'{name}: немає відповіді.'},'end.unavailable.t':'Недоступно','end.unavailable.s':'{name} зараз офлайн або вже розмовляє.','end.cancelled.t':'Виклик скасовано','end.cancelled.s':'Нічого не записано.','end.duration':'Тривалість {d}',
 'settings.title':'Налаштування','settings.language':'Мова','settings.video':'Якість відео','settings.audio':'Аудіо','settings.ec':'Придушення луни','settings.ecSub':'Рекомендовано на гучному зв’язку','settings.ns':'Придушення шуму','settings.nsSub':'Вимкніть для музики','settings.agc':'Автопідсилення','settings.agcSub':'Вирівнює гучність голосу','settings.privacy':'Приватність',
@@ -1013,11 +1021,12 @@ $('card-edit').setAttribute('aria-label',t('card.edit'));
 $('card-remove').setAttribute('aria-label',t('card.remove'));
 $('card-add').setAttribute('aria-label',t('card.add'));
 $('card-call-audio').setAttribute('aria-label',t('card.audioCall'));
+$('card-call-audio').title=t('card.audioCall');
 $('card-close').setAttribute('aria-label',t('card.cancel'));
 $('pv-close').setAttribute('aria-label',t('pv.close'));
 $('card-photo-prev').setAttribute('aria-label',t('card.viewPhoto'));
 if(S.incoming)$('incoming-label').textContent=t(S.incoming.video===false?'incoming.audioLabel':'incoming.label');
-edLabels();
+edLabels();updatePeerMuted();
 fillAuthText();buildGenderUI();remountAll();
 if(['waiting','joining','calling'].includes(S.phase))configurePrep(S.prepMode);
 if(S.phase==='ended'&&S.endReason)renderEnd(S.endReason);
@@ -1282,7 +1291,7 @@ stream:null,remoteStream:null,swapped:false,facing:'user',micOn:true,camOn:true,
 quality:{priority:'balanced',res:'auto',fps:30},scaleIdx:0,
 prefs:{ec:true,ns:true,agc:true},peerMic:true,peerCam:true,
 session:null,diag:null,lastView:null,callStart:0,waitStart:0,clockInt:null,connectTimeout:null,connectAttempts:0,wakeLock:null,layer:null,pop:null,popBack:null,
-busy:false,flipBusy:false,audioBusy:false,retryAction:null,offlineToasted:false,pipCorner:'br',
+busy:false,flipBusy:false,audioBusy:false,retryAction:null,offlineToasted:false,pipNX:1,pipNY:1,
 auth:null,authMode:'login',pendingAvatar:null,regAvatar:null,regGender:null,profileGender:null,stats:null,
 profileBaseAvatar:'',profileBaseName:'',profileBaseNick:'',profileBaseGender:'n',
 contacts:[],global:[],query:'',searchTimer:null,history:{},presence:{},presenceInt:null,
@@ -1318,6 +1327,7 @@ if(['home','contacts','settings','profile'].includes(name)){S.tab=name;for(const
 if(name!=='call')closePop();
 updateCallbar();syncPresenceLoop();backSync();
 if(name==='home')requestAnimationFrame(fitTagline);
+if(name==='call')requestAnimationFrame(syncCallLayout);
 }
 function toast(text,kind='info'){const box=$('toasts');while(box.children.length>=3)box.firstChild.remove();const el=document.createElement('div');el.className='toast '+kind;el.textContent=text;box.append(el);setTimeout(()=>el.remove(),3600);}
 const setIcon=(b,n)=>b.querySelector('use')?.setAttribute('href','#i-'+n);
@@ -1477,7 +1487,7 @@ $('callbar-name').textContent=S.peer?displayName(S.peer):t('bar.direct');
 tickClocks();
 }
 function returnToCall(){
-if(S.phase==='active'){showScreen('call');requestAnimationFrame(()=>pipSnap());showCallUi();applyVideoRouting();ensureRemotePlayback();updatePlaceholder();}
+if(S.phase==='active'){showScreen('call');requestAnimationFrame(syncCallLayout);showCallUi();applyVideoRouting();ensureRemotePlayback();updatePlaceholder();}
 else if(isLive()){showScreen('prep');configurePrep(S.prepMode||'waiting');}
 }
 function minimizeCall(){if(S.phase!=='active')return;closePop();closeLayer(true);showScreen(S.tab||'home');toast(t('call.minimized'));}
@@ -1851,8 +1861,8 @@ for(const c of S.contacts){
 const u=viewOf(c);
 const btns=document.createElement('div');btns.className='contact-btns';
 btns.append(
-iconBtn('btn-soft','phone',t('contacts.audioCall'),()=>callUser(u,{video:false})),
 iconBtn('btn-primary','video',t('contacts.call'),()=>callUser(u,{video:true})),
+iconBtn('btn-primary','phone',t('contacts.audioCall'),()=>callUser(u,{video:false})),
 iconBtn('btn-soft','edit',t('contacts.edit'),()=>openCard(u,true)),
 iconBtn('btn-danger','trash',t('contacts.remove'),()=>removeContact(u))
 );
@@ -1868,8 +1878,8 @@ const btns=document.createElement('div');btns.className='contact-btns';
 const add=u.saved?iconBtn('btn-soft','check',t('contacts.added'),()=>{}):iconBtn('btn-soft','plus',t('contacts.add'),()=>addContact(u.nickname));
 if(u.saved)add.disabled=true;
 btns.append(
-iconBtn('btn-soft','phone',t('contacts.audioCall'),()=>callUser(u,{video:false})),
 iconBtn('btn-primary','video',t('contacts.call'),()=>callUser(u,{video:true})),
+iconBtn('btn-primary','phone',t('contacts.audioCall'),()=>callUser(u,{video:false})),
 add);
 gl.append(personRow(u,btns,()=>openCard(u)));
 }
@@ -2108,6 +2118,7 @@ big.classList.toggle('self',S.swapped);
 big.classList.toggle('mirrored',S.swapped&&S.facing==='user');
 small.classList.toggle('mirrored',!S.swapped&&S.facing==='user');
 big.play().catch(()=>{});small.play().catch(()=>{});
+pipLayout();
 }
 function toggleSwap(){
 if(S.phase!=='active')return;
@@ -2117,7 +2128,7 @@ toast(t('toast.swapped'));
 }
 function attachLocal(){
 const pv=$('prep-video');pv.srcObject=S.stream;pv.play().catch(()=>{});
-updateMirroring();applyVideoRouting();updateMediaButtons();updateCaptureChips();updateCallbar();
+updateMirroring();applyVideoRouting();updateMediaButtons();updateCaptureChips();updateCallbar();pipLayout();
 }
 function updateMirroring(){
 $('prep-video').classList.toggle('mirrored',S.facing==='user');
@@ -2151,8 +2162,23 @@ const selfOff=!S.camOn||!hasV;
 $('pip-off').hidden=!(S.swapped?!S.peerCam:selfOff);
 $('prep-off').hidden=!selfOff;
 $('prep-off-text').textContent=hasV?t('prep.offCam'):t('prep.offNoCam');
-sendMediaState();updateCallbar();
+sendMediaState();updatePeerMuted();updateCallbar();
 }
+function updatePeerMuted(){
+const el=$('peer-muted');if(!el)return;
+const show=S.phase==='active'&&!S.peerMic;
+el.hidden=!show;
+if(show)$('peer-muted-text').textContent=t('call.peerMicOff',peerVars());
+layoutCallStack();
+}
+function layoutCallStack(){
+const cb=$('call-bottom'),pm=$('peer-muted'),un=$('btn-unlock');
+if(!cb||!pm||!un)return;
+const base=cb.offsetHeight+10;
+pm.style.bottom=base+'px';
+un.style.bottom=(base+(pm.hidden?0:pm.offsetHeight+8))+'px';
+}
+function syncCallLayout(){layoutCallStack();pipLayout();}
 function updateCaptureChips(){
 const d=describeVideo(videoTrack()),chip=$('prep-capture');
 chip.hidden=!d;if(d)chip.textContent=d.w+'×'+d.h+' · '+d.fps+t('hud.fps');
@@ -2160,20 +2186,77 @@ updateScaleBadge();syncMounts();
 }
 function sendMediaState(){if(S.phase==='active')signaling.send({type:'media-state',mic:S.micOn&&!!audioTrack(),cam:S.camOn&&!!videoTrack()});}
 const pipEl=$('pip'),pipPos={x:0,y:0};
-function pipBounds(){const r=screens.call.getBoundingClientRect(),w=pipEl.offsetWidth,h=pipEl.offsetHeight,m=12;return{minX:m,maxX:Math.max(m,r.width-w-m),minY:$('call-top').offsetHeight+8,maxY:Math.max($('call-top').offsetHeight+8,r.height-$('call-bottom').offsetHeight-h-8)};}
+function pipAspect(){
+const v=$('local-video');
+let w=v.videoWidth||0,h=v.videoHeight||0;
+if(!w||!h){
+const st=S.swapped?S.remoteStream:S.stream;
+const s=st?.getVideoTracks?.()[0]?.getSettings?.()||{};
+w=s.width||0;h=s.height||0;
+}
+if(!w||!h)return 3/4;
+return w/h;
+}
+function pipShape(){
+const ar=pipAspect();
+const short=Math.min(window.innerWidth,window.innerHeight);
+let L=window.innerWidth>=900?160:128;
+if(window.innerHeight<=520&&window.innerWidth>window.innerHeight)L=100;
+L=Math.round(clamp(L,88,Math.max(88,short*0.44)));
+let w,h;
+if(ar>=1){w=L;h=Math.round(L/ar);}else{h=L;w=Math.round(L*ar);}
+pipEl.style.width=Math.max(56,w)+'px';
+pipEl.style.height=Math.max(56,h)+'px';
+}
+function pipBounds(){
+const r=screens.call.getBoundingClientRect(),w=pipEl.offsetWidth,h=pipEl.offsetHeight,m=12;
+const pm=$('peer-muted'),un=$('btn-unlock');
+let stack=$('call-bottom').offsetHeight+10;
+if(!pm.hidden)stack+=pm.offsetHeight+8;
+if(!un.hidden)stack+=un.offsetHeight+8;
+const minY=$('call-top').offsetHeight+8;
+return{minX:m,maxX:Math.max(m,r.width-w-m),minY,maxY:Math.max(minY,r.height-stack-h-8)};
+}
 function pipApply(x,y){pipPos.x=x;pipPos.y=y;pipEl.style.transform='translate3d('+x+'px,'+y+'px,0)';}
-function pipSnap(c=S.pipCorner){if(screens.call.hidden)return;S.pipCorner=c;const b=pipBounds();pipApply(c.includes('r')?b.maxX:b.minX,c.startsWith('b')?b.maxY:b.minY);}
+function pipPlace(nx=S.pipNX,ny=S.pipNY){
+if(screens.call.hidden)return;
+const b=pipBounds();
+pipApply(b.minX+(b.maxX-b.minX)*clamp(nx,0,1),b.minY+(b.maxY-b.minY)*clamp(ny,0,1));
+}
+function pipLayout(){pipShape();pipPlace();}
+function pipRemember(){
+const b=pipBounds();
+S.pipNX=b.maxX>b.minX?clamp((pipPos.x-b.minX)/(b.maxX-b.minX),0,1):1;
+S.pipNY=b.maxY>b.minY?clamp((pipPos.y-b.minY)/(b.maxY-b.minY),0,1):1;
+store.set('direct-pip',JSON.stringify({nx:S.pipNX,ny:S.pipNY}));
+}
 {let drag=null;
-pipEl.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();pipEl.setPointerCapture(e.pointerId);drag={sx:e.clientX,sy:e.clientY,ox:pipPos.x,oy:pipPos.y,moved:false};pipEl.classList.add('dragging');});
-pipEl.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;if(Math.abs(dx)+Math.abs(dy)>6)drag.moved=true;const b=pipBounds();pipApply(Math.min(b.maxX,Math.max(b.minX,drag.ox+dx)),Math.min(b.maxY,Math.max(b.minY,drag.oy+dy)));});
-const end=()=>{if(!drag)return;pipEl.classList.remove('dragging');
-if(drag.moved){const b=pipBounds();pipSnap((pipPos.y>(b.minY+b.maxY)/2?'b':'t')+(pipPos.x>(b.minX+b.maxX)/2?'r':'l'));}
-else{pipSnap();toggleSwap();}
-drag=null;};
-pipEl.addEventListener('pointerup',end);pipEl.addEventListener('pointercancel',()=>{if(drag){pipEl.classList.remove('dragging');pipSnap();drag=null;}});
+pipEl.addEventListener('pointerdown',e=>{
+e.preventDefault();e.stopPropagation();
+pipEl.setPointerCapture(e.pointerId);
+drag={sx:e.clientX,sy:e.clientY,ox:pipPos.x,oy:pipPos.y,moved:false};
+pipEl.classList.add('dragging');
+});
+pipEl.addEventListener('pointermove',e=>{
+if(!drag)return;
+const dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;
+if(Math.abs(dx)+Math.abs(dy)>6)drag.moved=true;
+const b=pipBounds();
+pipApply(clamp(drag.ox+dx,b.minX,b.maxX),clamp(drag.oy+dy,b.minY,b.maxY));
+});
+const end=()=>{
+if(!drag)return;
+pipEl.classList.remove('dragging');
+if(drag.moved)pipRemember();
+else{pipPlace();toggleSwap();}
+drag=null;
+};
+pipEl.addEventListener('pointerup',end);
+pipEl.addEventListener('pointercancel',()=>{if(drag){pipEl.classList.remove('dragging');pipRemember();drag=null;}});
 pipEl.addEventListener('click',e=>e.stopPropagation());}
+for(const ev of['loadedmetadata','resize'])$('local-video').addEventListener(ev,()=>{if(!screens.call.hidden)pipLayout();});
 window.addEventListener('resize',()=>{
-if(S.phase==='active'&&!screens.call.hidden)pipSnap();
+if(!screens.call.hidden)syncCallLayout();
 if(!$('contact-card').hidden)paintCard(CA.p,false);
 if(ED.open)edLayout();
 closePop();fitTagline();
@@ -2189,15 +2272,18 @@ if(!ok){ph.classList.remove('gone');$('placeholder-ring').hidden=false;$('placeh
 else if(camOff){ph.classList.remove('gone');$('placeholder-ring').hidden=true;$('placeholder-cam').hidden=false;$('placeholder-text').textContent=S.swapped?t('prep.offCam'):t('call.peerCamOff',peerVars());}
 else ph.classList.add('gone');
 }
-function ensureRemotePlayback(){remoteEl().play().then(()=>{$('btn-unlock').hidden=true;}).catch(()=>{if(S.phase==='active'&&S.screen==='call')$('btn-unlock').hidden=false;});}
+function ensureRemotePlayback(){
+remoteEl().play().then(()=>{$('btn-unlock').hidden=true;layoutCallStack();pipPlace();})
+.catch(()=>{if(S.phase==='active'&&S.screen==='call')$('btn-unlock').hidden=false;layoutCallStack();pipPlace();});
+}
 $('btn-unlock').addEventListener('click',ensureRemotePlayback);
-for(const id of['remote-video','local-video'])$(id).addEventListener('playing',()=>{if(!remoteEl().paused)$('btn-unlock').hidden=true;});
+for(const id of['remote-video','local-video'])$(id).addEventListener('playing',()=>{if(!remoteEl().paused){$('btn-unlock').hidden=true;layoutCallStack();pipPlace();}});
 function setStatus(k,txt){$('status-dot').className='dot '+k;$('status-text').textContent=txt;}
 function renderStats(v){S.lastView=v;
 updateVideoHud(v);
 if(iceUp()){
 const route=v.route.type==='relay'?t('call.relay'):t('call.direct');
-setStatus('ok',t('call.connected')+' · '+route+(S.peerMic?'':' · '+t('call.peerMuted',peerVars())));
+setStatus('ok',t('call.connected')+' · '+route);
 }
 autoScale(v);
 if(S.layer?.sheet===$('sheet'))S.diag?.render(v);}
@@ -2205,7 +2291,7 @@ function startCall(role){
 S.phase='active';S.role=role;S.peerMic=true;S.peerCam=S.callVideo!==false;S.scaleIdx=0;goodTicks=0;scaleCoolAt=0;hideIncoming();
 $('remote-placeholder').classList.remove('gone');$('btn-unlock').hidden=true;$('call-timer').textContent='00:00';
 setStatus('warn',t('call.connecting'));updateVideoHud(null);updateScaleBadge();
-showScreen('call');showCallUi();requestAnimationFrame(()=>pipSnap());ensureClock();
+showScreen('call');showCallUi();requestAnimationFrame(syncCallLayout);ensureClock();
 S.session=new CallSession({role,iceServers:S.iceServers,localStream:S.stream,
 onSignal:d=>signaling.send({type:'signal',data:d}),
 onRemote:st=>{S.remoteStream=st;applyVideoRouting();ensureRemotePlayback();updatePlaceholder();updateMediaButtons();updateCallbar();},
@@ -2224,7 +2310,7 @@ onRequestRestart:()=>signaling.send({type:'restart-request'}),onDead:()=>endCall
 S.diag=new Diagnostics(S.session,renderStats);S.diag.buildDom($('diag'));S.diag.start();
 clearTimeout(S.connectTimeout);
 S.connectTimeout=setTimeout(()=>{if(S.phase!=='active'||S.session?.everConnected)return;if(++S.connectAttempts>=3)return endCall('lost');toast(t('toast.retryConn'),'warn');rebuildCall();},20000);
-applyVideoRouting();updateMediaButtons();updateCaptureChips();updateCallbar();
+applyVideoRouting();updateMediaButtons();updateCaptureChips();updateCallbar();requestAnimationFrame(syncCallLayout);
 }
 function rebuildCall(){clearTimeout(S.connectTimeout);S.session?.close();S.diag?.stop();S.lastView=null;updateVideoHud(null);startCall(S.role);}
 const END_KEYS={local:['end.local.t','end.local.s','end'],'peer-left':['end.peer.t','end.peer.s','end'],lost:['end.lost.t','end.lost.s','alert'],expired:['end.expired.t','end.expired.s','alert'],superseded:['end.superseded.t','end.superseded.s','alert'],insecure:['end.insecure.t','end.insecure.s','shield'],unsupported:['end.unsupported.t','end.unsupported.s','alert'],declined:['end.declined.t','end.declined.s','end'],missed:['end.missed.t','end.missed.s','end'],unavailable:['end.unavailable.t','end.unavailable.s','alert'],cancelled:['end.cancelled.t','end.cancelled.s','end']};
@@ -2242,11 +2328,12 @@ S.endVars=peerVars();
 lastDuration=S.callStart?Date.now()-S.callStart:0;S.phase='ended';S.endReason=reason;
 clearTimeout(S.connectTimeout);stopClock();closePop();closePhotoViewer();
 S.diag?.stop();S.diag=null;S.session?.close();S.session=null;releaseWakeLock();closeLayer(true);hideIncoming();
+$('btn-unlock').hidden=true;updatePeerMuted();
 if(S.roomId)signaling.send({type:'leave'});
 signaling.clearSession();sess.clear();stopMedia();
 if(!S.auth)signaling.close();
 history.replaceState(null,'',location.pathname+location.search);
-S.roomId=null;S.token=null;S.role=null;S.iceServers=[];S.callStart=0;S.waitStart=0;S.lastView=null;S.connectAttempts=0;S.facing='user';S.retryAction=null;S.peer=null;S.scaleIdx=0;S.busy=false;S.callVideo=true;
+S.roomId=null;S.token=null;S.role=null;S.iceServers=[];S.callStart=0;S.waitStart=0;S.lastView=null;S.connectAttempts=0;S.facing='user';S.retryAction=null;S.peer=null;S.scaleIdx=0;S.busy=false;S.callVideo=true;S.peerMic=true;S.peerCam=true;
 updateVideoHud(null);updateScaleBadge();renderEnd(reason);showScreen('ended');
 if(S.auth)setTimeout(()=>{loadContacts();loadStats();S.history={};},800);
 }
@@ -2324,6 +2411,7 @@ S.incoming={...d,video:d.video!==false};S.peer=withAlias(d.from);
 $('incoming-avatar').innerHTML=avatarHTML(S.peer);
 $('incoming-who').textContent=displayName(S.peer);
 $('incoming-label').textContent=t(S.incoming.video===false?'incoming.audioLabel':'incoming.label');
+setIcon($('btn-accept'),S.incoming.video===false?'phone':'video');
 $('incoming').hidden=false;
 backClose(S.incomingBack);S.incomingBack=backOpen(declineIncoming);
 }
@@ -2498,7 +2586,7 @@ if(ok){setIcon($('btn-copy'),'check');$('copy-label').textContent=t('prep.copied
 else toast(t('toast.copyFail'),'warn');
 });
 $('btn-share').addEventListener('click',async()=>{try{await navigator.share({title:'DIRECT call',url:location.origin+'/#'+S.roomId});}catch(err){if(err?.name!=='AbortError')$('btn-copy').click();}});
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(S.phase==='active'){grabWakeLock();showCallUi();}if(S.auth){signaling.kick();refreshPresence();}updateCallbar();if(!$('contact-card').hidden)paintCard(CA.p,false);if(ED.open)edLayout();}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(S.phase==='active'){grabWakeLock();showCallUi();}if(S.auth){signaling.kick();refreshPresence();}updateCallbar();if(!screens.call.hidden)syncCallLayout();if(!$('contact-card').hidden)paintCard(CA.p,false);if(ED.open)edLayout();}});
 window.addEventListener('pagehide',()=>{stopMedia();releaseWakeLock();signaling.close();});
 window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(S.phase==='idle'&&ID_RE.test(id))showJoinScreen(id);});
 async function boot(){
@@ -2510,13 +2598,19 @@ if(RES_CAPS[q.res])S.quality.res=String(q.res);
 if([60,30,24,15].includes(Number(q.fps)))S.quality.fps=Number(q.fps);
 }}catch{}
 try{const p=JSON.parse(store.get('direct-audio')??'null');if(p&&typeof p==='object')S.prefs={ec:p.ec!==false,ns:p.ns!==false,agc:p.agc!==false};}catch{}
+try{const pp=JSON.parse(store.get('direct-pip')??'null');
+if(pp&&typeof pp==='object'){
+const nx=Number(pp.nx),ny=Number(pp.ny);
+if(Number.isFinite(nx))S.pipNX=clamp(nx,0,1);
+if(Number.isFinite(ny))S.pipNY=clamp(ny,0,1);
+}}catch{}
 mountControls('quality',$('set-video-mount'),{floor:true});
 mountControls('audio',$('set-audio-mount'));
 mountControls('quality',$('sheet-video-mount'),{floor:true});
 mountControls('audio',$('sheet-audio-mount'));
 mountControls('quality',$('pop-video-body'),{notes:false});
 mountControls('audio',$('pop-audio-body'),{subs:false,notes:false});
-applyLang();resetRegExtras();updateVideoHud(null);updateScaleBadge();
+applyLang();resetRegExtras();updateVideoHud(null);updateScaleBadge();pipShape();
 await loadAuth();
 if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){S.phase='ended';S.endReason='insecure';S.endVars={name:t('who.subscriber'),g:'m'};lastDuration=0;renderEnd('insecure');showScreen('ended');return;}
 if(!window.RTCPeerConnection||!window.WebSocket){S.phase='ended';S.endReason='unsupported';S.endVars={name:t('who.subscriber'),g:'m'};lastDuration=0;renderEnd('unsupported');showScreen('ended');return;}
