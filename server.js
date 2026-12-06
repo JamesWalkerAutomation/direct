@@ -28,8 +28,6 @@ async list(p) { const out = []; for (const [k, v] of map) if (k.startsWith(p)) o
 }
 function supabaseKV(url, key) {
 const base = url.replace(/\/$/, '') + '/rest/v1/direct_kv';
-// New keys (sb_secret_/sb_publishable_) are not JWTs: apikey header only.
-// Legacy anon/service_role keys are JWTs and also need Authorization: Bearer.
 const isNewKey = key.startsWith('sb_');
 const H = {
 apikey: key,
@@ -89,6 +87,10 @@ const KV = (SB_URL && SB_KEY) ? supabaseKV(SB_URL, SB_KEY) : fileKV(process.env.
 /* ---------------- helpers ---------------- */
 async function hashPw(pw) { const salt = crypto.randomBytes(16); const h = await scrypt(pw, salt, 64); return { salt: salt.toString('hex'), hash: h.toString('hex') }; }
 async function verifyPw(pw, rec) { try { const h = await scrypt(pw, Buffer.from(rec.salt, 'hex'), 64); return crypto.timingSafeEqual(h, Buffer.from(rec.hash, 'hex')); } catch { return false; } }
+const AVATAR_RE = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/;
+const AVATAR_MAX = 200000;
+const validAvatar = a => !a || (AVATAR_RE.test(a) && a.length <= AVATAR_MAX);
+const safeAvatar = a => (typeof a === 'string' && a.length <= AVATAR_MAX && AVATAR_RE.test(a)) ? a : '';
 const pub = u => ({ id: u.id, nickname: u.nickname, name: u.name || '', avatar: safeAvatar(u.avatar), gender: u.gender || 'n' });
 const newId = () => crypto.randomBytes(9).toString('base64url');
 const newToken = () => crypto.randomBytes(24).toString('base64url');
@@ -97,13 +99,6 @@ function rateOk(ip) { const now = Date.now(); let r = hits.get(ip); if (!r || no
 const nickKey = n => 'name:' + n.toLowerCase();
 const readIndex = v => typeof v === 'string' ? v : v?.id || null;
 const cleanName = v => String(v || '').replace(/[\u0000-\u001f]/g, '').trim().slice(0, 40);
-// Only a pure base64 data URL is allowed: quotes, spaces and angle brackets can never
-// reach the client, where avatars are interpolated into innerHTML.
-const AVATAR_RE = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/;
-const AVATAR_MAX = 200000;
-const validAvatar = a => !a || (AVATAR_RE.test(a) && a.length <= AVATAR_MAX);
-// Output guard: neutralises anything stored before the strict validation existed.
-const safeAvatar = a => (typeof a === 'string' && a.length <= AVATAR_MAX && AVATAR_RE.test(a)) ? a : '';
 const validGender = g => ['f', 'm', 'n'].includes(g);
 async function requireAuth(req, res, next) {
 try {
@@ -331,8 +326,9 @@ const a = r.aUser, b = r.bUser;
 if (!a || !b || a === b) return;
 const dur = r.pairedAt ? Date.now() - r.pairedAt : 0;
 const st = status || (r.pairedAt ? 'completed' : 'cancelled');
-addHistory(a, b, { dir: 'out', status: st, duration: dur }).catch(() => {});
-addHistory(b, a, { dir: 'in', status: st === 'completed' ? 'completed' : st === 'declined' ? 'declined' : 'missed', duration: dur }).catch(() => {});
+const video = r.video !== false;
+addHistory(a, b, { dir: 'out', status: st, duration: dur, video }).catch(() => {});
+addHistory(b, a, { dir: 'in', status: st === 'completed' ? 'completed' : st === 'declined' ? 'declined' : 'missed', duration: dur, video }).catch(() => {});
 if (st === 'completed') { addContact(a, b).catch(() => {}); addContact(b, a).catch(() => {}); }
 }
 function dropRoom(r, status) {
@@ -392,7 +388,7 @@ break;
 }
 case 'create': {
 if (!rateOk(ip) || ws.meta.roomId) return;
-const id = newRoomId(); const rr = { id, seats: new Map(), createdAt: Date.now(), paired: false }; rooms.set(id, rr);
+const id = newRoomId(); const rr = { id, seats: new Map(), createdAt: Date.now(), paired: false, video: true }; rooms.set(id, rr);
 const token = seatUser(rr, ws, id, 'initiator');
 send(ws, { type: 'created', id, token, role: 'initiator', iceServers: buildIceServers(id) });
 break;
@@ -418,11 +414,12 @@ const peers = freeSockets(target.id);
 if (!peers.length) return send(ws, { type: 'call-failed', code: 'unavailable' });
 const me = await KV.get('user:' + ws.userId);
 const id = newRoomId();
-const rr = { id, seats: new Map(), createdAt: Date.now(), paired: false, calleeId: target.id, bUser: target.id, ringing: true };
+const video = m.video !== false;
+const rr = { id, seats: new Map(), createdAt: Date.now(), paired: false, calleeId: target.id, bUser: target.id, ringing: true, video };
 rooms.set(id, rr);
 const token = seatUser(rr, ws, id, 'initiator');
 send(ws, { type: 'created', id, token, role: 'initiator', direct: true, callee: pub(target), iceServers: buildIceServers(id) });
-for (const p of peers) send(p, { type: 'incoming', id, from: pub(me) });
+for (const p of peers) send(p, { type: 'incoming', id, from: pub(me), video });
 rr.ringTimer = setTimeout(() => {
 const live = rooms.get(id); if (!live) return;
 for (const p of socketsOf(live.calleeId)) send(p, { type: 'incoming-cancel', id });
@@ -467,7 +464,13 @@ break;
 }
 case 'signal': { if (!r || !s || s.ws !== ws || !m.data || typeof m.data !== 'object') return; const p = otherSeat(r, s.token); if (p) send(p.ws, { type: 'signal', data: m.data }); break; }
 case 'restart-request':
-case 'media-state': { if (!r || !s || s.ws !== ws) return; const p = otherSeat(r, s.token); if (p) send(p.ws, m.type === 'media-state' ? { type: 'media-state', mic: !!m.mic, cam: !!m.cam } : { type: 'restart-request' }); break; }
+case 'media-state': {
+if (!r || !s || s.ws !== ws) return;
+if (m.type === 'media-state' && m.cam) r.video = true;
+const p = otherSeat(r, s.token);
+if (p) send(p.ws, m.type === 'media-state' ? { type: 'media-state', mic: !!m.mic, cam: !!m.cam } : { type: 'restart-request' });
+break;
+}
 case 'leave': {
 if (r && s && s.ws === ws) {
 if (r.ringing) { for (const w of socketsOf(r.calleeId)) send(w, { type: 'incoming-cancel', id: r.id }); dropRoom(r, 'cancelled'); }
