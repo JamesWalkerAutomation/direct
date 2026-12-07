@@ -369,20 +369,26 @@ border:1px solid rgba(167,139,250,.24);border-radius:20px;padding:18px}
 .about-ver{display:inline-flex;align-items:center;gap:7px;margin-top:12px;font:600 11px var(--font-mono);color:var(--violet);
 background:rgba(167,139,250,.14);border:1px solid rgba(167,139,250,.42);padding:5px 11px;border-radius:999px}
 .about-ver .pd{width:6px;height:6px;border-radius:50%;background:var(--violet);box-shadow:0 0 8px rgba(167,139,250,.9)}
-.about-lead{font-size:14px;line-height:1.62;color:var(--fg);margin-top:15px}
-.about-body{font-size:12.5px;line-height:1.68;color:var(--fg-dim);margin-top:11px}
+.about-lead{font-size:14.5px;line-height:1.62;color:var(--fg);margin-top:15px}
+.about-body{font-size:12.5px;line-height:1.7;color:var(--fg-dim);margin-top:11px}
+.about-quality{margin-top:22px;padding:16px;border-radius:18px;
+background:linear-gradient(135deg,rgba(54,241,180,.14),rgba(76,195,255,.08));border:1px solid rgba(54,241,180,.32)}
+.about-quality .about-h{margin:0 0 8px;color:var(--mint)}
+.about-quality-val{display:block;font:700 17px var(--font-display);color:var(--fg);letter-spacing:.01em;overflow-wrap:anywhere}
+.about-quality-note{font-size:12px;line-height:1.55;color:var(--fg-dim);margin-top:8px}
+.about-quality .btn{width:100%;margin-top:13px;padding:12px 16px;font-size:14.5px}
 .about-h{font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.16em;color:var(--fg-faint);margin:0 0 11px}
 .about-features{display:flex;flex-direction:column;gap:9px}
 .about-feat{display:flex;align-items:flex-start;gap:12px;background:var(--ink-900);border:1px solid var(--line-soft);border-radius:14px;padding:11px 13px}
 .about-feat .fi{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none}
 .about-feat .fi .ic{width:17px;height:17px}
 .about-feat:nth-child(1) .fi{background:rgba(54,241,180,.14);color:var(--mint)}
-.about-feat:nth-child(2) .fi{background:rgba(255,77,93,.14);color:var(--red)}
-.about-feat:nth-child(3) .fi{background:rgba(76,195,255,.14);color:var(--cyan)}
+.about-feat:nth-child(2) .fi{background:rgba(76,195,255,.14);color:var(--cyan)}
+.about-feat:nth-child(3) .fi{background:rgba(255,77,93,.14);color:var(--red)}
 .about-feat:nth-child(4) .fi{background:rgba(255,180,84,.14);color:var(--amber)}
 .about-feat .fx{flex:1;min-width:0}
 .about-feat .ft{display:block;font:600 13.5px var(--font-display);color:var(--fg)}
-.about-feat .fs{display:block;font:400 11.5px var(--font-display);color:var(--fg-faint);margin-top:3px;line-height:1.45}
+.about-feat .fs{display:block;font:400 11.5px var(--font-display);color:var(--fg-faint);margin-top:3px;line-height:1.5}
 .about-facts{background:var(--ink-900);border:1px solid var(--line-soft);border-radius:16px;padding:14px}
 .card-sheet{overflow:hidden}
 #contact-card{left:0;right:0;top:0;bottom:0;width:100%;max-height:none;height:100dvh;border:none;border-radius:0;transform:translateY(100%);background:var(--ink-950)}
@@ -527,7 +533,7 @@ body.has-callbar .lobby,body.has-callbar #screen-home .lobby{padding-bottom:calc
 .sub-h{margin:20px 0 8px}
 .sheet-body{gap:24px}
 }
-@media (max-width:359px){.controls{gap:8px;padding:8px 10px}.ctl{width:48px;height:48px}.ctl-end{width:58px;height:50px}.tab{font-size:9.5px}.contact-btns .btn{width:40px}.callbar-name{font-size:13.5px}.card-actions .btn{padding:12px 10px;font-size:13px}.card-actions .btn.sq{width:42px}.stat b{font-size:17px}.vh-val{font-size:10.5px}.status-pill{font-size:11.5px;padding:6px 10px}.icon-btn.small{width:31px;height:31px}.diag{column-gap:9px}.diag dt{font-size:11.5px}.diag dd{font-size:11px}.pop .chip{padding:6px 8px;font-size:11px}.ed-lab{width:62px}.ed-val{width:48px}.ed-tool{font-size:8.5px}.hist-when{font-size:10px}.hist-dur{min-width:38px}.peer-muted{font-size:11.5px;padding:7px 11px}.home-privacy{font-size:12px}.settings-row{padding:12px 14px}.settings-ico{width:36px;height:36px}.search-field input{padding-right:42px}.search-clear{width:29px;height:29px}.about-mark{font-size:23px}}
+@media (max-width:359px){.controls{gap:8px;padding:8px 10px}.ctl{width:48px;height:48px}.ctl-end{width:58px;height:50px}.tab{font-size:9.5px}.contact-btns .btn{width:40px}.callbar-name{font-size:13.5px}.card-actions .btn{padding:12px 10px;font-size:13px}.card-actions .btn.sq{width:42px}.stat b{font-size:17px}.vh-val{font-size:10.5px}.status-pill{font-size:11.5px;padding:6px 10px}.icon-btn.small{width:31px;height:31px}.diag{column-gap:9px}.diag dt{font-size:11.5px}.diag dd{font-size:11px}.pop .chip{padding:6px 8px;font-size:11px}.ed-lab{width:62px}.ed-val{width:48px}.ed-tool{font-size:8.5px}.hist-when{font-size:10px}.hist-dur{min-width:38px}.peer-muted{font-size:11.5px;padding:7px 11px}.home-privacy{font-size:12px}.settings-row{padding:12px 14px}.settings-ico{width:36px;height:36px}.search-field input{padding-right:42px}.search-clear{width:29px;height:29px}.about-mark{font-size:23px}.about-quality-val{font-size:15px}}
 @media (prefers-reduced-motion:reduce){.rings i,.dot.ok,.dot.warn,.live-mini,.unlock,.incoming .avatar,.callbar::before,.pres.on .pd,.pop,.card-pull-hint{animation:none}*{transition-duration:.01ms!important}}
 </style>
 </head>
@@ -656,15 +662,21 @@ body.has-callbar .lobby,body.has-callbar #screen-home .lobby{padding-bottom:calc
 <p class="about-lead" id="about-lead"></p>
 <p class="about-body" id="about-body"></p>
 </div>
+<div class="about-quality">
+<h3 class="about-h" data-i18n="about.qualityTitle">Your picture right now</h3>
+<b class="about-quality-val" id="about-quality-val">—</b>
+<p class="about-quality-note" data-i18n="about.qualityNote"></p>
+<button class="btn btn-primary" id="btn-about-quality"><svg class="ic"><use href="#i-sliders"/></svg><span data-i18n="about.qualityBtn">Adjust video quality</span></button>
+</div>
 <div style="margin-top:22px">
-<h3 class="about-h" data-i18n="about.highlights">Highlights</h3>
+<h3 class="about-h" data-i18n="about.highlights">Why people use DIRECT</h3>
 <div class="about-features" id="about-features"></div>
 </div>
 <div style="margin-top:22px">
-<h3 class="about-h" data-i18n="about.device">This device</h3>
+<h3 class="about-h" data-i18n="about.now">Right now</h3>
 <div class="about-facts"><dl class="diag" id="about-facts"></dl></div>
 </div>
-<button class="btn btn-soft btn-xl" id="btn-copy-about" style="margin-top:22px"><svg class="ic"><use href="#i-copy"/></svg><span data-i18n="about.copy">Copy app info</span></button>
+<button class="btn btn-soft btn-xl" id="btn-copy-about" style="margin-top:22px"><svg class="ic"><use href="#i-copy"/></svg><span data-i18n="about.copy">Copy app details</span></button>
 </section>
 </div>
 </div>
@@ -1053,12 +1065,15 @@ en:{
 'end.ok':'OK',
 'end.local.t':'Call ended','end.local.s':'Nothing was recorded.','end.peer.t':'{name} left the call','end.peer.s':'The call is over. Nothing was recorded.','end.lost.t':'Connection lost','end.lost.s':'The connection could not be restored.','end.expired.t':'This call link expired','end.expired.s':'Create a new call.','end.superseded.t':'Opened in another tab','end.superseded.s':'The call continued elsewhere.','end.insecure.t':'HTTPS required','end.insecure.s':'Open DIRECT over HTTPS in Chrome.','end.unsupported.t':'Browser not supported','end.unsupported.s':'Please use Google Chrome for Android.','end.declined.t':'Call declined','end.declined.s':'{name} declined the call.','end.missed.t':'No answer','end.missed.s':'{name} did not answer.','end.unavailable.t':'Not available','end.unavailable.s':'{name} is offline or already in a call.','end.cancelled.t':'Call cancelled','end.cancelled.s':'Nothing was recorded.','end.duration':'Duration {d}',
 'settings.title':'Settings','settings.language':'Language','settings.videoSection':'Video','settings.video':'Video quality','settings.audio':'Audio','settings.about':'About','settings.ec':'Echo cancellation','settings.ecSub':'Recommended on speakerphone','settings.ns':'Noise suppression','settings.nsSub':'Turn off for music','settings.agc':'Auto gain control','settings.agcSub':'Levels your voice','settings.languageNote':'Changes apply immediately across the whole app.','settings.audioOn':'{n} of 3 enabled','settings.codec':'Audio codec','settings.codecIdle':'Parameters appear during a call','settings.stereo':'stereo','settings.mono':'mono',
-'about.lead':'DIRECT connects two people directly. Voice and video travel straight between devices, encrypted end to end, while the server only makes the introduction.','about.body':'Start a call with a link and the other person joins without an account — or sign in to keep contacts, call by nickname and see who is online. Media is never recorded or stored: the moment a call ends, the camera and microphone are released, and only your own call history remains.','about.highlights':'Highlights','about.device':'This device','about.copy':'Copy app info','about.version':'Version','about.webrtc':'WebRTC','about.secure':'Secure context (HTTPS)','about.sig':'Signalling','about.vcodecs':'Video codecs','about.acodec':'Audio codec','about.wake':'Screen wake lock','about.lang':'Interface language','about.yes':'Yes','about.no':'No','about.on':'Connected','about.off':'Offline',
-'about.f1t':'End-to-end encrypted','about.f1s':'DTLS-SRTP media flows peer to peer','about.f2t':'Never recorded','about.f2s':'No audio or video is stored on the server','about.f3t':'Calls by link','about.f3s':'One guest joins without an account','about.f4t':'Adaptive quality','about.f4s':'Resolution and frame rate follow the network',
+'about.lead':'DIRECT is a calling app for people who care how the picture looks. You choose the quality yourself — and the app holds on to it, instead of quietly turning your video into a blur.','about.body':'Set it sharp for detail or smooth for motion, pick the size and how many frames per second, and watch live what you are actually sending. Calls travel straight between the two devices, nothing is recorded, and a link is all the other person needs — no account, no install.',
+'about.qualityTitle':'Your picture right now','about.qualityNote':'This is what DIRECT will send on your next call. You can change it any time, even mid-call.','about.qualityBtn':'Adjust video quality','about.upTo1080':'up to 1080p',
+'about.highlights':'Why people use DIRECT','about.now':'Right now','about.copy':'Copy app details','about.version':'Version','about.picture':'Picture','about.sound':'Sound','about.language':'Language','about.connection':'Connection','about.on':'Connected','about.off':'Offline',
+'about.sndAll':'Echo, noise and loudness all taken care of','about.sndNone':'Straight from the microphone, no processing','about.sndSome':'Cleaning up: {list}','about.sndEc':'echo','about.sndNs':'noise','about.sndAgc':'loudness',
+'about.f1t':'You control the quality','about.f1s':'Sharpness, picture size and frame rate are yours to set — not the network’s mood','about.f2t':'A picture worth looking at','about.f2s':'Up to Full HD with enough data behind it that faces and small text stay clear','about.f3t':'Nothing is recorded','about.f3s':'Calls are not stored; camera and microphone switch off when you hang up','about.f4t':'A link is enough','about.f4s':'The other person joins in the browser — no account, no install',
 'q.priority':'Priority','q.resolution':'Maximum resolution','q.framerate':'Maximum frame rate','q.smooth':'Smooth','q.balanced':'Balanced','q.detail':'Sharp','q.res.auto':'Auto','q.res.1080':'1080p','q.res.720':'720p','q.res.480':'480p','q.res.360':'360p','q.fps.60':'60 fps','q.fps.30':'30 fps','q.fps.24':'24 fps','q.fps.15':'15 fps',
 'q.note.smooth':'Motion stays fluid. When the network weakens, resolution drops first and the frame rate is protected.','q.note.balanced':'A compromise between sharpness and fluidity, with a frame-rate safety floor.','q.note.detail':'The picture stays as sharp as possible. The frame rate may fall, but the safety floor still applies.',
 'q.floorNote':'Safety floor: if the frame rate drops below a usable level, DIRECT lowers the resolution until motion recovers, then raises it again when the network improves.',
-'toast.quality':'Quality updated','toast.infoCopied':'App info copied',
+'toast.quality':'Quality updated','toast.infoCopied':'App details copied',
 'sheet.title':'Call settings','sheet.diag':'Diagnostics','sheet.diagNote':'Measured with getStats() once per second. “est.” marks an estimate.',
 'profile.title':'Profile','profile.guestTitle':'Anonymous','profile.guestSub':'Not signed in','profile.guestNote':'Create an account to call people by nickname, keep contacts and see who is online.','profile.edit':'Edit profile','profile.editTitle':'Edit profile','profile.memberSince':'Member since','profile.gender':'Gender','profile.youOnline':'You are online','profile.stats.contacts':'Contacts','profile.stats.calls':'Calls','profile.stats.time':'Talk time','profile.choose':'Choose image','profile.editPhoto':'Edit photo','profile.remove':'Remove','profile.name':'Display name','profile.nick':'Nickname','profile.currentPass':'Current password','profile.newPass':'New password','profile.save':'Save changes','profile.logout':'Log out','profile.passHint':'Leave blank to keep the current password.',
 'gender.label':'Gender','gender.f':'Female','gender.m':'Male','gender.n':'Not specified','gender.hint':'Used only to word messages about this person correctly.',
@@ -1093,12 +1108,15 @@ uk:{
 'end.ok':'OK',
 'end.local.t':'Розмову завершено','end.local.s':'Нічого не записано.','end.peer.t':{f:'{name} завершила розмову',m:'{name} завершив розмову',n:'{name}: розмову завершено'},'end.peer.s':'Розмову завершено. Нічого не записано.','end.lost.t':'З’єднання втрачено','end.lost.s':'Не вдалося відновити з’єднання.','end.expired.t':'Посилання застаріло','end.expired.s':'Створіть новий дзвінок.','end.superseded.t':'Відкрито в іншій вкладці','end.superseded.s':'Розмову продовжено в іншому місці.','end.insecure.t':'Потрібен HTTPS','end.insecure.s':'Відкрийте DIRECT через HTTPS у Chrome.','end.unsupported.t':'Браузер не підтримується','end.unsupported.s':'Використайте Google Chrome для Android.','end.declined.t':'Виклик відхилено','end.declined.s':{f:'{name} відхилила дзвінок.',m:'{name} відхилив дзвінок.',n:'{name}: дзвінок відхилено.'},'end.missed.t':'Немає відповіді','end.missed.s':{f:'{name} не відповіла.',m:'{name} не відповів.',n:'{name}: немає відповіді.'},'end.unavailable.t':'Недоступно','end.unavailable.s':'{name} зараз офлайн або вже розмовляє.','end.cancelled.t':'Виклик скасовано','end.cancelled.s':'Нічого не записано.','end.duration':'Тривалість {d}',
 'settings.title':'Налаштування','settings.language':'Мова','settings.videoSection':'Відео','settings.video':'Якість відео','settings.audio':'Аудіо','settings.about':'Про застосунок','settings.ec':'Придушення луни','settings.ecSub':'Рекомендовано на гучному зв’язку','settings.ns':'Придушення шуму','settings.nsSub':'Вимкніть для музики','settings.agc':'Автопідсилення','settings.agcSub':'Вирівнює гучність голосу','settings.languageNote':'Зміни застосовуються одразу в усьому застосунку.','settings.audioOn':'Увімкнено {n} з 3','settings.codec':'Аудіокодек','settings.codecIdle':'Параметри з’являться під час дзвінка','settings.stereo':'стерео','settings.mono':'моно',
-'about.lead':'DIRECT з’єднує двох людей напряму. Голос і відео йдуть прямо між пристроями, наскрізно зашифровані, а сервер лише знайомить вас.','about.body':'Почніть дзвінок посиланням — і співрозмовник приєднається без акаунта. Або увійдіть, щоб зберігати контакти, дзвонити за нікнеймом і бачити, хто в мережі. Медіа ніколи не записується й не зберігається: щойно розмова завершена, камера й мікрофон вивільняються, і лишається тільки ваша історія дзвінків.','about.highlights':'Головне','about.device':'Цей пристрій','about.copy':'Копіювати інформацію','about.version':'Версія','about.webrtc':'WebRTC','about.secure':'Захищений контекст (HTTPS)','about.sig':'Сигналізація','about.vcodecs':'Відеокодеки','about.acodec':'Аудіокодек','about.wake':'Утримання екрана','about.lang':'Мова інтерфейсу','about.yes':'Так','about.no':'Ні','about.on':'Підключено','about.off':'Офлайн',
-'about.f1t':'Наскрізне шифрування','about.f1s':'Медіа DTLS-SRTP іде прямо між пристроями','about.f2t':'Без запису','about.f2s':'Аудіо й відео не зберігаються на сервері','about.f3t':'Дзвінки за посиланням','about.f3s':'Один гість приєднується без акаунта','about.f4t':'Адаптивна якість','about.f4s':'Роздільність і частота кадрів підлаштовуються під мережу',
+'about.lead':'DIRECT — дзвінки для тих, кому важливо, як виглядає картинка. Ви самі обираєте якість — і застосунок її тримає, а не потайки перетворює ваше відео на розмиту пляму.','about.body':'Оберіть чіткість для деталей або плавність для руху, задайте розмір картинки й кількість кадрів на секунду — і наживо бачите, що саме ви передаєте. Розмова йде прямо між двома пристроями, нічого не записується, а співрозмовнику достатньо посилання: без акаунта й без встановлення.',
+'about.qualityTitle':'Ваша картинка зараз','about.qualityNote':'Саме це DIRECT передаватиме в наступному дзвінку. Змінити можна будь-коли, навіть під час розмови.','about.qualityBtn':'Налаштувати якість відео','about.upTo1080':'до 1080p',
+'about.highlights':'Чому обирають DIRECT','about.now':'Зараз','about.copy':'Копіювати дані застосунку','about.version':'Версія','about.picture':'Картинка','about.sound':'Звук','about.language':'Мова','about.connection':'Зв’язок','about.on':'Є','about.off':'Немає',
+'about.sndAll':'Луна, шум і гучність — усе під контролем','about.sndNone':'Прямо з мікрофона, без обробки','about.sndSome':'Прибираємо: {list}','about.sndEc':'луну','about.sndNs':'шум','about.sndAgc':'гучність',
+'about.f1t':'Якістю керуєте ви','about.f1s':'Чіткість, розмір картинки й частоту кадрів задаєте ви, а не настрій мережі','about.f2t':'Картинка, на яку приємно дивитись','about.f2s':'До Full HD і з достатнім потоком даних, щоб обличчя й дрібний текст лишались чіткими','about.f3t':'Нічого не записується','about.f3s':'Розмови не зберігаються; камера й мікрофон вимикаються, щойно ви завершите','about.f4t':'Достатньо посилання','about.f4s':'Співрозмовник приєднується у браузері — без акаунта й встановлення',
 'q.priority':'Пріоритет','q.resolution':'Максимальна роздільність','q.framerate':'Максимальна частота кадрів','q.smooth':'Плавність','q.balanced':'Баланс','q.detail':'Чіткість','q.res.auto':'Авто','q.res.1080':'1080p','q.res.720':'720p','q.res.480':'480p','q.res.360':'360p','q.fps.60':'60 к/с','q.fps.30':'30 к/с','q.fps.24':'24 к/с','q.fps.15':'15 к/с',
 'q.note.smooth':'Рух лишається плавним. Коли мережа слабшає, першою падає роздільність, а частота кадрів захищається.','q.note.balanced':'Компроміс між чіткістю та плавністю, із запобіжною межею частоти кадрів.','q.note.detail':'Картинка максимально чітка. Частота кадрів може падати, але запобіжна межа все одно діє.',
 'q.floorNote':'Запобіжна межа: якщо частота кадрів падає нижче придатного рівня, DIRECT знижує роздільність, доки рух не відновиться, і піднімає її назад, коли мережа покращиться.',
-'toast.quality':'Якість оновлено','toast.infoCopied':'Інформацію скопійовано',
+'toast.quality':'Якість оновлено','toast.infoCopied':'Дані застосунку скопійовано',
 'sheet.title':'Налаштування дзвінка','sheet.diag':'Діагностика','sheet.diagNote':'Вимірюється getStats() раз на секунду. «est.» — оцінка.',
 'profile.title':'Профіль','profile.guestTitle':'Анонім','profile.guestSub':'Без входу в акаунт','profile.guestNote':'Створіть акаунт, щоб дзвонити за нікнеймом, зберігати контакти й бачити, хто в мережі.','profile.edit':'Редагувати профіль','profile.editTitle':'Редагування профілю','profile.memberSince':'У DIRECT з','profile.gender':'Стать','profile.youOnline':'Ви в мережі','profile.stats.contacts':'Контакти','profile.stats.calls':'Дзвінки','profile.stats.time':'Час розмов','profile.choose':'Обрати зображення','profile.editPhoto':'Редагувати фото','profile.remove':'Прибрати','profile.name':'Ім’я','profile.nick':'Нікнейм','profile.currentPass':'Поточний пароль','profile.newPass':'Новий пароль','profile.save':'Зберегти зміни','profile.logout':'Вийти','profile.passHint':'Лишіть порожнім, щоб не змінювати пароль.',
 'gender.label':'Стать','gender.f':'Жіноча','gender.m':'Чоловіча','gender.n':'Не вказувати','gender.hint':'Потрібна лише для правильних формулювань у повідомленнях про людину.',
@@ -1417,7 +1435,7 @@ const ID_RE=/^[A-Za-z0-9_-]{8,24}$/;
 const LIVE_PHASES=['waiting','calling','joining','active'];
 const TAB_ORDER=['home','contacts','settings','profile'];
 const SETTINGS_KEYS={language:'settings.language',video:'settings.videoSection',audio:'settings.audio',about:'settings.about'};
-const ABOUT_FEATURES=[['shield','about.f1t','about.f1s'],['no-rec','about.f2t','about.f2s'],['link','about.f3t','about.f3s'],['aperture','about.f4t','about.f4s']];
+const ABOUT_FEATURES=[['sliders','about.f1t','about.f1s'],['aperture','about.f2t','about.f2s'],['no-rec','about.f3t','about.f3s'],['link','about.f4t','about.f4s']];
 const S={lang:'en',screen:'home',phase:'idle',prepMode:'waiting',endReason:null,endVars:null,roomId:null,role:null,token:null,iceServers:[],
 stream:null,remoteStream:null,swapped:false,facing:'user',micOn:true,camOn:true,multiCam:true,callVideo:true,
 quality:{priority:'balanced',res:'auto',fps:30},scaleIdx:0,
@@ -1489,20 +1507,24 @@ clearTimeout(S.searchTimer);
 inp.value='';S.query='';S.global=[];
 syncSearchClear();renderContacts();inp.focus();
 }
+function aboutPicture(){
+const q=S.quality;
+const res=q.res==='auto'?t('about.upTo1080'):t('q.res.'+q.res);
+return t('q.'+q.priority)+' · '+res+' · '+t('q.fps.'+q.fps);
+}
+function aboutSound(){
+const on=['ec','ns','agc'].filter(k=>S.prefs[k]);
+if(on.length===3)return t('about.sndAll');
+if(!on.length)return t('about.sndNone');
+return t('about.sndSome',{list:on.map(k=>t('about.snd'+k[0].toUpperCase()+k.slice(1))).join(', ')});
+}
 function aboutRows(){
-let caps=[];try{caps=RTCRtpSender.getCapabilities?.('video')?.codecs||[];}catch{}
-const skip=['RTX','RED','ULPFEC','FLEXFEC-03'];
-const names=[...new Set(caps.map(c=>String(c.mimeType||'').split('/')[1]?.toUpperCase()).filter(n=>n&&!skip.includes(n)))];
 const sigOn=!!signaling.ws&&signaling.ws.readyState===WebSocket.OPEN;
 return[
-[t('about.version'),APP_VERSION,'info'],
-[t('about.webrtc'),window.RTCPeerConnection?t('about.yes'):t('about.no'),window.RTCPeerConnection?'good':'bad'],
-[t('about.secure'),window.isSecureContext?t('about.yes'):t('about.no'),window.isSecureContext?'good':'warn'],
-[t('about.sig'),sigOn?t('about.on'):t('about.off'),sigOn?'good':'warn'],
-[t('about.vcodecs'),names.length?names.join(' · '):'—','info'],
-[t('about.acodec'),'Opus · 48 kHz','info'],
-[t('about.wake'),navigator.wakeLock?t('about.yes'):t('about.no'),''],
-[t('about.lang'),S.lang==='uk'?'Українська':'English','']
+[t('about.picture'),aboutPicture(),'good'],
+[t('about.sound'),aboutSound(),'info'],
+[t('about.language'),S.lang==='uk'?'Українська':'English',''],
+[t('about.connection'),sigOn?t('about.on'):t('about.off'),sigOn?'good':'warn']
 ];
 }
 function renderAbout(){
@@ -1510,6 +1532,7 @@ const box=$('about-facts');if(!box)return;
 $('about-version').textContent='v'+APP_VERSION;
 $('about-lead').textContent=t('about.lead');
 $('about-body').textContent=t('about.body');
+$('about-quality-val').textContent=aboutPicture();
 const fb=$('about-features');fb.textContent='';
 for(const [ic,tk,sk] of ABOUT_FEATURES){
 const row=document.createElement('div');row.className='about-feat';
@@ -1540,6 +1563,7 @@ if(vid)vid.textContent=t('q.'+S.quality.priority)+' · '+t('q.res.'+S.quality.re
 if(aud){const n=['ec','ns','agc'].filter(k=>S.prefs[k]).length;aud.textContent=t('settings.audioOn',{n});}
 if(ab)ab.textContent='v'+APP_VERSION;
 const note=$('settings-language-note');if(note)note.textContent=t('settings.languageNote');
+if(S.settingsSection==='about')renderAbout();
 }
 function renderSettings(){
 const list=$('settings-list-view'),detail=$('settings-detail-view');
@@ -1557,6 +1581,8 @@ updateSettingsSummaries();
 function openSettingsSection(sec){
 if(!['language','video','audio','about'].includes(sec))return;
 S.settingsSection=sec;renderSettings();backSync();
+const panel=document.querySelector('#screen-settings');
+if(panel)panel.scrollTop=0;
 }
 function closeSettingsSection(){
 if(!S.settingsSection)return;
@@ -2725,6 +2751,7 @@ for(const b of document.querySelectorAll('.tab'))b.addEventListener('click',()=>
 for(const b of document.querySelectorAll('.settings-row'))b.addEventListener('click',()=>openSettingsSection(b.dataset.section));
 $('settings-back').addEventListener('click',closeSettingsSection);
 $('btn-copy-about').addEventListener('click',copyAboutInfo);
+$('btn-about-quality').addEventListener('click',()=>openSettingsSection('video'));
 $('btn-create').addEventListener('click',createFlow);
 $('btn-privacy-home').addEventListener('click',()=>openLayer($('privacy-sheet'),$('privacy-scrim')));
 for(const b of $('seg-lang').querySelectorAll('.seg-btn'))b.addEventListener('click',()=>setLang(b.dataset.lang));
