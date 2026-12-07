@@ -333,6 +333,21 @@ font:600 12.5px var(--font-display);box-shadow:0 8px 24px rgba(0,0,0,.45);transi
 .stat{background:var(--ink-900);border:1px solid var(--line-soft);border-radius:14px;padding:13px 8px;text-align:center;min-width:0}
 .stat b{display:block;font:700 19px var(--font-display);color:var(--mint)}
 .stat span{display:block;margin-top:4px;font:600 9.5px var(--font-display);letter-spacing:.12em;text-transform:uppercase;color:var(--fg-faint)}
+.settings-list{display:flex;flex-direction:column;background:var(--ink-900);border:1px solid var(--line-soft);border-radius:18px;overflow:hidden}
+.settings-row{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;background:none;border:none;border-bottom:1px solid var(--line-soft);cursor:pointer;text-align:left;transition:background var(--dur)}
+.settings-row:last-child{border-bottom:none}
+.settings-row:active{background:rgba(54,241,180,.06)}
+.settings-ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}
+.settings-row[data-section="language"] .settings-ico{background:rgba(76,195,255,.14);color:var(--cyan)}
+.settings-row[data-section="video"] .settings-ico{background:rgba(54,241,180,.14);color:var(--mint)}
+.settings-row[data-section="audio"] .settings-ico{background:rgba(255,180,84,.14);color:var(--amber)}
+.settings-txt{flex:1;min-width:0}
+.settings-name{display:block;font:600 15px var(--font-display);color:var(--fg)}
+.settings-sub{display:block;font:400 12px var(--font-display);color:var(--fg-faint);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.settings-chev{width:18px;height:18px;color:var(--fg-faint)}
+.settings-detail-head{display:flex;align-items:center;gap:10px}
+.settings-detail-title{font-size:20px;font-weight:700}
+.settings-panel{display:flex;flex-direction:column;gap:14px}
 .card-sheet{overflow:hidden}
 #contact-card{left:0;right:0;top:0;bottom:0;width:100%;max-height:none;height:100dvh;border:none;border-radius:0;transform:translateY(100%);background:var(--ink-950)}
 #contact-card.show{transform:translateY(0)}
@@ -474,7 +489,7 @@ body.has-callbar .lobby,body.has-callbar #screen-home .lobby{padding-bottom:calc
 .ed-tool{padding:6px 4px}
 .ed-stage{padding:8px}
 }
-@media (max-width:359px){.controls{gap:8px;padding:8px 10px}.ctl{width:48px;height:48px}.ctl-end{width:58px;height:50px}.tab{font-size:9.5px}.contact-btns .btn{width:40px}.callbar-name{font-size:13.5px}.card-actions .btn{padding:12px 10px;font-size:13px}.card-actions .btn.sq{width:42px}.stat b{font-size:17px}.vh-val{font-size:10.5px}.status-pill{font-size:11.5px;padding:6px 10px}.icon-btn.small{width:31px;height:31px}.diag{column-gap:9px}.diag dt{font-size:11.5px}.diag dd{font-size:11px}.pop .chip{padding:6px 8px;font-size:11px}.ed-lab{width:62px}.ed-val{width:48px}.ed-tool{font-size:8.5px}.hist-when{font-size:10px}.hist-dur{min-width:38px}.peer-muted{font-size:11.5px;padding:7px 11px}.home-privacy{font-size:12px}}
+@media (max-width:359px){.controls{gap:8px;padding:8px 10px}.ctl{width:48px;height:48px}.ctl-end{width:58px;height:50px}.tab{font-size:9.5px}.contact-btns .btn{width:40px}.callbar-name{font-size:13.5px}.card-actions .btn{padding:12px 10px;font-size:13px}.card-actions .btn.sq{width:42px}.stat b{font-size:17px}.vh-val{font-size:10.5px}.status-pill{font-size:11.5px;padding:6px 10px}.icon-btn.small{width:31px;height:31px}.diag{column-gap:9px}.diag dt{font-size:11.5px}.diag dd{font-size:11px}.pop .chip{padding:6px 8px;font-size:11px}.ed-lab{width:62px}.ed-val{width:48px}.ed-tool{font-size:8.5px}.hist-when{font-size:10px}.hist-dur{min-width:38px}.peer-muted{font-size:11.5px;padding:7px 11px}.home-privacy{font-size:12px}.settings-row{padding:12px 14px}.settings-ico{width:36px;height:36px}}
 @media (prefers-reduced-motion:reduce){.rings i,.dot.ok,.dot.warn,.live-mini,.unlock,.incoming .avatar,.callbar::before,.pres.on .pd,.pop,.card-pull-hint{animation:none}*{transition-duration:.01ms!important}}
 </style>
 </head>
@@ -554,12 +569,40 @@ body.has-callbar .lobby,body.has-callbar #screen-home .lobby{padding-bottom:calc
 </section>
 <section class="screen screen-lobby" id="screen-settings" hidden>
 <div class="lobby">
+<div id="settings-list-view">
 <h1 class="screen-title" data-i18n="settings.title">Settings</h1>
-<section class="group"><h3><svg class="ic i-cyan" style="width:14px;height:14px"><use href="#i-globe"/></svg><span data-i18n="settings.language">Language</span></h3>
+<div class="settings-list">
+<button class="settings-row" data-section="language">
+<span class="settings-ico"><svg class="ic"><use href="#i-globe"/></svg></span>
+<span class="settings-txt"><span class="settings-name" data-i18n="settings.language">Language</span><span class="settings-sub" id="settings-language-sub"></span></span>
+<svg class="ic settings-chev"><use href="#i-chev"/></svg>
+</button>
+<button class="settings-row" data-section="video">
+<span class="settings-ico"><svg class="ic"><use href="#i-aperture"/></svg></span>
+<span class="settings-txt"><span class="settings-name" data-i18n="settings.video">Video quality</span><span class="settings-sub" id="settings-video-sub"></span></span>
+<svg class="ic settings-chev"><use href="#i-chev"/></svg>
+</button>
+<button class="settings-row" data-section="audio">
+<span class="settings-ico"><svg class="ic"><use href="#i-volume"/></svg></span>
+<span class="settings-txt"><span class="settings-name" data-i18n="settings.audio">Audio</span><span class="settings-sub" id="settings-audio-sub"></span></span>
+<svg class="ic settings-chev"><use href="#i-chev"/></svg>
+</button>
+</div>
+</div>
+<div id="settings-detail-view" hidden>
+<div class="settings-detail-head">
+<button class="back" id="settings-back"><svg class="ic"><use href="#i-back"/></svg><span data-i18n="prep.back">Back</span></button>
+<h1 class="settings-detail-title" id="settings-detail-title"></h1>
+</div>
+<div class="settings-panel">
+<section class="group" id="settings-language" hidden>
 <div class="segmented" id="seg-lang"><button class="seg-btn active" data-lang="en">English</button><button class="seg-btn" data-lang="uk">Українська</button></div>
+<p class="group-note" id="settings-language-note"></p>
 </section>
-<section class="group"><h3 data-i18n="settings.video">Video quality</h3><div id="set-video-mount"></div></section>
-<section class="group"><h3 data-i18n="settings.audio">Audio</h3><div id="set-audio-mount"></div></section>
+<section class="group" id="settings-video" hidden><div id="set-video-mount"></div></section>
+<section class="group" id="settings-audio" hidden><div id="set-audio-mount"></div></section>
+</div>
+</div>
 </div>
 </section>
 <section class="screen screen-lobby" id="screen-profile" hidden>
@@ -943,7 +986,7 @@ en:{
 'call.connecting':'Connecting…','call.connected':'Connected','call.reconnecting':'Reconnecting…','call.lostRetry':'Connection lost — retrying…','call.peerCamOff':'{name} · camera off','call.peerMicOff':'{name} · microphone off','call.unlock':'Tap to hear the other side','call.direct':'Direct','call.relay':'Relay',
 'end.ok':'OK',
 'end.local.t':'Call ended','end.local.s':'Nothing was recorded.','end.peer.t':'{name} left the call','end.peer.s':'The call is over. Nothing was recorded.','end.lost.t':'Connection lost','end.lost.s':'The connection could not be restored.','end.expired.t':'This call link expired','end.expired.s':'Create a new call.','end.superseded.t':'Opened in another tab','end.superseded.s':'The call continued elsewhere.','end.insecure.t':'HTTPS required','end.insecure.s':'Open DIRECT over HTTPS in Chrome.','end.unsupported.t':'Browser not supported','end.unsupported.s':'Please use Google Chrome for Android.','end.declined.t':'Call declined','end.declined.s':'{name} declined the call.','end.missed.t':'No answer','end.missed.s':'{name} did not answer.','end.unavailable.t':'Not available','end.unavailable.s':'{name} is offline or already in a call.','end.cancelled.t':'Call cancelled','end.cancelled.s':'Nothing was recorded.','end.duration':'Duration {d}',
-'settings.title':'Settings','settings.language':'Language','settings.video':'Video quality','settings.audio':'Audio','settings.ec':'Echo cancellation','settings.ecSub':'Recommended on speakerphone','settings.ns':'Noise suppression','settings.nsSub':'Turn off for music','settings.agc':'Auto gain control','settings.agcSub':'Levels your voice',
+'settings.title':'Settings','settings.language':'Language','settings.video':'Video quality','settings.audio':'Audio','settings.ec':'Echo cancellation','settings.ecSub':'Recommended on speakerphone','settings.ns':'Noise suppression','settings.nsSub':'Turn off for music','settings.agc':'Auto gain control','settings.agcSub':'Levels your voice','settings.languageNote':'Changes apply immediately across the whole app.','settings.audioOn':'{n} of 3 enabled',
 'q.priority':'Priority','q.resolution':'Maximum resolution','q.framerate':'Maximum frame rate','q.smooth':'Smooth','q.balanced':'Balanced','q.detail':'Sharp','q.res.auto':'Auto','q.res.1080':'1080p','q.res.720':'720p','q.res.480':'480p','q.res.360':'360p','q.fps.60':'60 fps','q.fps.30':'30 fps','q.fps.24':'24 fps','q.fps.15':'15 fps',
 'q.note.smooth':'Motion stays fluid. When the network weakens, resolution drops first and the frame rate is protected.','q.note.balanced':'A compromise between sharpness and fluidity, with a frame-rate safety floor.','q.note.detail':'The picture stays as sharp as possible. The frame rate may fall, but the safety floor still applies.',
 'q.floorNote':'Safety floor: if the frame rate drops below a usable level, DIRECT lowers the resolution until motion recovers, then raises it again when the network improves.',
@@ -981,7 +1024,7 @@ uk:{
 'call.connecting':'З’єднання…','call.connected':'З’єднано','call.reconnecting':'Перепідключення…','call.lostRetry':'З’єднання втрачено — повтор…','call.peerCamOff':'{name} — камера вимкнена','call.peerMicOff':'{name} — мікрофон вимкнено','call.unlock':'Торкніться, щоб чути співрозмовника','call.direct':'Пряме','call.relay':'Релей',
 'end.ok':'OK',
 'end.local.t':'Розмову завершено','end.local.s':'Нічого не записано.','end.peer.t':{f:'{name} завершила розмову',m:'{name} завершив розмову',n:'{name}: розмову завершено'},'end.peer.s':'Розмову завершено. Нічого не записано.','end.lost.t':'З’єднання втрачено','end.lost.s':'Не вдалося відновити з’єднання.','end.expired.t':'Посилання застаріло','end.expired.s':'Створіть новий дзвінок.','end.superseded.t':'Відкрито в іншій вкладці','end.superseded.s':'Розмову продовжено в іншому місці.','end.insecure.t':'Потрібен HTTPS','end.insecure.s':'Відкрийте DIRECT через HTTPS у Chrome.','end.unsupported.t':'Браузер не підтримується','end.unsupported.s':'Використайте Google Chrome для Android.','end.declined.t':'Виклик відхилено','end.declined.s':{f:'{name} відхилила дзвінок.',m:'{name} відхилив дзвінок.',n:'{name}: дзвінок відхилено.'},'end.missed.t':'Немає відповіді','end.missed.s':{f:'{name} не відповіла.',m:'{name} не відповів.',n:'{name}: немає відповіді.'},'end.unavailable.t':'Недоступно','end.unavailable.s':'{name} зараз офлайн або вже розмовляє.','end.cancelled.t':'Виклик скасовано','end.cancelled.s':'Нічого не записано.','end.duration':'Тривалість {d}',
-'settings.title':'Налаштування','settings.language':'Мова','settings.video':'Якість відео','settings.audio':'Аудіо','settings.ec':'Придушення луни','settings.ecSub':'Рекомендовано на гучному зв’язку','settings.ns':'Придушення шуму','settings.nsSub':'Вимкніть для музики','settings.agc':'Автопідсилення','settings.agcSub':'Вирівнює гучність голосу',
+'settings.title':'Налаштування','settings.language':'Мова','settings.video':'Якість відео','settings.audio':'Аудіо','settings.ec':'Придушення луни','settings.ecSub':'Рекомендовано на гучному зв’язку','settings.ns':'Придушення шуму','settings.nsSub':'Вимкніть для музики','settings.agc':'Автопідсилення','settings.agcSub':'Вирівнює гучність голосу','settings.languageNote':'Зміни застосовуються одразу в усьому застосунку.','settings.audioOn':'Увімкнено {n} з 3',
 'q.priority':'Пріоритет','q.resolution':'Максимальна роздільність','q.framerate':'Максимальна частота кадрів','q.smooth':'Плавність','q.balanced':'Баланс','q.detail':'Чіткість','q.res.auto':'Авто','q.res.1080':'1080p','q.res.720':'720p','q.res.480':'480p','q.res.360':'360p','q.fps.60':'60 к/с','q.fps.30':'30 к/с','q.fps.24':'24 к/с','q.fps.15':'15 к/с',
 'q.note.smooth':'Рух лишається плавним. Коли мережа слабшає, першою падає роздільність, а частота кадрів захищається.','q.note.balanced':'Компроміс між чіткістю та плавністю, із запобіжною межею частоти кадрів.','q.note.detail':'Картинка максимально чітка. Частота кадрів може падати, але запобіжна межа все одно діє.',
 'q.floorNote':'Запобіжна межа: якщо частота кадрів падає нижче придатного рівня, DIRECT знижує роздільність, доки рух не відновиться, і піднімає її назад, коли мережа покращиться.',
@@ -1028,7 +1071,7 @@ $('card-close').setAttribute('aria-label',t('card.cancel'));
 $('pv-close').setAttribute('aria-label',t('pv.close'));
 $('card-photo-prev').setAttribute('aria-label',t('card.viewPhoto'));
 if(S.incoming)$('incoming-label').textContent=t(S.incoming.video===false?'incoming.audioLabel':'incoming.label');
-edLabels();updatePeerMuted();
+edLabels();updatePeerMuted();renderSettings();
 fillAuthText();buildGenderUI();remountAll();
 if(['waiting','joining','calling'].includes(S.phase))configurePrep(S.prepMode);
 if(S.phase==='ended'&&S.endReason)renderEnd(S.endReason);
@@ -1170,7 +1213,7 @@ if(S.quality[key]===val)return;
 closePop();
 S.quality[key]=val;store.set('direct-quality',JSON.stringify(S.quality));
 if(key==='res'||key==='fps'){S.scaleIdx=0;await applyCapture();}
-syncMounts();await applyQuality();updateCaptureChips();
+syncMounts();await applyQuality();updateCaptureChips();updateSettingsSummaries();
 toast(t('toast.quality'));
 }
 let scaleCoolAt=0,goodTicks=0;
@@ -1298,7 +1341,7 @@ busy:false,flipBusy:false,audioBusy:false,retryAction:null,offlineToasted:false,
 auth:null,authMode:'login',pendingAvatar:null,regAvatar:null,regGender:null,profileGender:null,stats:null,
 profileBaseAvatar:'',profileBaseName:'',profileBaseNick:'',profileBaseGender:'n',
 contacts:[],global:[],query:'',searchTimer:null,history:{},presence:{},presenceInt:null,
-card:null,cardDraft:null,cardEditing:false,
+card:null,cardDraft:null,cardEditing:false,settingsSection:null,
 peer:null,incoming:null,incomingBack:null,tab:'home',returnTab:'home'};
 const store={get(k){try{return localStorage.getItem(k);}catch{return null;}},set(k,v){try{localStorage.setItem(k,v);}catch{}},del(k){try{localStorage.removeItem(k);}catch{}}};
 const sess={get(){try{return JSON.parse(sessionStorage.getItem('direct-session')??'null');}catch{return null;}},set(v){try{sessionStorage.setItem('direct-session',JSON.stringify(v));}catch{}},clear(){try{sessionStorage.removeItem('direct-session');}catch{}}};
@@ -1325,6 +1368,7 @@ if(backSkip>0){backSkip--;return;}
 backGuard=false;
 const tok=backStack.pop();
 if(tok){try{tok.fn();}catch{}backSync();return;}
+if(S.screen==='settings'&&S.settingsSection){closeSettingsSection();backSync();return;}
 if(S.screen!=='home'){showScreen('home');backSync();}
 });
 function showScreen(name,dir){
@@ -1342,10 +1386,38 @@ if(name==='call')requestAnimationFrame(syncCallLayout);
 }
 function gotoTab(name,dir){
 if(!TAB_ORDER.includes(name))return;
-if(S.screen===name)return;
+if(S.screen===name){if(name==='settings'&&S.settingsSection)closeSettingsSection();return;}
+if(S.settingsSection)closeSettingsSection();
 showScreen(name,dir);
 if(name==='contacts'&&S.auth){loadContacts();refreshPresence();}
 if(name==='profile'){updateProfileUI();if(S.auth)loadStats();}
+}
+function updateSettingsSummaries(){
+const lang=$('settings-language-sub'),vid=$('settings-video-sub'),aud=$('settings-audio-sub');
+if(lang)lang.textContent=S.lang==='uk'?'Українська':'English';
+if(vid)vid.textContent=t('q.'+S.quality.priority)+' · '+t('q.res.'+S.quality.res)+' · '+t('q.fps.'+S.quality.fps);
+if(aud){const n=['ec','ns','agc'].filter(k=>S.prefs[k]).length;aud.textContent=t('settings.audioOn',{n});}
+const note=$('settings-language-note');if(note)note.textContent=t('settings.languageNote');
+}
+function renderSettings(){
+const list=$('settings-list-view'),detail=$('settings-detail-view');
+if(!list||!detail)return;
+const sec=S.settingsSection;
+list.hidden=!!sec;detail.hidden=!sec;
+if(sec){
+$('settings-detail-title').textContent=t('settings.'+sec);
+for(const k of['language','video','audio']){const el=$('settings-'+k);if(el)el.hidden=k!==sec;}
+syncMounts();
+}
+updateSettingsSummaries();
+}
+function openSettingsSection(sec){
+if(!['language','video','audio'].includes(sec))return;
+S.settingsSection=sec;renderSettings();backSync();
+}
+function closeSettingsSection(){
+if(!S.settingsSection)return;
+S.settingsSection=null;renderSettings();backSync();
 }
 function toast(text,kind='info'){const box=$('toasts');while(box.children.length>=3)box.firstChild.remove();const el=document.createElement('div');el.className='toast '+kind;el.textContent=text;box.append(el);setTimeout(()=>el.remove(),3600);}
 const setIcon=(b,n)=>b.querySelector('use')?.setAttribute('href','#i-'+n);
@@ -2500,13 +2572,15 @@ if(S.facing!==of)toast(t(S.facing==='user'?'toast.front':'toast.rear'));
 }
 async function setAudioPref(key,value){
 S.prefs[key]=value;store.set('direct-audio',JSON.stringify(S.prefs));
-closePop();syncMounts();
+closePop();syncMounts();updateSettingsSummaries();
 if(S.audioBusy||!audioTrack())return;S.audioBusy=true;
 try{const old=audioTrack(),at=await acquireAudioTrack(S.prefs);at.enabled=S.micOn;await S.session?.audioSender.replaceTrack(at);S.stream.removeTrack(old);old.stop();S.stream.addTrack(at);attachLocal();}
 catch{toast(t('toast.audioFail'),'bad');}finally{S.audioBusy=false;}
 }
 function openCallSettings(){openLayer($('sheet'),$('sheet-scrim'));S.diag?.render(S.lastView);updateCaptureChips();}
 for(const b of document.querySelectorAll('.tab'))b.addEventListener('click',()=>gotoTab(b.dataset.tab));
+for(const b of document.querySelectorAll('.settings-row'))b.addEventListener('click',()=>openSettingsSection(b.dataset.section));
+$('settings-back').addEventListener('click',closeSettingsSection);
 $('btn-create').addEventListener('click',createFlow);
 $('btn-privacy-home').addEventListener('click',()=>openLayer($('privacy-sheet'),$('privacy-scrim')));
 for(const b of $('seg-lang').querySelectorAll('.seg-btn'))b.addEventListener('click',()=>setLang(b.dataset.lang));
@@ -2580,6 +2654,7 @@ if(PV.open)closePhotoViewer();
 else if(ED.open)closeImageEditor(false);
 else if(confirmResolve)closeConfirm(false);
 else if(S.pop)closePop();
+else if(S.screen==='settings'&&S.settingsSection)closeSettingsSection();
 else closeLayer();
 });
 $('btn-fit').addEventListener('click',()=>{const f=$('remote-video').classList.toggle('fill');setIcon($('btn-fit'),f?'shrink':'expand');});
@@ -2658,7 +2733,7 @@ mountControls('quality',$('sheet-video-mount'),{floor:true});
 mountControls('audio',$('sheet-audio-mount'));
 mountControls('quality',$('pop-video-body'),{notes:false});
 mountControls('audio',$('pop-audio-body'),{subs:false,notes:false});
-applyLang();resetRegExtras();updateVideoHud(null);updateScaleBadge();pipShape();
+applyLang();resetRegExtras();updateVideoHud(null);updateScaleBadge();pipShape();renderSettings();
 await loadAuth();
 if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){S.phase='ended';S.endReason='insecure';S.endVars={name:t('who.subscriber'),g:'m'};lastDuration=0;renderEnd('insecure');showScreen('ended');return;}
 if(!window.RTCPeerConnection||!window.WebSocket){S.phase='ended';S.endReason='unsupported';S.endVars={name:t('who.subscriber'),g:'m'};lastDuration=0;renderEnd('unsupported');showScreen('ended');return;}
