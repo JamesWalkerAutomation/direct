@@ -173,6 +173,8 @@ font:400 12px var(--font-mono);color:var(--fg-dim)}
 .chip.active{background:rgba(54,241,180,.13);border-color:rgba(54,241,180,.42);color:var(--mint)}
 .pop-group{display:flex;flex-direction:column;min-width:0}
 .pop-group+.pop-group{margin-top:20px}
+.priority-note{margin-top:10px;padding-left:11px;border-left:2px solid rgba(54,241,180,.35)}
+.priority-note+.pop-group{margin-top:22px}
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:rgba(8,12,19,.96);border-top:1px solid var(--line-soft);padding:6px 6px calc(6px + var(--safe-b))}
 body.in-call .tabbar{display:none}
 .tab{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;cursor:pointer;color:var(--fg-faint);font:600 10.5px var(--font-display);padding:6px 2px;border-radius:12px;transition:color var(--dur),background var(--dur)}
@@ -227,6 +229,14 @@ border:1px solid rgba(54,241,180,.30);box-shadow:0 14px 34px rgba(0,0,0,.55),0 0
 .vh-dir.auto{color:var(--amber);background:rgba(255,180,84,.15);border:1px solid rgba(255,180,84,.4)}
 .vh-val{font:600 11.5px var(--font-mono);color:var(--fg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #vh-scale .vh-val{color:var(--amber)}
+.traffic{display:inline-flex;align-items:stretch;max-width:100%;min-width:0;padding:6px 2px;border-radius:12px;
+background:rgba(10,15,22,.78);border:1px solid var(--line-soft);overflow:hidden}
+.tf-cell{display:flex;align-items:center;gap:6px;padding:0 11px;min-width:0}
+.tf-cell+.tf-cell{border-left:1px solid rgba(122,160,210,.16)}
+.tf-cell.total{--tf:var(--violet)}.tf-cell.in{--tf:var(--cyan)}.tf-cell.out{--tf:var(--mint)}
+.tf-lab{display:inline-flex;align-items:center;gap:3px;flex:none;font:700 8.5px var(--font-display);letter-spacing:.12em;text-transform:uppercase;color:var(--tf);opacity:.9}
+.tf-ar{font:700 10px var(--font-mono);line-height:1}
+.tf-val{font:600 11.5px var(--font-mono);color:var(--tf);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .quick-btns{display:flex;gap:8px;flex:none}
 .dot{width:8px;height:8px;border-radius:50%;flex:none}
 .dot.ok{background:var(--mint);box-shadow:0 0 10px rgba(54,241,180,.9);animation:pulse 2.2s infinite}
@@ -282,7 +292,11 @@ font:600 12.5px var(--font-display);box-shadow:0 8px 24px rgba(0,0,0,.45);transi
 .ended{align-items:center;text-align:center}
 .ended-glyph{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:var(--ink-900);border:1px solid var(--line)}
 .ended-glyph .ic{width:36px;height:36px;color:var(--red)}
+.ended-stats{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;max-width:100%}
 .ended-duration{font:600 15px var(--font-mono);color:var(--mint)}
+.ended-traffic{background:var(--ink-900);padding:9px 4px;border-radius:14px}
+.ended-traffic .tf-cell{flex-direction:column;align-items:center;gap:4px;padding:0 14px}
+.ended-traffic .tf-val{font-size:13.5px}
 .incoming{position:fixed;inset:0;z-index:55;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(4,6,10,.97);padding:28px;text-align:center}
 .incoming .avatar{width:104px;height:104px;font-size:38px;animation:ringPulse 1.6s infinite}
 @keyframes ringPulse{0%{box-shadow:0 0 0 0 rgba(54,241,180,.45)}100%{box-shadow:0 0 0 26px rgba(54,241,180,0)}}
@@ -513,6 +527,8 @@ background:radial-gradient(900px 420px at 12% 0%,rgba(76,195,255,.10),transparen
 .call-top{gap:6px}
 .vid-hud{padding:5px 8px;gap:3px;border-radius:11px}
 .vh-val{font-size:10.5px}.vh-dir{font-size:8px;padding:1px 4px}
+.traffic{padding:4px 1px;border-radius:10px}
+.tf-cell{padding:0 8px;gap:4px}.tf-val{font-size:10.5px}.tf-lab{font-size:8px}
 .callbar{bottom:calc(var(--tabs-h) + var(--safe-b) + 8px);padding:6px;border-radius:16px;gap:6px}
 .callbar-thumb{width:36px;height:36px;border-radius:11px}
 .callbar-end{width:34px;height:34px;border-radius:12px}
@@ -526,7 +542,7 @@ body.has-callbar .lobby,body.has-callbar #screen-home .lobby{padding-bottom:calc
 .sub-h{margin:20px 0 8px}
 .sheet-body{gap:24px}
 }
-@media (max-width:359px){.controls{gap:8px;padding:8px 10px}.ctl{width:48px;height:48px}.ctl-end{width:58px;height:50px}.tab{font-size:9.5px}.contact-btns .btn{width:40px}.callbar-name{font-size:13.5px}.card-actions .btn{padding:12px 10px;font-size:13px}.card-actions .btn.sq{width:42px}.stat b{font-size:17px}.vh-val{font-size:10.5px}.status-pill{font-size:11.5px;padding:6px 10px}.icon-btn.small{width:31px;height:31px}.diag{column-gap:9px}.diag dt{font-size:11.5px}.diag dd{font-size:11px}.pop .chip{padding:6px 8px;font-size:11px}.ed-lab{width:62px}.ed-val{width:48px}.ed-tool{font-size:8.5px}.hist-when{font-size:10px}.hist-dur{min-width:38px}.peer-muted{font-size:11.5px;padding:7px 11px}.home-privacy{font-size:12px}.settings-row{padding:12px 14px}.settings-ico{width:36px;height:36px}.search-field input{padding-right:42px}.search-clear{width:29px;height:29px}.about-mark{font-size:23px}}
+@media (max-width:359px){.controls{gap:8px;padding:8px 10px}.ctl{width:48px;height:48px}.ctl-end{width:58px;height:50px}.tab{font-size:9.5px}.contact-btns .btn{width:40px}.callbar-name{font-size:13.5px}.card-actions .btn{padding:12px 10px;font-size:13px}.card-actions .btn.sq{width:42px}.stat b{font-size:17px}.vh-val{font-size:10.5px}.status-pill{font-size:11.5px;padding:6px 10px}.icon-btn.small{width:31px;height:31px}.diag{column-gap:9px}.diag dt{font-size:11.5px}.diag dd{font-size:11px}.pop .chip{padding:6px 8px;font-size:11px}.ed-lab{width:62px}.ed-val{width:48px}.ed-tool{font-size:8.5px}.hist-when{font-size:10px}.hist-dur{min-width:38px}.peer-muted{font-size:11.5px;padding:7px 11px}.home-privacy{font-size:12px}.settings-row{padding:12px 14px}.settings-ico{width:36px;height:36px}.search-field input{padding-right:42px}.search-clear{width:29px;height:29px}.about-mark{font-size:23px}.tf-cell{padding:0 7px;gap:4px}.tf-val{font-size:10.5px}.tf-lab{font-size:8px}.ended-traffic .tf-cell{padding:0 10px}}
 @media (prefers-reduced-motion:reduce){.rings i,.dot.ok,.dot.warn,.live-mini,.unlock,.incoming .avatar,.callbar::before,.pres.on .pd,.pop,.card-pull-hint{animation:none}*{transition-duration:.01ms!important}}
 </style>
 </head>
@@ -537,7 +553,7 @@ body.has-callbar .lobby,body.has-callbar #screen-home .lobby{padding-bottom:calc
 <symbol id="i-video" viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></symbol>
 <symbol id="i-video-off" viewBox="0 0 24 24"><path d="M16 16v1a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2m5.66 0H14a2 2 0 0 1 2 2v3.34l1 1L23 7v10"/><line x1="1" y1="1" x2="23" y2="23"/></symbol>
 <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
-<symbol id="i-flip" viewBox="0 0 24 24"><path d="M20.5 8A9 9 0 0 0 5.6 5.6L4 7.2"/><polyline points="4 3 4 7.2 8.2 7.2"/><path d="M3.5 16a9 9 0 0 0 14.9 2.4l1.6-1.6"/><polyline points="20 21 20 16.8 15.8 16.8"/><circle cx="12" cy="12" r="3.2"/></symbol>
+<symbol id="i-flip" viewBox="0 0 24 24"><path d="M20.5 8A9 9 0 0 0 5.6 5.6L4 7.2"/><polyline points="4 3 4 7.2 8.2 7.2"/><path d="M3.5 16a9 9 0 0 0 14.9 2.4l1.6-1.6"/><polyline points="20 21 20 16.8 17.4 16.8"/><g stroke-width="1.4"><path d="M9.4 9.2l.8-1.4h2.6l.8 1.4"/><rect x="6.4" y="9.2" width="9.8" height="6.4" rx="1.6"/><circle cx="11.3" cy="12.4" r="1.6"/></g></symbol>
 <symbol id="i-sliders" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></symbol>
 <symbol id="i-aperture" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="14.31" y1="8" x2="20.05" y2="17.94"/><line x1="9.69" y1="8" x2="21.17" y2="8"/><line x1="7.38" y1="12" x2="13.12" y2="2.06"/><line x1="9.69" y1="16" x2="3.95" y2="6.06"/><line x1="14.31" y1="16" x2="2.83" y2="16"/><line x1="16.62" y1="12" x2="10.88" y2="21.94"/></symbol>
 <symbol id="i-end" viewBox="0 0 24 24"><g transform="translate(12 12) rotate(135) scale(0.76) translate(-12 -12)"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></g></symbol>
@@ -763,6 +779,13 @@ body.has-callbar .lobby,body.has-callbar #screen-home .lobby{padding-bottom:calc
 <button class="icon-btn small" id="btn-quick-video" aria-label="Video parameters" aria-expanded="false"><svg class="ic"><use href="#i-aperture"/></svg></button>
 </div>
 </div>
+<div class="ct-row">
+<div class="traffic" id="traffic" role="status">
+<span class="tf-cell total"><span class="tf-lab" data-i18n="traffic.total">TOTAL</span><b class="tf-val" id="tf-total">0 B</b></span>
+<span class="tf-cell in"><span class="tf-lab"><span class="tf-ar">↓</span><span data-i18n="hud.in">IN</span></span><b class="tf-val" id="tf-in">0 B</b></span>
+<span class="tf-cell out"><span class="tf-lab"><span class="tf-ar">↑</span><span data-i18n="hud.out">OUT</span></span><b class="tf-val" id="tf-out">0 B</b></span>
+</div>
+</div>
 </div>
 <div class="pip" id="pip">
 <video id="local-video" class="mirrored" autoplay playsinline muted></video>
@@ -795,7 +818,14 @@ body.has-callbar .lobby,body.has-callbar #screen-home .lobby{padding-bottom:calc
 <div class="ended-glyph"><svg class="ic"><use href="#i-end" id="ended-icon"/></svg></div>
 <h1 id="ended-title" class="prep-title">Call ended</h1>
 <p id="ended-sub" class="prep-sub"></p>
+<div class="ended-stats">
 <p id="ended-duration" class="ended-duration" hidden></p>
+<div class="traffic ended-traffic" id="ended-traffic" hidden role="status">
+<span class="tf-cell total"><span class="tf-lab" data-i18n="traffic.total">TOTAL</span><b class="tf-val" id="et-total">—</b></span>
+<span class="tf-cell in"><span class="tf-lab"><span class="tf-ar">↓</span><span data-i18n="hud.in">IN</span></span><b class="tf-val" id="et-in">—</b></span>
+<span class="tf-cell out"><span class="tf-lab"><span class="tf-ar">↑</span><span data-i18n="hud.out">OUT</span></span><b class="tf-val" id="et-out">—</b></span>
+</div>
+</div>
 <button id="btn-ok" class="btn btn-primary btn-xl"><span data-i18n="end.ok">OK</span></button>
 </div>
 </section>
@@ -1041,6 +1071,7 @@ en:{
 'bar.live':'Call in progress','bar.waiting':'Waiting for the other person','bar.calling':'Calling…','bar.joining':'Joining…','bar.direct':'DIRECT call','bar.return':'Return to call','bar.end':'End call',
 'call.minimize':'Minimize call','call.minimized':'The call keeps running — tap the bar to return',
 'hud.out':'OUT','hud.in':'IN','hud.auto':'AUTO','hud.fps':'fps','hud.title':'Current video parameters',
+'traffic.total':'TOTAL','traffic.title':'Traffic used in this call',
 'quick.audio':'Audio settings','quick.video':'Video parameters',
 'prep.waitTitle':'Waiting for someone to join…','prep.waitSub':'Send your link. The call starts the moment it is opened.','prep.callTitle':'Calling {name}…','prep.callSub':'Ringing. {name} will see your call right away.','prep.joinTitle':'You are invited to a DIRECT call','prep.joinSub':'Room {id} · one-to-one, encrypted, unrecorded.','prep.back':'Back','prep.cancel':'Cancel','prep.copy':'Copy link','prep.copied':'Copied','prep.share':'Share','prep.inviteHint':'Anyone with this link can join — one guest only.','prep.joinCall':'Join call','prep.joinHint':'DIRECT will ask for camera and microphone access. Nothing is recorded.','prep.retry':'Retry','prep.offCam':'Camera is off','prep.offNoCam':'No camera — audio only','prep.offPreview':'Your preview appears after you join','prep.reconnectTitle':'Reconnecting…','prep.reconnectSub':'Restoring your seat in the room.',
 'call.connecting':'Connecting…','call.connected':'Connected','call.reconnecting':'Reconnecting…','call.lostRetry':'Connection lost — retrying…','call.peerCamOff':'{name} · camera off','call.peerMicOff':'{name} · microphone off','call.unlock':'Tap to hear the other side','call.direct':'Direct','call.relay':'Relay',
@@ -1050,7 +1081,7 @@ en:{
 'about.lead':'DIRECT is for people who notice when a video call looks bad. Here you set the quality limits yourself, watch live what is actually being sent, and trust the app to balance the rest.','about.body':'When the connection tightens, a smart algorithm keeps the call going at its best: it protects the priority you chose — sharpness or smoothness — squeezing the most out of your network and your device, then restores quality the moment the line allows it.',
 'about.highlights':'Why people use DIRECT',
 'about.f1t':'Quality you actually control','about.f1s':'Resolution and frame-rate limits are yours to set — no hidden defaults deciding for you',
-'about.f2t':'You see what is really sent','about.f2s':'Live readouts during the call: picture size, frame rate, bitrate, delay and loss',
+'about.f2t':'You see what is really sent','about.f2s':'Live readouts during the call: picture size, frame rate, bitrate, delay, loss and traffic',
 'about.f3t':'Smart balancing','about.f3s':'The algorithm squeezes the most out of your connection and hardware, protecting the priority you chose',
 'about.f4t':'Private by design','about.f4s':'Calls go directly between devices, nothing is recorded, and a guest only needs a link',
 'q.priority':'Priority','q.resolution':'Maximum resolution','q.framerate':'Maximum frame rate','q.smooth':'Smooth','q.balanced':'Balanced','q.detail':'Sharp','q.res.auto':'Auto','q.res.1080':'1080p','q.res.720':'720p','q.res.480':'480p','q.res.360':'360p','q.fps.60':'60 fps','q.fps.30':'30 fps','q.fps.24':'24 fps','q.fps.15':'15 fps',
@@ -1085,16 +1116,17 @@ uk:{
 'bar.live':'Триває розмова','bar.waiting':'Очікуємо на абонента','bar.calling':'Виклик…','bar.joining':'Приєднання…','bar.direct':'Дзвінок DIRECT','bar.return':'Повернутися до дзвінка','bar.end':'Завершити дзвінок',
 'call.minimize':'Згорнути дзвінок','call.minimized':'Розмова триває — торкніться смуги, щоб повернутися',
 'hud.out':'ВИХ','hud.in':'ВХ','hud.auto':'АВТО','hud.fps':'к/с','hud.title':'Поточні параметри відео',
+'traffic.total':'ВСЬОГО','traffic.title':'Витрачений трафік за дзвінок',
 'quick.audio':'Налаштування звуку','quick.video':'Параметри відео',
 'prep.waitTitle':'Очікуємо на абонента…','prep.waitSub':'Надішліть посилання. Розмова почнеться, щойно його відкриють.','prep.callTitle':'Викликаємо: {name}','prep.callSub':'Іде виклик. {name} одразу побачить його.','prep.joinTitle':'Вас запрошено на дзвінок DIRECT','prep.joinSub':'Кімната {id} · один на один, шифровано, без запису.','prep.back':'Назад','prep.cancel':'Скасувати','prep.copy':'Копіювати','prep.copied':'Скопійовано','prep.share':'Поділитися','prep.inviteHint':'Будь-хто з посиланням може приєднатися — лише один гість.','prep.joinCall':'Увійти в дзвінок','prep.joinHint':'DIRECT запитає доступ до камери й мікрофона. Нічого не записується.','prep.retry':'Повторити','prep.offCam':'Камера вимкнена','prep.offNoCam':'Немає камери — лише аудіо','prep.offPreview':'Прев’ю з’явиться після входу','prep.reconnectTitle':'Перепідключення…','prep.reconnectSub':'Відновлюємо ваше місце в кімнаті.',
 'call.connecting':'З’єднання…','call.connected':'З’єднано','call.reconnecting':'Перепідключення…','call.lostRetry':'З’єднання втрачено — повтор…','call.peerCamOff':'{name} — камера вимкнена','call.peerMicOff':'{name} — мікрофон вимкнено','call.unlock':'Торкніться, щоб чути співрозмовника','call.direct':'Пряме','call.relay':'Релей',
 'end.ok':'OK',
 'end.local.t':'Розмову завершено','end.local.s':'Нічого не записано.','end.peer.t':{f:'{name} завершила розмову',m:'{name} завершив розмову',n:'{name}: розмову завершено'},'end.peer.s':'Розмову завершено. Нічого не записано.','end.lost.t':'З’єднання втрачено','end.lost.s':'Не вдалося відновити з’єднання.','end.expired.t':'Посилання застаріло','end.expired.s':'Створіть новий дзвінок.','end.superseded.t':'Відкрито в іншій вкладці','end.superseded.s':'Розмову продовжено в іншому місці.','end.insecure.t':'Потрібен HTTPS','end.insecure.s':'Відкрийте DIRECT через HTTPS у Chrome.','end.unsupported.t':'Браузер не підтримується','end.unsupported.s':'Використайте Google Chrome для Android.','end.declined.t':'Виклик відхилено','end.declined.s':{f:'{name} відхилила дзвінок.',m:'{name} відхилив дзвінок.',n:'{name}: дзвінок відхилено.'},'end.missed.t':'Немає відповіді','end.missed.s':{f:'{name} не відповіла.',m:'{name} не відповів.',n:'{name}: немає відповіді.'},'end.unavailable.t':'Недоступно','end.unavailable.s':'{name} зараз офлайн або вже розмовляє.','end.cancelled.t':'Виклик скасовано','end.cancelled.s':'Нічого не записано.','end.duration':'Тривалість {d}',
 'settings.title':'Налаштування','settings.language':'Мова','settings.videoSection':'Відео','settings.video':'Якість відео','settings.audio':'Аудіо','settings.about':'Про застосунок','settings.ec':'Придушення луни','settings.ecSub':'Рекомендовано на гучному зв’язку','settings.ns':'Придушення шуму','settings.nsSub':'Вимкніть для музики','settings.agc':'Автопідсилення','settings.agcSub':'Вирівнює гучність голосу','settings.languageNote':'Зміни застосовуються одразу в усьому застосунку.','settings.audioOn':'Увімкнено {n} з 3','settings.codec':'Аудіокодек','settings.codecIdle':'Параметри з’являться під час дзвінка','settings.stereo':'стерео','settings.mono':'моно',
-'about.lead':'DIRECT — для людей, які помічають, коли відеодзвінок виглядає погано. Ви самі задаєте межі якості, наживо бачите, що реально передається, і можете довірити застосунку все інше.','about.body':'Коли з’єднання слабкає, розумний алгоритм утримує розмову на найкращому рівні: захищає обраний вами пріоритет — чіткість чи плавність, — витягуючи максимум із вашої мережі та пристрою, і повертає якість щойно лінія це дозволяє.',
+'about.lead':'DIRECT — для людей, які помічають, коли відеодзвінок виглядає погано. Ви самі задаєте межі якості, наживо бачите, що реально передається, і можете довірити застосунку все інше.','about.body':'Коли з’єднання слабшає, розумний алгоритм утримує розмову на найкращому рівні: захищає обраний вами пріоритет — чіткість чи плавність, — витягуючи максимум із вашої мережі та пристрою, і повертає якість щойно лінія це дозволяє.',
 'about.highlights':'Чому обирають DIRECT',
 'about.f1t':'Якість, якою керуєте ви','about.f1s':'Ліміти роздільності й частоти кадрів задаєте ви — жодних прихованих налаштувань, які вирішують за вас',
-'about.f2t':'Бачите, що реально передається','about.f2s':'Живі показники під час розмови: розмір картинки, частота кадрів, бітрейт, затримка і втрати',
+'about.f2t':'Бачите, що реально передається','about.f2s':'Живі показники під час розмови: розмір картинки, частота кадрів, бітрейт, затримка, втрати й трафік',
 'about.f3t':'Розумний баланс','about.f3s':'Алгоритм витискає максимум із вашого з’єднання та пристрою, захищаючи обраний вами пріоритет',
 'about.f4t':'Приватність за замовчуванням','about.f4s':'Дзвінки йдуть напряму між пристроями, нічого не записується, а гостю достатньо посилання',
 'q.priority':'Пріоритет','q.resolution':'Максимальна роздільність','q.framerate':'Максимальна частота кадрів','q.smooth':'Плавність','q.balanced':'Баланс','q.detail':'Чіткість','q.res.auto':'Авто','q.res.1080':'1080p','q.res.720':'720p','q.res.480':'480p','q.res.360':'360p','q.fps.60':'60 к/с','q.fps.30':'30 к/с','q.fps.24':'24 к/с','q.fps.15':'15 к/с',
@@ -1136,6 +1168,8 @@ $('btn-quick-audio').setAttribute('aria-label',t('quick.audio'));
 $('btn-quick-video').setAttribute('aria-label',t('quick.video'));
 $('vid-hud').setAttribute('aria-label',t('hud.title'));
 $('vh-out-label').textContent=t('hud.out');$('vh-in-label').textContent=t('hud.in');$('vh-auto-label').textContent=t('hud.auto');
+$('traffic').setAttribute('aria-label',t('traffic.title'));
+$('ended-traffic').setAttribute('aria-label',t('traffic.title'));
 $('card-edit').setAttribute('aria-label',t('card.edit'));
 $('card-remove').setAttribute('aria-label',t('card.remove'));
 $('card-add').setAttribute('aria-label',t('card.add'));
@@ -1145,7 +1179,7 @@ $('card-close').setAttribute('aria-label',t('card.cancel'));
 $('pv-close').setAttribute('aria-label',t('pv.close'));
 $('card-photo-prev').setAttribute('aria-label',t('card.viewPhoto'));
 if(S.incoming)$('incoming-label').textContent=t(S.incoming.video===false?'incoming.audioLabel':'incoming.label');
-edLabels();updatePeerMuted();renderSettings();syncSearchClear();
+edLabels();updatePeerMuted();renderSettings();syncSearchClear();updateTrafficUI();
 fillAuthText();buildGenderUI();remountAll();
 if(['waiting','joining','calling'].includes(S.phase))configurePrep(S.prepMode);
 if(S.phase==='ended'&&S.endReason)renderEnd(S.endReason);
@@ -1236,7 +1270,7 @@ function mountControls(type,el,opts={}){if(!el)return;const m={type,el,opts};MOU
 function renderMount(m){
 m.el.textContent='';
 if(m.type==='quality'){
-m.chips=[];
+m.chips=[];m.note=null;
 for(const [key,vals,lab,glabel] of Q_DEFS){
 const g=document.createElement('div');g.className='pop-group';
 if(m.opts.labels!==false){const l=document.createElement('div');l.className='sub-label';l.textContent=t(glabel);g.append(l);}
@@ -1247,8 +1281,10 @@ b.onclick=()=>setQuality(key,key==='fps'?Number(v):v);
 row.append(b);m.chips.push({key,val:String(v),el:b});
 }
 g.append(row);m.el.append(g);
+if(key==='priority'&&m.opts.notes!==false){
+m.note=document.createElement('p');m.note.className='group-note priority-note';m.el.append(m.note);
 }
-if(m.opts.notes!==false){m.note=document.createElement('p');m.note.className='group-note';m.el.append(m.note);}else m.note=null;
+}
 if(m.opts.floor){m.floor=document.createElement('p');m.floor.className='group-note';m.el.append(m.floor);}
 }else{
 m.btns={};
@@ -1379,7 +1415,6 @@ buildDom(c){c.textContent='';for(const[key,label]of DIAG_ROWS){const dt=document
 start(){this.stop();this.tick();this.timer=setInterval(()=>this.tick(),1000);}
 stop(){clearInterval(this.timer);this.timer=null;this.prev.clear();}
 delta(k,v,ts){const p=this.prev.get(k);this.prev.set(k,{v,ts});if(!p||ts<=p.ts||v<p.v)return null;return{dv:v-p.v,dt:ts-p.ts};}
-kbps(k,b,ts){const d=this.delta(k,b,ts);return d?(8*d.dv)/d.dt:null;}
 async tick(){
 if(this.session.closed)return;let rep;try{rep=await this.session.pc.getStats();}catch{return;}
 const by={};rep.forEach(s=>{(by[s.type]??=[]).push(s);});
@@ -1392,9 +1427,21 @@ const cd=id=>id?(rep.get(id)??null):null;const lc=cd(pair?.localCandidateId),rc=
 const lt=lc?.candidateType,rt=rc?.candidateType,relay=lt==='relay'||rt==='relay';
 const fpsOf=(s,fk,k)=>{if(!s)return null;if(s.framesPerSecond!=null)return Math.round(s.framesPerSecond);const d=this.delta(k,s[fk]??0,s.timestamp);return d?Math.round(1000*d.dv/d.dt):null;};
 let lossIn=null;if(vI){const lo=this.delta('lil',vI.packetsLost??0,vI.timestamp),re=this.delta('lir',vI.packetsReceived??0,vI.timestamp);if(lo&&re&&lo.dv+re.dv>0)lossIn=100*lo.dv/(lo.dv+re.dv);}
-const view={out:{w:vO?.frameWidth??null,h:vO?.frameHeight??null,fps:fpsOf(vO,'framesEncoded','fe'),kbps:vO?this.kbps('vo',vO.bytesSent??0,vO.timestamp):null,codec:cn(vO),encoder:vO?.encoderImplementation??null,limit:vO?.qualityLimitationReason??null,loss:rI?.fractionLost!=null?rI.fractionLost*100:null},
-in:{w:vI?.frameWidth??null,h:vI?.frameHeight??null,fps:fpsOf(vI,'framesReceived','fr'),kbps:vI?this.kbps('vi',vI.bytesReceived??0,vI.timestamp):null,codec:cn(vI),jitter:vI?.jitter!=null?vI.jitter*1000:null,loss:lossIn},
-audio:{out:aO?this.kbps('ao',aO.bytesSent??0,aO.timestamp):null,in:aI?this.kbps('ai',aI.bytesReceived??0,aI.timestamp):null},
+const dVO=vO?this.delta('vo',vO.bytesSent??0,vO.timestamp):null;
+const dVI=vI?this.delta('vi',vI.bytesReceived??0,vI.timestamp):null;
+const dAO=aO?this.delta('ao',aO.bytesSent??0,aO.timestamp):null;
+const dAI=aI?this.delta('ai',aI.bytesReceived??0,aI.timestamp):null;
+const kb=d=>d?(8*d.dv)/d.dt:null;
+let addOut=0,addIn=0;
+if(tr&&Number.isFinite(tr.bytesSent)&&Number.isFinite(tr.bytesReceived)){
+const ds=this.delta('tts',tr.bytesSent,tr.timestamp);if(ds)addOut=ds.dv;
+const dr=this.delta('ttr',tr.bytesReceived,tr.timestamp);if(dr)addIn=dr.dv;
+}else{addOut=(dVO?.dv||0)+(dAO?.dv||0);addIn=(dVI?.dv||0)+(dAI?.dv||0);}
+if(addOut>0)S.traffic.out+=addOut;
+if(addIn>0)S.traffic.in+=addIn;
+const view={out:{w:vO?.frameWidth??null,h:vO?.frameHeight??null,fps:fpsOf(vO,'framesEncoded','fe'),kbps:kb(dVO),codec:cn(vO),encoder:vO?.encoderImplementation??null,limit:vO?.qualityLimitationReason??null,loss:rI?.fractionLost!=null?rI.fractionLost*100:null},
+in:{w:vI?.frameWidth??null,h:vI?.frameHeight??null,fps:fpsOf(vI,'framesReceived','fr'),kbps:kb(dVI),codec:cn(vI),jitter:vI?.jitter!=null?vI.jitter*1000:null,loss:lossIn},
+audio:{out:kb(dAO),in:kb(dAI)},
 rtt:pair?.currentRoundTripTime!=null?pair.currentRoundTripTime*1000:(rI?.roundTripTime!=null?rI.roundTripTime*1000:null),
 route:{type:pair?(relay?'relay':'direct'):null,localType:lt??null,remoteType:rt??null,proto:lc?.protocol??null,localAddr:lc?(lc.address??lc.ip??'?')+':'+(lc.port??'?'):null,remoteAddr:rc?(rc.address??rc.ip??'?')+':'+(rc.port??'?'):null},
 cap:pair?.availableOutgoingBitrate!=null?pair.availableOutgoingBitrate/1000:null};
@@ -1426,6 +1473,7 @@ quality:{priority:'balanced',res:'auto',fps:30},scaleIdx:0,
 prefs:{ec:true,ns:true,agc:true},peerMic:true,peerCam:true,
 session:null,diag:null,lastView:null,callStart:0,waitStart:0,clockInt:null,connectTimeout:null,connectAttempts:0,wakeLock:null,layer:null,pop:null,popBack:null,
 busy:false,flipBusy:false,audioBusy:false,retryAction:null,offlineToasted:false,pipNX:1,pipNY:1,
+traffic:{in:0,out:0},lastTraffic:null,
 auth:null,authMode:'login',pendingAvatar:null,regAvatar:null,regGender:null,profileGender:null,stats:null,
 profileBaseAvatar:'',profileBaseName:'',profileBaseNick:'',profileBaseGender:'n',
 contacts:[],global:[],query:'',searchTimer:null,history:{},presence:{},presenceInt:null,
@@ -1654,6 +1702,21 @@ function vidLine(s){const r=vidRes(s),f=vidFps(s);if(r&&f)return r+' · '+f;retu
 function updateVideoHud(v){
 $('vh-out').textContent=vidLine(v?.out);
 $('vh-in').textContent=vidLine(v?.in);
+}
+function updateTrafficUI(){
+const i=S.traffic.in,o=S.traffic.out;
+const set=(id,v)=>{const el=$(id);if(el)el.textContent=fmtBytes(v);};
+set('tf-total',i+o);set('tf-in',i);set('tf-out',o);
+}
+function renderEndTraffic(){
+const box=$('ended-traffic');if(!box)return;
+const tr=S.lastTraffic||{in:0,out:0},tot=tr.in+tr.out;
+box.hidden=!(tot>0);
+if(tot>0){
+$('et-total').textContent=fmtBytes(tot);
+$('et-in').textContent=fmtBytes(tr.in);
+$('et-out').textContent=fmtBytes(tr.out);
+}
 }
 function updateScaleBadge(){
 const on=S.scaleIdx>0;
@@ -2381,7 +2444,7 @@ const base=cb.offsetHeight+10;
 pm.style.bottom=base+'px';
 un.style.bottom=(base+(pm.hidden?0:pm.offsetHeight+8))+'px';
 }
-function syncCallLayout(){layoutCallStack();pipLayout();}
+function syncCallLayout(){layoutCallStack();pipLayout();updateTrafficUI();}
 function updateCaptureChips(){
 const d=describeVideo(videoTrack()),chip=$('prep-capture');
 chip.hidden=!d;if(d)chip.textContent=d.w+'×'+d.h+' · '+d.fps+t('hud.fps');
@@ -2465,6 +2528,13 @@ if(ED.open)edLayout();
 closePop();
 });
 const fmtDur=ms=>{const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sec=s%60;const mm=String(m).padStart(2,'0'),ss=String(sec).padStart(2,'0');return h?h+':'+mm+':'+ss:mm+':'+ss;};
+function fmtBytes(n){
+if(!Number.isFinite(n)||n<=0)return '0 B';
+const u=['B','kB','MB','GB','TB'];let i=0,v=n;
+while(v>=1000&&i<u.length-1){v/=1000;i++;}
+const s=i===0?String(Math.round(v)):v>=100?v.toFixed(0):v>=10?v.toFixed(1):v.toFixed(2);
+return s+' '+u[i];
+}
 async function grabWakeLock(){try{S.wakeLock=await navigator.wakeLock?.request('screen');}catch{S.wakeLock=null;}}
 function releaseWakeLock(){try{S.wakeLock?.release();}catch{}S.wakeLock=null;}
 function updatePlaceholder(){
@@ -2483,7 +2553,7 @@ $('btn-unlock').addEventListener('click',ensureRemotePlayback);
 for(const id of['remote-video','local-video'])$(id).addEventListener('playing',()=>{if(!remoteEl().paused){$('btn-unlock').hidden=true;layoutCallStack();pipPlace();}});
 function setStatus(k,txt){$('status-dot').className='dot '+k;$('status-text').textContent=txt;}
 function renderStats(v){S.lastView=v;
-updateVideoHud(v);
+updateVideoHud(v);updateTrafficUI();
 if(iceUp()){
 const route=v.route.type==='relay'?t('call.relay'):t('call.direct');
 setStatus('ok',t('call.connected')+' · '+route);
@@ -2493,7 +2563,7 @@ if(S.layer?.sheet===$('sheet'))S.diag?.render(v);}
 function startCall(role){
 S.phase='active';S.role=role;S.peerMic=true;S.peerCam=S.callVideo!==false;S.scaleIdx=0;goodTicks=0;scaleCoolAt=0;hideIncoming();
 $('remote-placeholder').classList.remove('gone');$('btn-unlock').hidden=true;$('call-timer').textContent='00:00';
-setStatus('warn',t('call.connecting'));updateVideoHud(null);updateScaleBadge();
+setStatus('warn',t('call.connecting'));updateVideoHud(null);updateScaleBadge();updateTrafficUI();
 showScreen('call');showCallUi();requestAnimationFrame(syncCallLayout);ensureClock();
 S.session=new CallSession({role,iceServers:S.iceServers,localStream:S.stream,
 onSignal:d=>signaling.send({type:'signal',data:d}),
@@ -2523,12 +2593,15 @@ const[tk,sk,ic]=END_KEYS[reason]||END_KEYS.local;const v=S.endVars||{name:t('who
 $('ended-title').textContent=t(tk,v);$('ended-sub').textContent=t(sk,v);
 $('ended-icon').setAttribute('href','#i-'+(ic==='shield'?'shield':ic==='alert'?'alert':'end'));
 const d=$('ended-duration');d.hidden=!lastDuration;if(lastDuration)d.textContent=t('end.duration',{d:fmtDur(lastDuration)});
+renderEndTraffic();
 $('btn-ok').hidden=reason==='insecure'||reason==='unsupported';
 }
 function endCall(reason){
 if(S.phase==='ended')return;
 S.endVars=peerVars();
-lastDuration=S.callStart?Date.now()-S.callStart:0;S.phase='ended';S.endReason=reason;
+lastDuration=S.callStart?Date.now()-S.callStart:0;
+S.lastTraffic={in:S.traffic.in,out:S.traffic.out};
+S.phase='ended';S.endReason=reason;
 clearTimeout(S.connectTimeout);stopClock();closePop();closePhotoViewer();
 S.diag?.stop();S.diag=null;S.session?.close();S.session=null;releaseWakeLock();closeLayer(true);hideIncoming();
 $('btn-unlock').hidden=true;updatePeerMuted();
@@ -2537,6 +2610,7 @@ signaling.clearSession();sess.clear();stopMedia();
 if(!S.auth)signaling.close();
 history.replaceState(null,'',cleanURL());
 S.roomId=null;S.token=null;S.role=null;S.iceServers=[];S.callStart=0;S.waitStart=0;S.lastView=null;S.connectAttempts=0;S.facing='user';S.retryAction=null;S.peer=null;S.scaleIdx=0;S.busy=false;S.callVideo=true;S.peerMic=true;S.peerCam=true;
+S.traffic={in:0,out:0};updateTrafficUI();
 updateVideoHud(null);updateScaleBadge();renderEnd(reason);showScreen('ended');
 if(S.auth)setTimeout(()=>{loadContacts();loadStats();S.history={};},800);
 }
@@ -2561,7 +2635,7 @@ ensureClock();updateMediaButtons();updateCallbar();
 function showPrepError(text,{retry=true}={}){$('prep-error').hidden=false;$('prep-error-text').textContent=text;$('btn-retry').hidden=!retry;$('join-block').hidden=true;$('invite-block').hidden=true;}
 const mediaErrorText=e=>e.code==='denied'?t('err.denied'):e.code==='insecure'?t('err.insecure'):t('err.noDevice');
 function beginPhase(phase,mode){
-if(!isLive())S.returnTab=S.tab||'home';
+if(!isLive()){S.returnTab=S.tab||'home';S.traffic={in:0,out:0};S.lastTraffic=null;updateTrafficUI();}
 S.phase=phase;S.prepMode=mode;
 if(!S.waitStart)S.waitStart=Date.now();
 ensureClock();updateCallbar();
@@ -2593,6 +2667,7 @@ finally{S.busy=false;$('btn-join-call').classList.remove('loading');}
 function showJoinScreen(id){if(!isLive())S.returnTab=S.tab||'home';S.phase='joining';S.roomId=id;showScreen('prep');configurePrep('join');backSync();}
 async function resumeBoot(stored){
 S.returnTab=S.tab||'home';
+S.traffic={in:0,out:0};S.lastTraffic=null;updateTrafficUI();
 S.phase='joining';S.roomId=stored.id;showScreen('prep');configurePrep('join');
 $('prep-title').textContent=t('prep.reconnectTitle');$('prep-sub').textContent=t('prep.reconnectSub');$('join-block').hidden=true;$('prep-rings').hidden=false;
 try{if(!S.stream)await ensureMedia();signaling.setSession(stored);await signaling.connect();}
@@ -2605,7 +2680,9 @@ clearTimeout(S.connectTimeout);
 signaling.clearSession();sess.clear();stopMedia();if(!S.auth)signaling.close();
 stopClock();S.waitStart=0;
 const peer=S.peer;
+S.lastTraffic={in:S.traffic.in,out:S.traffic.out};
 S.phase='idle';S.roomId=null;S.token=null;S.role=null;S.retryAction=null;S.peer=null;S.busy=false;S.callVideo=true;
+S.traffic={in:0,out:0};updateTrafficUI();
 history.replaceState(null,'',cleanURL());
 if(wasCalling){S.endVars={name:peer?displayName(peer):t('who.subscriber'),g:peer?.gender||'m'};lastDuration=0;S.phase='ended';S.endReason='cancelled';renderEnd('cancelled');showScreen('ended');}
 else showScreen(S.returnTab||S.tab||'home');
@@ -2850,10 +2927,10 @@ mountControls('quality',$('sheet-video-mount'),{floor:true});
 mountControls('audio',$('sheet-audio-mount'));
 mountControls('quality',$('pop-video-body'),{notes:false});
 mountControls('audio',$('pop-audio-body'),{subs:false,notes:false});
-applyLang();resetRegExtras();updateVideoHud(null);updateScaleBadge();pipShape();renderSettings();syncSearchClear();
+applyLang();resetRegExtras();updateVideoHud(null);updateScaleBadge();pipShape();renderSettings();syncSearchClear();updateTrafficUI();
 await loadAuth();
-if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){S.phase='ended';S.endReason='insecure';S.endVars={name:t('who.subscriber'),g:'m'};lastDuration=0;renderEnd('insecure');showScreen('ended');return;}
-if(!window.RTCPeerConnection||!window.WebSocket){S.phase='ended';S.endReason='unsupported';S.endVars={name:t('who.subscriber'),g:'m'};lastDuration=0;renderEnd('unsupported');showScreen('ended');return;}
+if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){S.phase='ended';S.endReason='insecure';S.endVars={name:t('who.subscriber'),g:'m'};lastDuration=0;S.lastTraffic=null;renderEnd('insecure');showScreen('ended');return;}
+if(!window.RTCPeerConnection||!window.WebSocket){S.phase='ended';S.endReason='unsupported';S.endVars={name:t('who.subscriber'),g:'m'};lastDuration=0;S.lastTraffic=null;renderEnd('unsupported');showScreen('ended');return;}
 const id=location.hash.slice(1),stored=sess.get();
 if(id)history.replaceState(null,'',cleanURL());
 if(stored&&ID_RE.test(stored.id)&&stored.id===id)resumeBoot(stored);
