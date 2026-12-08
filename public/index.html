@@ -179,7 +179,8 @@ font:400 12px var(--font-mono);color:var(--fg-dim)}
 .q-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
 .q-head .sub-label{margin:0}
 .q-val{text-align:right;min-width:0}
-.q-val-main{display:block;font:700 15px var(--font-display);color:var(--fg);letter-spacing:.01em;line-height:1.12}
+.q-val-main{display:block;font:700 15px var(--font-display);color:var(--fg);letter-spacing:.01em;line-height:1.12;transition:color var(--dur)}
+.q-val-main.over{color:var(--amber)}
 .q-val-sub{display:block;font:400 10.5px var(--font-mono);color:var(--fg-faint);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .q-row{display:flex;align-items:center;gap:9px}
 .q-step{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--ink-800);border:1px solid var(--line-soft);color:var(--fg-dim);font:600 17px var(--font-display);line-height:1;cursor:pointer;user-select:none;transition:color var(--dur),border-color var(--dur),background var(--dur),transform var(--dur)}
@@ -190,22 +191,26 @@ font:400 12px var(--font-mono);color:var(--fg-dim)}
 .q-track::before{content:'';position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);height:6px;border-radius:3px;background:rgba(122,160,210,.14);border:1px solid var(--line-soft)}
 .q-fill{position:absolute;left:0;top:50%;transform:translateY(-50%);height:6px;border-radius:3px;z-index:1;pointer-events:none;
 background:linear-gradient(90deg,rgba(76,195,255,.8),rgba(54,241,180,.95))}
-.q-ticks{position:absolute;left:9px;right:9px;top:50%;height:0;z-index:2;pointer-events:none}
-.q-ticks i{position:absolute;top:-4px;width:2px;height:8px;border-radius:1px;background:rgba(122,160,210,.32);transform:translateX(-50%)}
+.q-zone{position:absolute;left:9px;right:9px;top:50%;height:12px;transform:translateY(-50%);z-index:2;pointer-events:none}
+.q-dim{position:absolute;top:0;bottom:0;border-radius:4px;
+background:repeating-linear-gradient(135deg,rgba(4,6,10,.72) 0 3px,rgba(4,6,10,.5) 3px 7px);
+border-left:1px solid rgba(255,180,84,.45);border-right:1px solid rgba(255,180,84,.2)}
+.q-ticks{position:absolute;left:9px;right:9px;top:50%;height:0;z-index:3;pointer-events:none}
+.q-ticks i{position:absolute;top:-4px;width:2px;height:8px;border-radius:1px;background:rgba(122,160,210,.32);transform:translateX(-50%);transition:opacity var(--dur)}
 .q-ticks i.on{background:rgba(3,35,26,.55)}
-.q-track input[type=range]{position:relative;z-index:3;-webkit-appearance:none;appearance:none;width:100%;min-width:0;height:26px;margin:0;background:transparent;cursor:pointer}
+.q-ticks i.off{opacity:.3}
+.q-track input[type=range]{position:relative;z-index:4;-webkit-appearance:none;appearance:none;width:100%;min-width:0;height:26px;margin:0;background:transparent;cursor:pointer}
 .q-track input[type=range]::-webkit-slider-runnable-track{height:26px;background:transparent;border:none}
 .q-track input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:4px;border-radius:50%;background:var(--grad-brand);border:2px solid var(--ink-950);box-shadow:0 2px 10px rgba(54,241,180,.5)}
 .q-track input[type=range]::-moz-range-track{height:26px;background:transparent;border:none}
 .q-track input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#36F1B4;border:2px solid var(--ink-950);box-shadow:0 2px 10px rgba(54,241,180,.5)}
-.q-ends{display:flex;justify-content:space-between;gap:8px;padding:0 39px;font:500 9.5px var(--font-mono);color:var(--fg-faint)}
-.q-warn{font:500 10.5px var(--font-display);color:var(--amber);line-height:1.45}
+.q-ends{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 39px;font:500 9.5px var(--font-mono);color:var(--fg-faint)}
+.q-cap{color:var(--amber);opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pop .q-group{width:244px}
 .pop .q-val-main{font-size:13px}
 .pop .q-val-sub{font-size:9.5px}
 .pop .q-step{width:26px;height:26px;font-size:15px;border-radius:8px}
 .pop .q-ends{padding:0 35px;font-size:9px}
-.pop .q-warn{font-size:9.5px}
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:rgba(8,12,19,.96);border-top:1px solid var(--line-soft);padding:6px 6px calc(6px + var(--safe-b))}
 body.in-call .tabbar{display:none}
 .tab{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;cursor:pointer;color:var(--fg-faint);font:600 10.5px var(--font-display);padding:6px 2px;border-radius:12px;transition:color var(--dur),background var(--dur)}
@@ -259,15 +264,9 @@ border:1px solid rgba(54,241,180,.30);box-shadow:0 14px 34px rgba(0,0,0,.55),0 0
 .vh-dir.in{color:var(--cyan);background:rgba(76,195,255,.15);border:1px solid rgba(76,195,255,.38)}
 .vh-dir.auto{color:var(--amber);background:rgba(255,180,84,.15);border:1px solid rgba(255,180,84,.4)}
 .vh-val{font:600 11.5px var(--font-mono);color:var(--fg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#vh-scale{width:100%;background:none;border:none;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;border-radius:6px}
+#vh-scale:hover .vh-val{color:#FFD9A0}
 #vh-scale .vh-val{color:var(--amber)}
-.traffic{display:inline-flex;align-items:stretch;max-width:100%;min-width:0;padding:6px 2px;border-radius:12px;
-background:rgba(10,15,22,.78);border:1px solid var(--line-soft);overflow:hidden}
-.tf-cell{display:flex;align-items:center;gap:6px;padding:0 11px;min-width:0}
-.tf-cell+.tf-cell{border-left:1px solid rgba(122,160,210,.16)}
-.tf-cell.total{--tf:var(--violet)}.tf-cell.in{--tf:var(--cyan)}.tf-cell.out{--tf:var(--mint)}
-.tf-lab{display:inline-flex;align-items:center;gap:3px;flex:none;font:700 8.5px var(--font-display);letter-spacing:.12em;text-transform:uppercase;color:var(--tf);opacity:.9}
-.tf-ar{font:700 10px var(--font-mono);line-height:1}
-.tf-val{font:600 11.5px var(--font-mono);color:var(--tf);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .quick-btns{display:flex;gap:8px;flex:none}
 .dot{width:8px;height:8px;border-radius:50%;flex:none}
 .dot.ok{background:var(--mint);box-shadow:0 0 10px rgba(54,241,180,.9);animation:pulse 2.2s infinite}
@@ -328,6 +327,14 @@ font:600 12.5px var(--font-display);box-shadow:0 8px 24px rgba(0,0,0,.45);transi
 .ended-traffic{background:var(--ink-900);padding:9px 4px;border-radius:14px}
 .ended-traffic .tf-cell{flex-direction:column;align-items:center;gap:4px;padding:0 14px}
 .ended-traffic .tf-val{font-size:13.5px}
+.traffic{display:inline-flex;align-items:stretch;max-width:100%;min-width:0;padding:6px 2px;border-radius:12px;
+background:rgba(10,15,22,.78);border:1px solid var(--line-soft);overflow:hidden}
+.tf-cell{display:flex;align-items:center;gap:6px;padding:0 11px;min-width:0}
+.tf-cell+.tf-cell{border-left:1px solid rgba(122,160,210,.16)}
+.tf-cell.total{--tf:var(--violet)}.tf-cell.in{--tf:var(--cyan)}.tf-cell.out{--tf:var(--mint)}
+.tf-lab{display:inline-flex;align-items:center;gap:3px;flex:none;font:700 8.5px var(--font-display);letter-spacing:.12em;text-transform:uppercase;color:var(--tf);opacity:.9}
+.tf-ar{font:700 10px var(--font-mono);line-height:1}
+.tf-val{font:600 11.5px var(--font-mono);color:var(--tf);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .incoming{position:fixed;inset:0;z-index:55;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(4,6,10,.97);padding:28px;text-align:center}
 .incoming .avatar{width:104px;height:104px;font-size:38px;animation:ringPulse 1.6s infinite}
 @keyframes ringPulse{0%{box-shadow:0 0 0 0 rgba(54,241,180,.45)}100%{box-shadow:0 0 0 26px rgba(54,241,180,0)}}
@@ -524,12 +531,22 @@ font:600 9.5px var(--font-display);letter-spacing:.06em;text-align:center;transi
 .pv-t2{font:400 11px var(--font-mono);color:var(--fg-faint);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pv-stage{flex:1;min-height:0;display:grid;place-items:center;padding:16px 16px calc(16px + var(--safe-b))}
 .pv-stage img{max-width:100%;max-height:100%;object-fit:contain;border-radius:16px;border:1px solid var(--line-soft);box-shadow:0 20px 60px rgba(0,0,0,.7)}
-.toasts{position:fixed;top:calc(14px + var(--safe-t));left:50%;transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;width:max-content;max-width:92vw}
-.toast{background:rgba(14,20,29,.96);border:1px solid var(--line-soft);padding:10px 14px;border-radius:12px;font-size:13.5px;max-width:92vw;animation:toastIn .22s var(--ease)}
-.toast.warn{background:rgba(38,30,18,.96);border-color:rgba(255,180,84,.3)}
-.toast.bad{background:rgba(38,20,24,.96);border-color:rgba(255,77,93,.3)}
-.toast.info{background:rgba(16,26,36,.96);border-color:rgba(76,195,255,.3)}
-@keyframes toastIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.toasts{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--tabs-h) + var(--safe-b) + 14px);z-index:60;
+display:flex;flex-direction:column;align-items:center;gap:7px;pointer-events:none;width:max-content;max-width:min(92vw,440px)}
+body.in-call .toasts{bottom:calc(122px + var(--safe-b))}
+body.has-callbar .toasts{bottom:calc(var(--tabs-h) + var(--safe-b) + 82px)}
+body.ed-open .toasts{bottom:auto;top:calc(64px + var(--safe-t))}
+.toast{max-width:100%;padding:9px 15px;border-radius:13px;font:500 13px var(--font-display);line-height:1.35;text-align:center;
+color:rgba(232,240,248,.9);background:rgba(12,18,27,.58);border:1px solid rgba(122,160,210,.2);
+-webkit-backdrop-filter:blur(12px) saturate(1.3);backdrop-filter:blur(12px) saturate(1.3);
+box-shadow:0 10px 30px rgba(0,0,0,.32);
+opacity:0;transform:translateY(12px) scale(.97);
+transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.toast.in{opacity:1;transform:none}
+.toast.in.out{opacity:0;transform:translateY(8px) scale(.98);transition-duration:.6s,.6s}
+.toast.warn{background:rgba(46,34,16,.55);border-color:rgba(255,180,84,.3);color:rgba(255,224,178,.92)}
+.toast.bad{background:rgba(46,20,25,.55);border-color:rgba(255,77,93,.32);color:rgba(255,205,210,.92)}
+.toast.info{background:rgba(14,26,38,.55);border-color:rgba(76,195,255,.28);color:rgba(214,236,252,.92)}
 @media (min-width:900px){
 #contact-card .sheet-body{max-width:1100px;padding-inline:22px}
 .card-col{max-width:620px;margin-inline:0;padding-inline:0}
@@ -566,6 +583,8 @@ background:radial-gradient(900px 420px at 12% 0%,rgba(76,195,255,.10),transparen
 .callbar-end .ic{width:18px;height:18px}
 .callbar-name{font-size:13px}
 .peer-muted{font-size:11.5px;padding:6px 12px}
+body.in-call .toasts{bottom:calc(102px + var(--safe-b))}
+body.has-callbar .toasts{bottom:calc(var(--tabs-h) + var(--safe-b) + 66px)}
 body.has-callbar .lobby,body.has-callbar #screen-home .lobby{padding-bottom:calc(var(--tabs-h) + var(--safe-b) + 72px)}
 .ed-dock{max-height:62dvh;gap:9px;padding-top:9px}
 .ed-tool{padding:6px 4px}
@@ -573,7 +592,7 @@ body.has-callbar .lobby,body.has-callbar #screen-home .lobby{padding-bottom:calc
 .sub-h{margin:20px 0 8px}
 .sheet-body{gap:24px}
 }
-@media (max-width:359px){.controls{gap:8px;padding:8px 10px}.ctl{width:48px;height:48px}.ctl-end{width:58px;height:50px}.tab{font-size:9.5px}.contact-btns .btn{width:40px}.callbar-name{font-size:13.5px}.card-actions .btn{padding:12px 10px;font-size:13px}.card-actions .btn.sq{width:42px}.stat b{font-size:17px}.vh-val{font-size:10.5px}.status-pill{font-size:11.5px;padding:6px 10px}.icon-btn.small{width:31px;height:31px}.diag{column-gap:9px}.diag dt{font-size:11.5px}.diag dd{font-size:11px}.pop .chip{padding:6px 8px;font-size:11px}.ed-lab{width:62px}.ed-val{width:48px}.ed-tool{font-size:8.5px}.hist-when{font-size:10px}.hist-dur{min-width:38px}.peer-muted{font-size:11.5px;padding:7px 11px}.home-privacy{font-size:12px}.settings-row{padding:12px 14px}.settings-ico{width:36px;height:36px}.search-field input{padding-right:42px}.search-clear{width:29px;height:29px}.about-mark{font-size:23px}.tf-cell{padding:0 7px;gap:4px}.tf-val{font-size:10.5px}.tf-lab{font-size:8px}.ended-traffic .tf-cell{padding:0 10px}.pop .q-group{width:216px}.q-step{width:28px;height:28px}.q-ends{padding:0 37px}.pop .q-ends{padding:0 33px}}
+@media (max-width:359px){.controls{gap:8px;padding:8px 10px}.ctl{width:48px;height:48px}.ctl-end{width:58px;height:50px}.tab{font-size:9.5px}.contact-btns .btn{width:40px}.callbar-name{font-size:13.5px}.card-actions .btn{padding:12px 10px;font-size:13px}.card-actions .btn.sq{width:42px}.stat b{font-size:17px}.vh-val{font-size:10.5px}.status-pill{font-size:11.5px;padding:6px 10px}.icon-btn.small{width:31px;height:31px}.diag{column-gap:9px}.diag dt{font-size:11.5px}.diag dd{font-size:11px}.pop .chip{padding:6px 8px;font-size:11px}.ed-lab{width:62px}.ed-val{width:48px}.ed-tool{font-size:8.5px}.hist-when{font-size:10px}.hist-dur{min-width:38px}.peer-muted{font-size:11.5px;padding:7px 11px}.home-privacy{font-size:12px}.settings-row{padding:12px 14px}.settings-ico{width:36px;height:36px}.search-field input{padding-right:42px}.search-clear{width:29px;height:29px}.about-mark{font-size:23px}.tf-cell{padding:0 7px;gap:4px}.tf-val{font-size:10.5px}.tf-lab{font-size:8px}.ended-traffic .tf-cell{padding:0 10px}.pop .q-group{width:216px}.q-step{width:28px;height:28px}.q-ends{padding:0 37px}.pop .q-ends{padding:0 33px}.toast{font-size:12px;padding:8px 12px}}
 @media (prefers-reduced-motion:reduce){.rings i,.dot.ok,.dot.warn,.live-mini,.unlock,.incoming .avatar,.callbar::before,.pres.on .pd,.pop,.card-pull-hint{animation:none}*{transition-duration:.01ms!important}}
 </style>
 </head>
@@ -584,7 +603,7 @@ body.has-callbar .lobby,body.has-callbar #screen-home .lobby{padding-bottom:calc
 <symbol id="i-video" viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></symbol>
 <symbol id="i-video-off" viewBox="0 0 24 24"><path d="M16 16v1a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2m5.66 0H14a2 2 0 0 1 2 2v3.34l1 1L23 7v10"/><line x1="1" y1="1" x2="23" y2="23"/></symbol>
 <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
-<symbol id="i-flip" viewBox="0 0 24 24"><path d="M20.5 8A9 9 0 0 0 5.6 5.6L4 7.2"/><polyline points="4 3 4 7.2 8.2 7.2"/><path d="M3.5 16a9 9 0 0 0 14.9 2.4l1.6-1.6"/><polyline points="20 21 20 16.8 17.4 16.8"/><g stroke-width="1.4"><path d="M9.4 9.2l.8-1.4h2.6l.8 1.4"/><rect x="6.4" y="9.2" width="9.8" height="6.4" rx="1.6"/><circle cx="11.3" cy="12.4" r="1.6"/></g></symbol>
+<symbol id="i-flip" viewBox="0 0 24 24"><path d="M20.5 8A9 9 0 0 0 5.6 5.6L4 7.2"/><polyline points="4 3 4 7.2 8.2 7.2"/><path d="M3.5 16a9 9 0 0 0 14.9 2.4l1.6-1.6"/><polyline points="20 21 20 16.8 15.8 16.8"/></symbol>
 <symbol id="i-sliders" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></symbol>
 <symbol id="i-aperture" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="14.31" y1="8" x2="20.05" y2="17.94"/><line x1="9.69" y1="8" x2="21.17" y2="8"/><line x1="7.38" y1="12" x2="13.12" y2="2.06"/><line x1="9.69" y1="16" x2="3.95" y2="6.06"/><line x1="14.31" y1="16" x2="2.83" y2="16"/><line x1="16.62" y1="12" x2="10.88" y2="21.94"/></symbol>
 <symbol id="i-end" viewBox="0 0 24 24"><g transform="translate(12 12) rotate(135) scale(0.76) translate(-12 -12)"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></g></symbol>
@@ -803,7 +822,7 @@ body.has-callbar .lobby,body.has-callbar #screen-home .lobby{padding-bottom:calc
 <div class="vid-hud" id="vid-hud" role="status">
 <span class="vh-row"><span class="vh-dir out" id="vh-out-label">OUT</span><span class="vh-val" id="vh-out">—</span></span>
 <span class="vh-row"><span class="vh-dir in" id="vh-in-label">IN</span><span class="vh-val" id="vh-in">—</span></span>
-<span class="vh-row" id="vh-scale" hidden><span class="vh-dir auto" id="vh-auto-label">AUTO</span><span class="vh-val" id="vh-scale-val">×2</span></span>
+<button type="button" class="vh-row" id="vh-scale" hidden><span class="vh-dir auto" id="vh-auto-label">AUTO ↓</span><span class="vh-val" id="vh-scale-val">÷2</span></button>
 </div>
 <div class="quick-btns">
 <button class="icon-btn small" id="btn-quick-audio" aria-label="Audio settings" aria-expanded="false"><svg class="ic"><use href="#i-volume"/></svg></button>
@@ -1101,7 +1120,8 @@ en:{
 'incoming.label':'Incoming DIRECT call','incoming.audioLabel':'Incoming audio call','incoming.accept':'Accept','incoming.decline':'Decline',
 'bar.live':'Call in progress','bar.waiting':'Waiting for the other person','bar.calling':'Calling…','bar.joining':'Joining…','bar.direct':'DIRECT call','bar.return':'Return to call','bar.end':'End call',
 'call.minimize':'Minimize call','call.minimized':'The call keeps running — tap the bar to return',
-'hud.out':'OUT','hud.in':'IN','hud.auto':'AUTO','hud.fps':'fps','hud.title':'Current video parameters',
+'hud.out':'OUT','hud.in':'IN','hud.auto':'AUTO ↓','hud.fps':'fps','hud.title':'Current video parameters',
+'hud.scaleHint':'Adaptive downscale ÷{n}: the picture is sent {n}× smaller in width and height to keep the call smooth. It returns to full size as soon as the network allows. Tap for diagnostics.',
 'traffic.total':'TOTAL','traffic.title':'Traffic used in this call',
 'quick.audio':'Audio settings','quick.video':'Video parameters',
 'prep.waitTitle':'Waiting for someone to join…','prep.waitSub':'Send your link. The call starts the moment it is opened.','prep.callTitle':'Calling {name}…','prep.callSub':'Ringing. {name} will see your call right away.','prep.joinTitle':'You are invited to a DIRECT call','prep.joinSub':'Room {id} · one-to-one, encrypted, unrecorded.','prep.back':'Back','prep.cancel':'Cancel','prep.copy':'Copy link','prep.copied':'Copied','prep.share':'Share','prep.inviteHint':'Anyone with this link can join — one guest only.','prep.joinCall':'Join call','prep.joinHint':'DIRECT will ask for camera and microphone access. Nothing is recorded.','prep.retry':'Retry','prep.offCam':'Camera is off','prep.offNoCam':'No camera — audio only','prep.offPreview':'Your preview appears after you join','prep.reconnectTitle':'Reconnecting…','prep.reconnectSub':'Restoring your seat in the room.',
@@ -1116,7 +1136,7 @@ en:{
 'about.f3t':'Smart balancing','about.f3s':'The algorithm squeezes the most out of your connection and hardware, protecting the priority you chose',
 'about.f4t':'Private by design','about.f4s':'Calls go directly between devices, nothing is recorded, and a guest only needs a link',
 'q.priority':'Priority','q.resolution':'Maximum resolution','q.framerate':'Maximum frame rate','q.smooth':'Smooth','q.balanced':'Balanced','q.detail':'Sharp','q.res.auto':'Auto',
-'q.autoSub':'Adapts up to 1080p','q.frameMs':'{ms} ms per frame','q.lowResWarn':'Tiny picture — for very weak networks','q.lowFpsWarn':'Slideshow territory — motion will barely read','q.less':'Lower step','q.more':'Higher step',
+'q.autoSub':'Adapts up to 1080p','q.frameMs':'{ms} ms per frame','q.less':'Lower step','q.more':'Higher step','q.camera':'cam ≤{v}',
 'q.note.smooth':'Motion stays fluid. When the network weakens, resolution drops first and the frame rate is protected.','q.note.balanced':'A compromise between sharpness and fluidity, with a frame-rate safety floor.','q.note.detail':'The picture stays as sharp as possible. The frame rate may fall, but the safety floor still applies.',
 'q.floorNote':'Safety floor: if the frame rate drops below a usable level, DIRECT lowers the resolution until motion recovers, then raises it again when the network improves.',
 'toast.quality':'Quality updated',
@@ -1128,7 +1148,7 @@ en:{
 'err.roomFull':'This call already has two people.','err.notFound':'This call does not exist or has ended.','err.rejected':'The server rejected the request.','err.server':'Cannot reach the DIRECT server.','err.denied':'DIRECT needs camera and microphone access. Allow them in Chrome site permissions, then retry.','err.insecure':'Open DIRECT over HTTPS.','err.noDevice':'No usable camera or microphone found.','err.badLink':'That does not look like a DIRECT link.','err.nickTaken':'Nickname is already taken.','err.badNick':'Nickname: 3–24 letters, digits, _ . -','err.badPass':'Password must be at least 6 characters.','err.passMatch':'Passwords do not match.','err.badLogin':'Wrong nickname or password.','err.currentPass':'Current password is incorrect.','err.storage':'Storage unavailable. Try later.','err.network':'Network error.','err.rate':'Too many requests.','err.noUser':'No user with that nickname.','err.self':'You cannot add yourself.','err.unavailable':'This person is offline or busy.','err.unauthorized':'Please log in.','err.gender':'Choose one of the options.','err.busySelf':'You are already in a call.','err.error':'Something went wrong.',
 'err.imgFormat':'This format is not supported. Use JPG, PNG, WebP or AVIF.','err.imgDecode':'Could not read this image. Try another file.','err.imgSize':'This image cannot be compressed enough. Try a smaller photo.','err.avatar':'The server rejected the image. Try another one.',
 'privacy.title':'Privacy','privacy.h1':'Direct means direct','privacy.p1':'Audio and video travel straight to the other device, DTLS-SRTP encrypted. Our server only introduces you.','privacy.h2':'What the other side can see','privacy.p2':'A direct connection reveals your IP address to the person you call. With a TURN relay the media stays encrypted.','privacy.h3':'What we keep','privacy.p3':'Accounts store a nickname, a hashed password, gender, an optional name and photo, contacts with your own names and photos, call history and the time of your last visit. Media is never recorded.','privacy.h4':'Your hardware','privacy.p4':'Camera and microphone are released the moment a call ends.',
-'diag.resOut':'Video resolution · out','diag.resIn':'Video resolution · in','diag.fpsOut':'Frame rate · out','diag.fpsIn':'Frame rate · in','diag.vbrOut':'Video bitrate · out','diag.vbrIn':'Video bitrate · in','diag.abrOut':'Audio bitrate · out','diag.abrIn':'Audio bitrate · in','diag.rtt':'Round-trip time','diag.lossOut':'Packet loss · out','diag.lossIn':'Packet loss · in','diag.jitter':'Jitter · video in','diag.route':'Route','diag.cand':'Candidate pair','diag.codecOut':'Codec · out','diag.codecIn':'Codec · in','diag.limit':'Encoder limited by','diag.cap':'Capacity (est.)','diag.direct':'Direct P2P','diag.relay':'TURN relay','diag.peerReported':'peer-reported'
+'diag.resOut':'Video resolution · out','diag.resIn':'Video resolution · in','diag.fpsOut':'Frame rate · out','diag.fpsIn':'Frame rate · in','diag.vbrOut':'Video bitrate · out','diag.vbrIn':'Video bitrate · in','diag.abrOut':'Audio bitrate · out','diag.abrIn':'Audio bitrate · in','diag.rtt':'Round-trip time','diag.lossOut':'Packet loss · out','diag.lossIn':'Packet loss · in','diag.jitter':'Jitter · video in','diag.route':'Route','diag.cand':'Candidate pair','diag.codecOut':'Codec · out','diag.codecIn':'Codec · in','diag.limit':'Encoder limited by','diag.scale':'Adaptive downscale','diag.scaleSub':'picture ÷{n} in width and height to protect motion','diag.cap':'Capacity (est.)','diag.direct':'Direct P2P','diag.relay':'TURN relay','diag.peerReported':'peer-reported'
 },
 uk:{
 'tab.home':'Головна','tab.contacts':'Контакти','tab.settings':'Налаштування','tab.profile':'Профіль',
@@ -1147,7 +1167,8 @@ uk:{
 'incoming.label':'Вхідний дзвінок DIRECT','incoming.audioLabel':'Вхідний аудіодзвінок','incoming.accept':'Прийняти','incoming.decline':'Відхилити',
 'bar.live':'Триває розмова','bar.waiting':'Очікуємо на абонента','bar.calling':'Виклик…','bar.joining':'Приєднання…','bar.direct':'Дзвінок DIRECT','bar.return':'Повернутися до дзвінка','bar.end':'Завершити дзвінок',
 'call.minimize':'Згорнути дзвінок','call.minimized':'Розмова триває — торкніться смуги, щоб повернутися',
-'hud.out':'ВИХ','hud.in':'ВХ','hud.auto':'АВТО','hud.fps':'к/с','hud.title':'Поточні параметри відео',
+'hud.out':'ВИХ','hud.in':'ВХ','hud.auto':'АВТО ↓','hud.fps':'к/с','hud.title':'Поточні параметри відео',
+'hud.scaleHint':'Адаптивне зменшення ÷{n}: картинка надсилається у {n} рази меншою за шириною й висотою, щоб зберегти плавність. Щойно мережа дозволить — розмір повернеться. Торкніться, щоб відкрити діагностику.',
 'traffic.total':'ВСЬОГО','traffic.title':'Витрачений трафік за дзвінок',
 'quick.audio':'Налаштування звуку','quick.video':'Параметри відео',
 'prep.waitTitle':'Очікуємо на абонента…','prep.waitSub':'Надішліть посилання. Розмова почнеться, щойно його відкриють.','prep.callTitle':'Викликаємо: {name}','prep.callSub':'Іде виклик. {name} одразу побачить його.','prep.joinTitle':'Вас запрошено на дзвінок DIRECT','prep.joinSub':'Кімната {id} · один на один, шифровано, без запису.','prep.back':'Назад','prep.cancel':'Скасувати','prep.copy':'Копіювати','prep.copied':'Скопійовано','prep.share':'Поділитися','prep.inviteHint':'Будь-хто з посиланням може приєднатися — лише один гість.','prep.joinCall':'Увійти в дзвінок','prep.joinHint':'DIRECT запитає доступ до камери й мікрофона. Нічого не записується.','prep.retry':'Повторити','prep.offCam':'Камера вимкнена','prep.offNoCam':'Немає камери — лише аудіо','prep.offPreview':'Прев’ю з’явиться після входу','prep.reconnectTitle':'Перепідключення…','prep.reconnectSub':'Відновлюємо ваше місце в кімнаті.',
@@ -1162,7 +1183,7 @@ uk:{
 'about.f3t':'Розумний баланс','about.f3s':'Алгоритм витискає максимум із вашого з’єднання та пристрою, захищаючи обраний вами пріоритет',
 'about.f4t':'Приватність за замовчуванням','about.f4s':'Дзвінки йдуть напряму між пристроями, нічого не записується, а гостю достатньо посилання',
 'q.priority':'Пріоритет','q.resolution':'Максимальна роздільність','q.framerate':'Максимальна частота кадрів','q.smooth':'Плавність','q.balanced':'Баланс','q.detail':'Чіткість','q.res.auto':'Авто',
-'q.autoSub':'Підлаштовується до 1080p','q.frameMs':'{ms} мс на кадр','q.lowResWarn':'Крихітна картинка — для дуже слабкої мережі','q.lowFpsWarn':'Це вже слайдшоу — рух майже не читається','q.less':'Крок нижче','q.more':'Крок вище',
+'q.autoSub':'Підлаштовується до 1080p','q.frameMs':'{ms} мс на кадр','q.less':'Крок нижче','q.more':'Крок вище','q.camera':'кам ≤{v}',
 'q.note.smooth':'Рух лишається плавним. Коли мережа слабшає, першою падає роздільність, а частота кадрів захищається.','q.note.balanced':'Компроміс між чіткістю та плавністю, із запобіжною межею частоти кадрів.','q.note.detail':'Картинка максимально чітка. Частота кадрів може падати, але запобіжна межа все одно діє.',
 'q.floorNote':'Запобіжна межа: якщо частота кадрів падає нижче придатного рівня, DIRECT знижує роздільність, доки рух не відновиться, і піднімає її назад, коли мережа покращиться.',
 'toast.quality':'Якість оновлено',
@@ -1174,7 +1195,7 @@ uk:{
 'err.roomFull':'У дзвінку вже двоє.','err.notFound':'Дзвінок не існує або завершився.','err.rejected':'Сервер відхилив запит.','err.server':'Немає зв’язку з сервером DIRECT.','err.denied':'DIRECT потрібен доступ до камери й мікрофона. Дозвольте їх у налаштуваннях сайту Chrome й повторіть.','err.insecure':'Відкрийте DIRECT через HTTPS.','err.noDevice':'Не знайдено камери чи мікрофона.','err.badLink':'Це не схоже на посилання DIRECT.','err.nickTaken':'Нікнейм уже зайнятий.','err.badNick':'Нікнейм: 3–24 літери, цифри, _ . -','err.badPass':'Пароль має бути не менше 6 символів.','err.passMatch':'Паролі не збігаються.','err.badLogin':'Невірний нікнейм або пароль.','err.currentPass':'Поточний пароль невірний.','err.storage':'Сховище недоступне.','err.network':'Помилка мережі.','err.rate':'Забагато запитів.','err.noUser':'Немає користувача з таким нікнеймом.','err.self':'Не можна додати себе.','err.unavailable':'Людина офлайн або зайнята.','err.unauthorized':'Увійдіть в акаунт.','err.gender':'Оберіть один із варіантів.','err.busySelf':'Ви вже у дзвінку.','err.error':'Щось пішло не так.',
 'err.imgFormat':'Цей формат не підтримується. Використайте JPG, PNG, WebP або AVIF.','err.imgDecode':'Не вдалося прочитати це зображення. Спробуйте інший файл.','err.imgSize':'Це зображення не вдається достатньо стиснути. Спробуйте менше фото.','err.avatar':'Сервер відхилив зображення. Спробуйте інше.',
 'privacy.title':'Приватність','privacy.h1':'Пряме означає пряме','privacy.p1':'Аудіо й відео йдуть прямо на інший пристрій, шифровані DTLS-SRTP. Сервер лише знайомить вас.','privacy.h2':'Що бачить інший','privacy.p2':'Пряме з’єднання показує вашу IP-адресу співрозмовнику. З TURN-релеєм медіа лишається шифрованим.','privacy.h3':'Що ми зберігаємо','privacy.p3':'Акаунти зберігають нікнейм, хеш пароля, стать, необов’язкові ім’я та фото, контакти з вашими назвами й зображеннями, історію дзвінків і час останнього візиту. Медіа ніколи не записується.','privacy.h4':'Ваше обладнання','privacy.p4':'Камера й мікрофон вивільняються в момент завершення дзвінка.',
-'diag.resOut':'Роздільність відео · вих','diag.resIn':'Роздільність відео · вх','diag.fpsOut':'Частота кадрів · вих','diag.fpsIn':'Частота кадрів · вх','diag.vbrOut':'Бітрейт відео · вих','diag.vbrIn':'Бітрейт відео · вх','diag.abrOut':'Бітрейт аудіо · вих','diag.abrIn':'Бітрейт аудіо · вх','diag.rtt':'Час туди-назад','diag.lossOut':'Втрата пакетів · вих','diag.lossIn':'Втрата пакетів · вх','diag.jitter':'Джитер · відео вх','diag.route':'Маршрут','diag.cand':'Пара кандидатів','diag.codecOut':'Кодек · вих','diag.codecIn':'Кодек · вх','diag.limit':'Обмеження кодера','diag.cap':'Пропускна здатність (оцінка)','diag.direct':'Пряме P2P','diag.relay':'TURN релей','diag.peerReported':'за даними співрозмовника'
+'diag.resOut':'Роздільність відео · вих','diag.resIn':'Роздільність відео · вх','diag.fpsOut':'Частота кадрів · вих','diag.fpsIn':'Частота кадрів · вх','diag.vbrOut':'Бітрейт відео · вих','diag.vbrIn':'Бітрейт відео · вх','diag.abrOut':'Бітрейт аудіо · вих','diag.abrIn':'Бітрейт аудіо · вх','diag.rtt':'Час туди-назад','diag.lossOut':'Втрата пакетів · вих','diag.lossIn':'Втрата пакетів · вх','diag.jitter':'Джитер · відео вх','diag.route':'Маршрут','diag.cand':'Пара кандидатів','diag.codecOut':'Кодек · вих','diag.codecIn':'Кодек · вх','diag.limit':'Обмеження кодера','diag.scale':'Адаптивне зменшення','diag.scaleSub':'картинка ÷{n} за шириною й висотою, щоб зберегти рух','diag.cap':'Пропускна здатність (оцінка)','diag.direct':'Пряме P2P','diag.relay':'TURN релей','diag.peerReported':'за даними співрозмовника'
 }
 };
 function t(k,v){
@@ -1212,7 +1233,7 @@ $('card-close').setAttribute('aria-label',t('card.cancel'));
 $('pv-close').setAttribute('aria-label',t('pv.close'));
 $('card-photo-prev').setAttribute('aria-label',t('card.viewPhoto'));
 if(S.incoming)$('incoming-label').textContent=t(S.incoming.video===false?'incoming.audioLabel':'incoming.label');
-edLabels();updatePeerMuted();renderSettings();syncSearchClear();updateTrafficUI();
+edLabels();updatePeerMuted();renderSettings();syncSearchClear();updateTrafficUI();updateScaleBadge();
 fillAuthText();buildGenderUI();remountAll();
 if(['waiting','joining','calling'].includes(S.phase))configurePrep(S.prepMode);
 if(S.phase==='ended'&&S.endReason)renderEnd(S.endReason);
@@ -1249,6 +1270,32 @@ const resLabel=k=>k==='auto'?t('q.res.auto'):k+'p';
 const fpsLabel=n=>n+' '+t('hud.fps');
 const resSub=k=>{const c=RES_CAPS[k]||RES_CAPS.auto;return k==='auto'?t('q.autoSub'):c.w+'×'+c.h+' · ≤'+fmtBr(c.br);};
 const fpsSub=n=>t('q.frameMs',{ms:Math.round(1000/n)});
+function readCamCaps(){
+const tr=videoTrack();let c=null;
+try{c=tr?.getCapabilities?.()||null;}catch{}
+if(!c){S.camCaps=null;return;}
+const w=Number(c.width?.max)||0,h=Number(c.height?.max)||0,f=Number(c.frameRate?.max)||0;
+S.camCaps=(w>0&&h>0)?{w,h,short:Math.min(w,h),fps:f>0?f:null}:null;
+}
+function resSupported(k){
+if(k==='auto')return true;
+const cap=S.camCaps;if(!cap)return true;
+const c=RES_CAPS[k];if(!c)return true;
+return Math.min(c.w,c.h)<=cap.short+2;
+}
+function fpsSupported(n){const cap=S.camCaps;if(!cap||!cap.fps)return true;return n<=cap.fps+0.5;}
+function camResLabel(){
+if(!S.camCaps)return '';
+let best=null;
+for(const k of RES_ORDER){if(k!=='auto'&&resSupported(k))best=k;}
+return best?resLabel(best):'';
+}
+function camFpsLabel(){
+const cap=S.camCaps;if(!cap||!cap.fps)return '';
+let best=null;
+for(const n of FPS_ORDER)if(fpsSupported(n))best=n;
+return best?fpsLabel(best):'';
+}
 function videoConstraints(facing,withFacing=true){
 const c=capOf();
 const v={width:{ideal:c.w},height:{ideal:c.h},frameRate:{ideal:S.quality.fps,max:S.quality.fps}};
@@ -1334,6 +1381,8 @@ b.setAttribute('aria-label',t(tk));b.title=t(tk);return b;
 const minus=mkStep('−','q.less'),plus=mkStep('+','q.more');
 const track=document.createElement('div');track.className='q-track';
 const fill=document.createElement('div');fill.className='q-fill';
+const zone=document.createElement('div');zone.className='q-zone';
+const dim=document.createElement('div');dim.className='q-dim';dim.hidden=true;zone.append(dim);
 const ticks=document.createElement('div');ticks.className='q-ticks';
 for(let i=0;i<order.length;i++){
 const s=document.createElement('i');
@@ -1343,14 +1392,14 @@ ticks.append(s);
 const input=document.createElement('input');
 input.type='range';input.min='0';input.max=String(order.length-1);input.step='1';input.value='0';
 input.setAttribute('aria-label',t(glabel));
-track.append(fill,ticks,input);
+track.append(fill,zone,ticks,input);
 row.append(minus,track,plus);
 const ends=document.createElement('div');ends.className='q-ends';
-const e1=document.createElement('span'),e2=document.createElement('span');
-ends.append(e1,e2);
-const warn=document.createElement('p');warn.className='q-warn';warn.hidden=true;
-g.append(head,row,ends,warn);m.el.append(g);
-const sl={order,input,fill,ticks,main,sub,lab,ends:[e1,e2],warn,minus,plus,glabel};
+const e1=document.createElement('span'),cap=document.createElement('span'),e2=document.createElement('span');
+cap.className='q-cap';cap.hidden=true;
+ends.append(e1,cap,e2);
+g.append(head,row,ends);m.el.append(g);
+const sl={order,input,fill,dim,ticks,main,sub,lab,ends:[e1,e2],cap,minus,plus,glabel};
 m.sliders[key]=sl;
 const commit=(idx,flush)=>{
 const v=order[clamp(Math.round(idx),0,order.length-1)];
@@ -1363,28 +1412,39 @@ plus.addEventListener('click',()=>commit(Number(input.value)+1,true));
 return sl;
 }
 function syncQSlider(sl,key){
-const order=sl.order;
+const order=sl.order,n=order.length;
 const cur=key==='res'?String(S.quality.res):Number(S.quality.fps);
-let idx=order.indexOf(cur);
-if(idx<0)idx=order.length-1;
+let idx=order.indexOf(cur);if(idx<0)idx=n-1;
 if(document.activeElement!==sl.input)sl.input.value=String(idx);
-const p=order.length>1?idx/(order.length-1):0;
+const p=n>1?idx/(n-1):0;
 sl.fill.style.width='calc(9px + (100% - 18px) * '+p+')';
+const ok=order.map(v=>key==='res'?resSupported(v):fpsSupported(v));
+let first=-1,last=-1;
+for(let i=0;i<n;i++)if(!ok[i]){if(first<0)first=i;last=i;}
 const kids=sl.ticks.children;
-for(let i=0;i<kids.length;i++)kids[i].classList.toggle('on',i<=idx);
+for(let i=0;i<kids.length;i++){kids[i].classList.toggle('on',i<=idx);kids[i].classList.toggle('off',!ok[i]);}
+if(first<0){sl.dim.hidden=true;}
+else{
+const L=first===0?0:(first-0.5)/(n-1);
+const R=last===n-1?1:(last+0.5)/(n-1);
+sl.dim.hidden=false;
+sl.dim.style.left=(L*100)+'%';
+sl.dim.style.width=Math.max(0,(R-L)*100)+'%';
+}
 const v=order[idx];
 sl.lab.textContent=t(sl.glabel);
 sl.main.textContent=key==='res'?resLabel(v):fpsLabel(v);
 sl.sub.textContent=key==='res'?resSub(v):fpsSub(v);
+sl.main.classList.toggle('over',!ok[idx]);
 sl.input.setAttribute('aria-valuetext',sl.main.textContent+' — '+sl.sub.textContent);
-sl.minus.disabled=idx<=0;sl.plus.disabled=idx>=order.length-1;
+sl.minus.disabled=idx<=0;sl.plus.disabled=idx>=n-1;
 sl.minus.setAttribute('aria-label',t('q.less'));sl.minus.title=t('q.less');
 sl.plus.setAttribute('aria-label',t('q.more'));sl.plus.title=t('q.more');
 sl.ends[0].textContent=key==='res'?resLabel(order[0]):fpsLabel(order[0]);
-sl.ends[1].textContent=key==='res'?resLabel(order[order.length-1]):fpsLabel(order[order.length-1]);
-const low=key==='res'?(v!=='auto'&&Number(v)<=180):Number(v)<=5;
-sl.warn.hidden=!low;
-if(low)sl.warn.textContent=t(key==='res'?'q.lowResWarn':'q.lowFpsWarn');
+sl.ends[1].textContent=key==='res'?resLabel(order[n-1]):fpsLabel(order[n-1]);
+const capTxt=key==='res'?camResLabel():camFpsLabel();
+sl.cap.hidden=!capTxt;
+if(capTxt)sl.cap.textContent=t('q.camera',{v:capTxt});
 }
 function renderMount(m){
 m.el.textContent='';
@@ -1535,7 +1595,7 @@ scheduleRestart(delay){clearTimeout(this.restartTimer);const wait=Math.max(delay
 forceRestart(){if(this.closed)return;const st=this.pc.iceConnectionState;if(st==='connected'||st==='completed')return;this.nextRestartAt=Date.now()+Math.min(3000*2**this.restartAttempts,30000);this.restartAttempts++;if(this.role==='initiator'){try{this.pc.restartIce();}catch{this.negotiate();}}else this.onRequestRestart();}
 close(){if(this.closed)return;this.closed=true;clearTimeout(this.restartTimer);clearInterval(this.watchdog);this.pc.onicecandidate=this.pc.ontrack=this.pc.onnegotiationneeded=this.pc.oniceconnectionstatechange=this.pc.onconnectionstatechange=null;try{this.pc.close();}catch{}}
 }
-const DIAG_ROWS=[['res-out','diag.resOut'],['res-in','diag.resIn'],['fps-out','diag.fpsOut'],['fps-in','diag.fpsIn'],['vbr-out','diag.vbrOut'],['vbr-in','diag.vbrIn'],['abr-out','diag.abrOut'],['abr-in','diag.abrIn'],['rtt','diag.rtt'],['loss-out','diag.lossOut'],['loss-in','diag.lossIn'],['jitter','diag.jitter'],['route','diag.route'],['cand','diag.cand'],['codec-out','diag.codecOut'],['codec-in','diag.codecIn'],['limit','diag.limit'],['cap','diag.cap']];
+const DIAG_ROWS=[['res-out','diag.resOut'],['res-in','diag.resIn'],['fps-out','diag.fpsOut'],['fps-in','diag.fpsIn'],['vbr-out','diag.vbrOut'],['vbr-in','diag.vbrIn'],['abr-out','diag.abrOut'],['abr-in','diag.abrIn'],['rtt','diag.rtt'],['loss-out','diag.lossOut'],['loss-in','diag.lossIn'],['jitter','diag.jitter'],['route','diag.route'],['cand','diag.cand'],['codec-out','diag.codecOut'],['codec-in','diag.codecIn'],['limit','diag.limit'],['scale','diag.scale'],['cap','diag.cap']];
 const fmtKbps=k=>k==null?'—':(k>=1000?(k/1000).toFixed(1)+' Mbps':Math.round(k)+' kbps');
 class Diagnostics{
 constructor(session,onUpdate){this.session=session;this.onUpdate=onUpdate;this.prev=new Map();this.timer=null;this.lastView=null;this.cells=new Map();}
@@ -1586,7 +1646,10 @@ this.set('jitter',i.jitter!=null?i.jitter.toFixed(1)+' ms':'—');
 this.set('route',route.type==='direct'?t('diag.direct'):route.type==='relay'?t('diag.relay'):'—',route.type==='direct'?'good':route.type==='relay'?'warn':'');
 this.set('cand',route.localType?route.localType+' ↔ '+route.remoteType+' · '+(route.proto??'?'):'—','',route.localAddr?route.localAddr+' ↔ '+route.remoteAddr:'');
 this.set('codec-out',o.codec??'—','',o.encoder??'');this.set('codec-in',i.codec??'—');
-this.set('limit',o.limit??'—',o.limit==='none'?'good':o.limit==='cpu'?'bad':o.limit?'warn':'');this.set('cap',cap!=null?fmtKbps(cap):'—','info');}
+this.set('limit',o.limit??'—',o.limit==='none'?'good':o.limit==='cpu'?'bad':o.limit?'warn':'');
+const sc=SCALES[S.scaleIdx];
+this.set('scale',S.scaleIdx>0?'÷'+sc:'—',S.scaleIdx>0?'warn':'',S.scaleIdx>0?t('diag.scaleSub',{n:sc}):'');
+this.set('cap',cap!=null?fmtKbps(cap):'—','info');}
 }
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
@@ -1596,7 +1659,7 @@ const TAB_ORDER=['home','contacts','settings','profile'];
 const SETTINGS_KEYS={language:'settings.language',video:'settings.videoSection',audio:'settings.audio',about:'settings.about'};
 const ABOUT_FEATURES=[['sliders','about.f1t','about.f1s'],['activity','about.f2t','about.f2s'],['aperture','about.f3t','about.f3s'],['shield','about.f4t','about.f4s']];
 const S={lang:'en',screen:'home',phase:'idle',prepMode:'waiting',endReason:null,endVars:null,roomId:null,role:null,token:null,iceServers:[],
-stream:null,remoteStream:null,swapped:false,facing:'user',micOn:true,camOn:true,multiCam:true,callVideo:true,
+stream:null,remoteStream:null,swapped:false,facing:'user',micOn:true,camOn:true,multiCam:true,callVideo:true,camCaps:null,
 quality:{priority:'balanced',res:'auto',fps:30},scaleIdx:0,
 prefs:{ec:true,ns:true,agc:true},peerMic:true,peerCam:true,
 session:null,diag:null,lastView:null,callStart:0,waitStart:0,clockInt:null,connectTimeout:null,connectAttempts:0,wakeLock:null,layer:null,pop:null,popBack:null,
@@ -1710,7 +1773,17 @@ function closeSettingsSection(){
 if(!S.settingsSection)return;
 S.settingsSection=null;renderSettings();backSync();
 }
-function toast(text,kind='info'){const box=$('toasts');while(box.children.length>=3)box.firstChild.remove();const el=document.createElement('div');el.className='toast '+kind;el.textContent=text;box.append(el);setTimeout(()=>el.remove(),3600);}
+function toast(text,kind='info'){
+const box=$('toasts');
+while(box.children.length>=3)box.firstChild.remove();
+const el=document.createElement('div');el.className='toast '+kind;el.textContent=text;
+box.append(el);
+requestAnimationFrame(()=>{requestAnimationFrame(()=>el.classList.add('in'));});
+setTimeout(()=>{
+el.classList.add('out');
+setTimeout(()=>el.remove(),640);
+},2600);
+}
 const setIcon=(b,n)=>b.querySelector('use')?.setAttribute('href','#i-'+n);
 function openLayer(sheet,scrim){closeImageEditor(false);closePhotoViewer();closePop();closeLayer(true);S.layer={sheet,scrim,back:null};sheet.hidden=false;scrim.hidden=false;S.layer.back=backOpen(()=>closeLayer(true));requestAnimationFrame(()=>{sheet.classList.add('show');scrim.classList.add('show');});showCallUi();}
 function closeLayer(instant=false){
@@ -1847,9 +1920,13 @@ $('et-out').textContent=fmtBytes(tr.out);
 }
 }
 function updateScaleBadge(){
-const on=S.scaleIdx>0;
-$('vh-scale').hidden=!on;
-if(on)$('vh-scale-val').textContent='×'+SCALES[S.scaleIdx];
+const on=S.scaleIdx>0,el=$('vh-scale');
+el.hidden=!on;
+if(on){
+const n=SCALES[S.scaleIdx],hint=t('hud.scaleHint',{n});
+$('vh-scale-val').textContent='÷'+n;
+el.title=hint;el.setAttribute('aria-label',hint);
+}
 }
 function tickClocks(){
 if(S.callStart)$('call-timer').textContent=fmtDur(Date.now()-S.callStart);
@@ -2109,7 +2186,7 @@ if(data&&data.startsWith('data:image/jpeg')&&data.length<=IMG_LIMIT)return data;
 return null;
 }
 function edTeardown(){
-ED.open=false;$('img-editor').hidden=true;
+ED.open=false;$('img-editor').hidden=true;document.body.classList.remove('ed-open');
 if(ED.raf){cancelAnimationFrame(ED.raf);ED.raf=0;}
 try{ED.img?.close?.();}catch{}
 ED.img=null;ED.cb=null;ED.ptrs.clear();ED.drag=null;ED.pinch=null;
@@ -2132,7 +2209,7 @@ ED.img=img;ED.W=w;ED.H=h;ED.cb=cb;ED.V=0;
 ED.zoom=1;ED.angle=0;ED.mx=1;ED.my=1;ED.tx=0;ED.ty=0;
 ED.grid=true;ED.round=true;
 ED.open=true;
-$('img-editor').hidden=false;
+$('img-editor').hidden=false;document.body.classList.add('ed-open');
 ED.back=backOpen(()=>closeImageEditor(false));
 edLabels();edLayout();edSync();
 requestAnimationFrame(()=>{edLayout();edSync();});
@@ -2522,6 +2599,7 @@ toast(t('toast.swapped'));
 }
 function attachLocal(){
 const pv=$('prep-video');pv.srcObject=S.stream;pv.play().catch(()=>{});
+readCamCaps();
 updateMirroring();applyVideoRouting();updateMediaButtons();updateCaptureChips();updateCallbar();pipLayout();
 }
 function updateMirroring(){
@@ -2531,8 +2609,9 @@ $('remote-video').classList.toggle('mirrored',S.swapped&&S.facing==='user');
 }
 function stopMedia(){
 if(S.stream)for(const tr of S.stream.getTracks())tr.stop();
-S.stream=null;S.remoteStream=null;S.swapped=false;
+S.stream=null;S.remoteStream=null;S.swapped=false;S.camCaps=null;
 for(const v of[$('prep-video'),$('local-video'),$('remote-video'),$('callbar-video')])v.srcObject=null;
+syncMounts();
 }
 async function ensureMedia(){
 const{stream,notice}=await getLocalMedia(S.facing,S.prefs);S.stream=stream;S.micOn=!!audioTrack();S.camOn=!!videoTrack();
@@ -2901,6 +2980,7 @@ function openCallSettings(){openLayer($('sheet'),$('sheet-scrim'));S.diag?.rende
 for(const b of document.querySelectorAll('.tab'))b.addEventListener('click',()=>gotoTab(b.dataset.tab));
 for(const b of document.querySelectorAll('.settings-row'))b.addEventListener('click',()=>openSettingsSection(b.dataset.section));
 $('settings-back').addEventListener('click',closeSettingsSection);
+$('vh-scale').addEventListener('click',e=>{e.stopPropagation();openCallSettings();});
 $('btn-create').addEventListener('click',createFlow);
 $('btn-privacy-home').addEventListener('click',()=>openLayer($('privacy-sheet'),$('privacy-scrim')));
 for(const b of $('seg-lang').querySelectorAll('.seg-btn'))b.addEventListener('click',()=>setLang(b.dataset.lang));
@@ -3026,7 +3106,7 @@ const i=TAB_ORDER.indexOf(S.tab),j=i+dir;
 if(i<0||j<0||j>=TAB_ORDER.length)return;
 gotoTab(TAB_ORDER[j],dir);
 },{passive:true});}
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(S.phase==='active'){grabWakeLock();showCallUi();}if(S.auth){signaling.kick();refreshPresence();}updateCallbar();if(!screens.call.hidden)syncCallLayout();if(!$('contact-card').hidden)paintCard(CA.p,false);if(ED.open)edLayout();}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(S.phase==='active'){grabWakeLock();showCallUi();}if(S.auth){signaling.kick();refreshPresence();}updateCallbar();if(!screens.call.hidden)syncCallLayout();if(!$('contact-card').hidden)paintCard(CA.p,false);if(ED.open)edLayout();readCamCaps();syncMounts();}});
 window.addEventListener('pagehide',()=>{stopMedia();releaseWakeLock();signaling.close();});
 window.addEventListener('hashchange',()=>{
 const id=location.hash.slice(1);
