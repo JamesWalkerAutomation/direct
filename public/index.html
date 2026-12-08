@@ -175,6 +175,37 @@ font:400 12px var(--font-mono);color:var(--fg-dim)}
 .pop-group+.pop-group{margin-top:20px}
 .priority-note{margin-top:10px;padding-left:11px;border-left:2px solid rgba(54,241,180,.35)}
 .priority-note+.pop-group{margin-top:22px}
+.q-group{gap:9px}
+.q-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.q-head .sub-label{margin:0}
+.q-val{text-align:right;min-width:0}
+.q-val-main{display:block;font:700 15px var(--font-display);color:var(--fg);letter-spacing:.01em;line-height:1.12}
+.q-val-sub{display:block;font:400 10.5px var(--font-mono);color:var(--fg-faint);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q-row{display:flex;align-items:center;gap:9px}
+.q-step{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--ink-800);border:1px solid var(--line-soft);color:var(--fg-dim);font:600 17px var(--font-display);line-height:1;cursor:pointer;user-select:none;transition:color var(--dur),border-color var(--dur),background var(--dur),transform var(--dur)}
+.q-step:hover:not([disabled]){color:var(--mint);border-color:rgba(54,241,180,.42);background:rgba(54,241,180,.08)}
+.q-step:active:not([disabled]){transform:scale(.9)}
+.q-step[disabled]{opacity:.32;pointer-events:none}
+.q-track{position:relative;flex:1;min-width:0;height:26px;display:flex;align-items:center}
+.q-track::before{content:'';position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);height:6px;border-radius:3px;background:rgba(122,160,210,.14);border:1px solid var(--line-soft)}
+.q-fill{position:absolute;left:0;top:50%;transform:translateY(-50%);height:6px;border-radius:3px;z-index:1;pointer-events:none;
+background:linear-gradient(90deg,rgba(76,195,255,.8),rgba(54,241,180,.95))}
+.q-ticks{position:absolute;left:9px;right:9px;top:50%;height:0;z-index:2;pointer-events:none}
+.q-ticks i{position:absolute;top:-4px;width:2px;height:8px;border-radius:1px;background:rgba(122,160,210,.32);transform:translateX(-50%)}
+.q-ticks i.on{background:rgba(3,35,26,.55)}
+.q-track input[type=range]{position:relative;z-index:3;-webkit-appearance:none;appearance:none;width:100%;min-width:0;height:26px;margin:0;background:transparent;cursor:pointer}
+.q-track input[type=range]::-webkit-slider-runnable-track{height:26px;background:transparent;border:none}
+.q-track input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:4px;border-radius:50%;background:var(--grad-brand);border:2px solid var(--ink-950);box-shadow:0 2px 10px rgba(54,241,180,.5)}
+.q-track input[type=range]::-moz-range-track{height:26px;background:transparent;border:none}
+.q-track input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#36F1B4;border:2px solid var(--ink-950);box-shadow:0 2px 10px rgba(54,241,180,.5)}
+.q-ends{display:flex;justify-content:space-between;gap:8px;padding:0 39px;font:500 9.5px var(--font-mono);color:var(--fg-faint)}
+.q-warn{font:500 10.5px var(--font-display);color:var(--amber);line-height:1.45}
+.pop .q-group{width:244px}
+.pop .q-val-main{font-size:13px}
+.pop .q-val-sub{font-size:9.5px}
+.pop .q-step{width:26px;height:26px;font-size:15px;border-radius:8px}
+.pop .q-ends{padding:0 35px;font-size:9px}
+.pop .q-warn{font-size:9.5px}
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:rgba(8,12,19,.96);border-top:1px solid var(--line-soft);padding:6px 6px calc(6px + var(--safe-b))}
 body.in-call .tabbar{display:none}
 .tab{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;cursor:pointer;color:var(--fg-faint);font:600 10.5px var(--font-display);padding:6px 2px;border-radius:12px;transition:color var(--dur),background var(--dur)}
@@ -542,7 +573,7 @@ body.has-callbar .lobby,body.has-callbar #screen-home .lobby{padding-bottom:calc
 .sub-h{margin:20px 0 8px}
 .sheet-body{gap:24px}
 }
-@media (max-width:359px){.controls{gap:8px;padding:8px 10px}.ctl{width:48px;height:48px}.ctl-end{width:58px;height:50px}.tab{font-size:9.5px}.contact-btns .btn{width:40px}.callbar-name{font-size:13.5px}.card-actions .btn{padding:12px 10px;font-size:13px}.card-actions .btn.sq{width:42px}.stat b{font-size:17px}.vh-val{font-size:10.5px}.status-pill{font-size:11.5px;padding:6px 10px}.icon-btn.small{width:31px;height:31px}.diag{column-gap:9px}.diag dt{font-size:11.5px}.diag dd{font-size:11px}.pop .chip{padding:6px 8px;font-size:11px}.ed-lab{width:62px}.ed-val{width:48px}.ed-tool{font-size:8.5px}.hist-when{font-size:10px}.hist-dur{min-width:38px}.peer-muted{font-size:11.5px;padding:7px 11px}.home-privacy{font-size:12px}.settings-row{padding:12px 14px}.settings-ico{width:36px;height:36px}.search-field input{padding-right:42px}.search-clear{width:29px;height:29px}.about-mark{font-size:23px}.tf-cell{padding:0 7px;gap:4px}.tf-val{font-size:10.5px}.tf-lab{font-size:8px}.ended-traffic .tf-cell{padding:0 10px}}
+@media (max-width:359px){.controls{gap:8px;padding:8px 10px}.ctl{width:48px;height:48px}.ctl-end{width:58px;height:50px}.tab{font-size:9.5px}.contact-btns .btn{width:40px}.callbar-name{font-size:13.5px}.card-actions .btn{padding:12px 10px;font-size:13px}.card-actions .btn.sq{width:42px}.stat b{font-size:17px}.vh-val{font-size:10.5px}.status-pill{font-size:11.5px;padding:6px 10px}.icon-btn.small{width:31px;height:31px}.diag{column-gap:9px}.diag dt{font-size:11.5px}.diag dd{font-size:11px}.pop .chip{padding:6px 8px;font-size:11px}.ed-lab{width:62px}.ed-val{width:48px}.ed-tool{font-size:8.5px}.hist-when{font-size:10px}.hist-dur{min-width:38px}.peer-muted{font-size:11.5px;padding:7px 11px}.home-privacy{font-size:12px}.settings-row{padding:12px 14px}.settings-ico{width:36px;height:36px}.search-field input{padding-right:42px}.search-clear{width:29px;height:29px}.about-mark{font-size:23px}.tf-cell{padding:0 7px;gap:4px}.tf-val{font-size:10.5px}.tf-lab{font-size:8px}.ended-traffic .tf-cell{padding:0 10px}.pop .q-group{width:216px}.q-step{width:28px;height:28px}.q-ends{padding:0 37px}.pop .q-ends{padding:0 33px}}
 @media (prefers-reduced-motion:reduce){.rings i,.dot.ok,.dot.warn,.live-mini,.unlock,.incoming .avatar,.callbar::before,.pres.on .pd,.pop,.card-pull-hint{animation:none}*{transition-duration:.01ms!important}}
 </style>
 </head>
@@ -1084,7 +1115,8 @@ en:{
 'about.f2t':'You see what is really sent','about.f2s':'Live readouts during the call: picture size, frame rate, bitrate, delay, loss and traffic',
 'about.f3t':'Smart balancing','about.f3s':'The algorithm squeezes the most out of your connection and hardware, protecting the priority you chose',
 'about.f4t':'Private by design','about.f4s':'Calls go directly between devices, nothing is recorded, and a guest only needs a link',
-'q.priority':'Priority','q.resolution':'Maximum resolution','q.framerate':'Maximum frame rate','q.smooth':'Smooth','q.balanced':'Balanced','q.detail':'Sharp','q.res.auto':'Auto','q.res.1080':'1080p','q.res.720':'720p','q.res.480':'480p','q.res.360':'360p','q.fps.60':'60 fps','q.fps.30':'30 fps','q.fps.24':'24 fps','q.fps.15':'15 fps',
+'q.priority':'Priority','q.resolution':'Maximum resolution','q.framerate':'Maximum frame rate','q.smooth':'Smooth','q.balanced':'Balanced','q.detail':'Sharp','q.res.auto':'Auto',
+'q.autoSub':'Adapts up to 1080p','q.frameMs':'{ms} ms per frame','q.lowResWarn':'Tiny picture — for very weak networks','q.lowFpsWarn':'Slideshow territory — motion will barely read','q.less':'Lower step','q.more':'Higher step',
 'q.note.smooth':'Motion stays fluid. When the network weakens, resolution drops first and the frame rate is protected.','q.note.balanced':'A compromise between sharpness and fluidity, with a frame-rate safety floor.','q.note.detail':'The picture stays as sharp as possible. The frame rate may fall, but the safety floor still applies.',
 'q.floorNote':'Safety floor: if the frame rate drops below a usable level, DIRECT lowers the resolution until motion recovers, then raises it again when the network improves.',
 'toast.quality':'Quality updated',
@@ -1129,7 +1161,8 @@ uk:{
 'about.f2t':'Бачите, що реально передається','about.f2s':'Живі показники під час розмови: розмір картинки, частота кадрів, бітрейт, затримка, втрати й трафік',
 'about.f3t':'Розумний баланс','about.f3s':'Алгоритм витискає максимум із вашого з’єднання та пристрою, захищаючи обраний вами пріоритет',
 'about.f4t':'Приватність за замовчуванням','about.f4s':'Дзвінки йдуть напряму між пристроями, нічого не записується, а гостю достатньо посилання',
-'q.priority':'Пріоритет','q.resolution':'Максимальна роздільність','q.framerate':'Максимальна частота кадрів','q.smooth':'Плавність','q.balanced':'Баланс','q.detail':'Чіткість','q.res.auto':'Авто','q.res.1080':'1080p','q.res.720':'720p','q.res.480':'480p','q.res.360':'360p','q.fps.60':'60 к/с','q.fps.30':'30 к/с','q.fps.24':'24 к/с','q.fps.15':'15 к/с',
+'q.priority':'Пріоритет','q.resolution':'Максимальна роздільність','q.framerate':'Максимальна частота кадрів','q.smooth':'Плавність','q.balanced':'Баланс','q.detail':'Чіткість','q.res.auto':'Авто',
+'q.autoSub':'Підлаштовується до 1080p','q.frameMs':'{ms} мс на кадр','q.lowResWarn':'Крихітна картинка — для дуже слабкої мережі','q.lowFpsWarn':'Це вже слайдшоу — рух майже не читається','q.less':'Крок нижче','q.more':'Крок вище',
 'q.note.smooth':'Рух лишається плавним. Коли мережа слабшає, першою падає роздільність, а частота кадрів захищається.','q.note.balanced':'Компроміс між чіткістю та плавністю, із запобіжною межею частоти кадрів.','q.note.detail':'Картинка максимально чітка. Частота кадрів може падати, але запобіжна межа все одно діє.',
 'q.floorNote':'Запобіжна межа: якщо частота кадрів падає нижче придатного рівня, DIRECT знижує роздільність, доки рух не відновиться, і піднімає її назад, коли мережа покращиться.',
 'toast.quality':'Якість оновлено',
@@ -1192,11 +1225,30 @@ syncProfileSave();syncAuthSubmit();syncCardSave();
 if(S.pop)positionPop();
 }
 function setLang(l){S.lang=l;store.set('direct-lang',l);applyLang();}
-const RES_CAPS={auto:{w:1920,h:1080,br:16000000},'1080':{w:1920,h:1080,br:16000000},'720':{w:1280,h:720,br:8000000},'480':{w:854,h:480,br:4000000},'360':{w:640,h:360,br:2500000}};
+const RES_CAPS={
+auto:{w:1920,h:1080,br:16000000},
+'1080':{w:1920,h:1080,br:16000000},
+'720':{w:1280,h:720,br:8000000},
+'540':{w:960,h:540,br:5500000},
+'480':{w:854,h:480,br:4000000},
+'360':{w:640,h:360,br:2500000},
+'270':{w:480,h:270,br:1400000},
+'240':{w:426,h:240,br:1000000},
+'180':{w:320,h:180,br:600000},
+'144':{w:256,h:144,br:380000},
+'120':{w:214,h:120,br:250000}
+};
+const RES_ORDER=['120','144','180','240','270','360','480','540','720','1080','auto'];
+const FPS_ORDER=[1,2,3,4,5,6,8,10,12,15,20,24,30,48,60];
 const PRIORITY={smooth:{deg:'maintain-framerate',hint:'motion',floor:20},balanced:{deg:'balanced',hint:'',floor:15},detail:{deg:'maintain-resolution',hint:'detail',floor:10}};
 const SCALES=[1,1.5,2,3,4];
 const capOf=()=>RES_CAPS[S.quality.res]||RES_CAPS.auto;
 const prioOf=()=>PRIORITY[S.quality.priority]||PRIORITY.balanced;
+const fmtBr=b=>b>=1000000?((b/1000000)%1?(b/1000000).toFixed(1):(b/1000000).toFixed(0))+' Mbps':Math.round(b/1000)+' kbps';
+const resLabel=k=>k==='auto'?t('q.res.auto'):k+'p';
+const fpsLabel=n=>n+' '+t('hud.fps');
+const resSub=k=>{const c=RES_CAPS[k]||RES_CAPS.auto;return k==='auto'?t('q.autoSub'):c.w+'×'+c.h+' · ≤'+fmtBr(c.br);};
+const fpsSub=n=>t('q.frameMs',{ms:Math.round(1000/n)});
 function videoConstraints(facing,withFacing=true){
 const c=capOf();
 const v={width:{ideal:c.w},height:{ideal:c.h},frameRate:{ideal:S.quality.fps,max:S.quality.fps}};
@@ -1263,28 +1315,93 @@ async function applyQuality(){await applyVideoEncoding();await applyAudioEncodin
 async function applyCapture(){const tr=videoTrack();if(!tr)return;try{await tr.applyConstraints(videoConstraints(S.facing,false));}catch{}}
 function describeVideo(tr){if(!tr)return null;const s=tr.getSettings();return{w:s.width??0,h:s.height??0,fps:Math.round(s.frameRate??0)};}
 function describeAudio(tr){if(!tr)return null;const g=tr.getSettings();return{channels:g.channelCount??1,sampleRate:g.sampleRate??0};}
-const Q_DEFS=[['priority',['smooth','balanced','detail'],k=>'q.'+k,'q.priority'],['res',['auto','1080','720','480','360'],k=>'q.res.'+k,'q.resolution'],['fps',['60','30','24','15'],k=>'q.fps.'+k,'q.framerate']];
 const A_DEFS=[['ec','settings.ec','settings.ecSub'],['ns','settings.ns','settings.nsSub'],['agc','settings.agc','settings.agcSub']];
 const MOUNTS=[];
 function mountControls(type,el,opts={}){if(!el)return;const m={type,el,opts};MOUNTS.push(m);renderMount(m);}
+function buildQSlider(m,key,order,glabel){
+const g=document.createElement('div');g.className='pop-group q-group';
+const head=document.createElement('div');head.className='q-head';
+const lab=document.createElement('div');lab.className='sub-label';
+const val=document.createElement('div');val.className='q-val';
+const main=document.createElement('b');main.className='q-val-main';
+const sub=document.createElement('span');sub.className='q-val-sub';
+val.append(main,sub);head.append(lab,val);
+const row=document.createElement('div');row.className='q-row';
+const mkStep=(glyph,tk)=>{
+const b=document.createElement('button');b.type='button';b.className='q-step';b.textContent=glyph;
+b.setAttribute('aria-label',t(tk));b.title=t(tk);return b;
+};
+const minus=mkStep('−','q.less'),plus=mkStep('+','q.more');
+const track=document.createElement('div');track.className='q-track';
+const fill=document.createElement('div');fill.className='q-fill';
+const ticks=document.createElement('div');ticks.className='q-ticks';
+for(let i=0;i<order.length;i++){
+const s=document.createElement('i');
+s.style.left=(order.length>1?i/(order.length-1)*100:0)+'%';
+ticks.append(s);
+}
+const input=document.createElement('input');
+input.type='range';input.min='0';input.max=String(order.length-1);input.step='1';input.value='0';
+input.setAttribute('aria-label',t(glabel));
+track.append(fill,ticks,input);
+row.append(minus,track,plus);
+const ends=document.createElement('div');ends.className='q-ends';
+const e1=document.createElement('span'),e2=document.createElement('span');
+ends.append(e1,e2);
+const warn=document.createElement('p');warn.className='q-warn';warn.hidden=true;
+g.append(head,row,ends,warn);m.el.append(g);
+const sl={order,input,fill,ticks,main,sub,lab,ends:[e1,e2],warn,minus,plus,glabel};
+m.sliders[key]=sl;
+const commit=(idx,flush)=>{
+const v=order[clamp(Math.round(idx),0,order.length-1)];
+setQuality(key,key==='fps'?Number(v):String(v),flush);
+};
+input.addEventListener('input',()=>commit(Number(input.value),false));
+input.addEventListener('change',()=>commit(Number(input.value),true));
+minus.addEventListener('click',()=>commit(Number(input.value)-1,true));
+plus.addEventListener('click',()=>commit(Number(input.value)+1,true));
+return sl;
+}
+function syncQSlider(sl,key){
+const order=sl.order;
+const cur=key==='res'?String(S.quality.res):Number(S.quality.fps);
+let idx=order.indexOf(cur);
+if(idx<0)idx=order.length-1;
+if(document.activeElement!==sl.input)sl.input.value=String(idx);
+const p=order.length>1?idx/(order.length-1):0;
+sl.fill.style.width='calc(9px + (100% - 18px) * '+p+')';
+const kids=sl.ticks.children;
+for(let i=0;i<kids.length;i++)kids[i].classList.toggle('on',i<=idx);
+const v=order[idx];
+sl.lab.textContent=t(sl.glabel);
+sl.main.textContent=key==='res'?resLabel(v):fpsLabel(v);
+sl.sub.textContent=key==='res'?resSub(v):fpsSub(v);
+sl.input.setAttribute('aria-valuetext',sl.main.textContent+' — '+sl.sub.textContent);
+sl.minus.disabled=idx<=0;sl.plus.disabled=idx>=order.length-1;
+sl.minus.setAttribute('aria-label',t('q.less'));sl.minus.title=t('q.less');
+sl.plus.setAttribute('aria-label',t('q.more'));sl.plus.title=t('q.more');
+sl.ends[0].textContent=key==='res'?resLabel(order[0]):fpsLabel(order[0]);
+sl.ends[1].textContent=key==='res'?resLabel(order[order.length-1]):fpsLabel(order[order.length-1]);
+const low=key==='res'?(v!=='auto'&&Number(v)<=180):Number(v)<=5;
+sl.warn.hidden=!low;
+if(low)sl.warn.textContent=t(key==='res'?'q.lowResWarn':'q.lowFpsWarn');
+}
 function renderMount(m){
 m.el.textContent='';
 if(m.type==='quality'){
-m.chips=[];m.note=null;
-for(const [key,vals,lab,glabel] of Q_DEFS){
+m.chips=[];m.note=null;m.sliders={};
 const g=document.createElement('div');g.className='pop-group';
-if(m.opts.labels!==false){const l=document.createElement('div');l.className='sub-label';l.textContent=t(glabel);g.append(l);}
+if(m.opts.labels!==false){const l=document.createElement('div');l.className='sub-label';l.textContent=t('q.priority');g.append(l);}
 const row=document.createElement('div');row.className='chip-row';
-for(const v of vals){
-const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=t(lab(v));
-b.onclick=()=>setQuality(key,key==='fps'?Number(v):v);
-row.append(b);m.chips.push({key,val:String(v),el:b});
+for(const v of['smooth','balanced','detail']){
+const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=t('q.'+v);
+b.onclick=()=>setQuality('priority',v,true);
+row.append(b);m.chips.push({key:'priority',val:v,el:b});
 }
 g.append(row);m.el.append(g);
-if(key==='priority'&&m.opts.notes!==false){
-m.note=document.createElement('p');m.note.className='group-note priority-note';m.el.append(m.note);
-}
-}
+if(m.opts.notes!==false){m.note=document.createElement('p');m.note.className='group-note priority-note';m.el.append(m.note);}
+buildQSlider(m,'res',RES_ORDER,'q.resolution');
+buildQSlider(m,'fps',FPS_ORDER,'q.framerate');
 if(m.opts.floor){m.floor=document.createElement('p');m.floor.className='group-note';m.el.append(m.floor);}
 }else{
 m.btns={};
@@ -1323,6 +1440,7 @@ if(m.type==='quality'){
 for(const c of m.chips)c.el.classList.toggle('active',c.val===String(S.quality[c.key]));
 if(m.note)m.note.textContent=t('q.note.'+S.quality.priority);
 if(m.floor)m.floor.textContent=t('q.floorNote');
+for(const k in m.sliders)syncQSlider(m.sliders[k],k);
 }else{
 for(const [k] of A_DEFS)m.btns[k].setAttribute('aria-checked',String(!!S.prefs[k]));
 if(m.codecLab)m.codecLab.textContent=t('settings.codec');
@@ -1330,13 +1448,23 @@ if(m.codecSub)m.codecSub.textContent=audioNoteText();
 }
 }
 }
-async function setQuality(key,val){
-if(S.quality[key]===val)return;
-closePop();
+let capTimer=null,capPending=false;
+async function applyCaptureNow(){await applyCapture();await applyQuality();updateCaptureChips();}
+async function setQuality(key,val,flush=true){
+const changed=S.quality[key]!==val;
+if(changed){
 S.quality[key]=val;store.set('direct-quality',JSON.stringify(S.quality));
-if(key==='res'||key==='fps'){S.scaleIdx=0;await applyCapture();}
-syncMounts();await applyQuality();updateCaptureChips();updateSettingsSummaries();
-toast(t('toast.quality'));
+if(key!=='priority')S.scaleIdx=0;
+syncMounts();updateSettingsSummaries();updateCaptureChips();
+}
+if(key==='priority'){if(changed){await applyQuality();toast(t('toast.quality'));}return;}
+if(changed)capPending=true;
+clearTimeout(capTimer);capTimer=null;
+if(flush){
+if(capPending){capPending=false;await applyCaptureNow();toast(t('toast.quality'));}
+}else{
+capTimer=setTimeout(()=>{capTimer=null;if(capPending){capPending=false;applyCaptureNow().then(()=>toast(t('toast.quality')));}},260);
+}
 }
 let scaleCoolAt=0,goodTicks=0;
 function autoScale(v){
@@ -1556,7 +1684,7 @@ fx.append(ft,fs);row.append(fi,fx);fb.append(row);
 function updateSettingsSummaries(){
 const lang=$('settings-language-sub'),vid=$('settings-video-sub'),aud=$('settings-audio-sub'),ab=$('settings-about-sub');
 if(lang)lang.textContent=S.lang==='uk'?'Українська':'English';
-if(vid)vid.textContent=t('q.'+S.quality.priority)+' · '+t('q.res.'+S.quality.res)+' · '+t('q.fps.'+S.quality.fps);
+if(vid)vid.textContent=t('q.'+S.quality.priority)+' · '+resLabel(String(S.quality.res))+' · '+fpsLabel(Number(S.quality.fps));
 if(aud){const n=['ec','ns','agc'].filter(k=>S.prefs[k]).length;aud.textContent=t('settings.audioOn',{n});}
 if(ab)ab.textContent='v'+APP_VERSION;
 const note=$('settings-language-note');if(note)note.textContent=t('settings.languageNote');
@@ -2912,7 +3040,7 @@ try{const q=JSON.parse(store.get('direct-quality')??'null');
 if(q&&typeof q==='object'){
 if(PRIORITY[q.priority])S.quality.priority=q.priority;
 if(RES_CAPS[q.res])S.quality.res=String(q.res);
-if([60,30,24,15].includes(Number(q.fps)))S.quality.fps=Number(q.fps);
+if(FPS_ORDER.includes(Number(q.fps)))S.quality.fps=Number(q.fps);
 }}catch{}
 try{const p=JSON.parse(store.get('direct-audio')??'null');if(p&&typeof p==='object')S.prefs={ec:p.ec!==false,ns:p.ns!==false,agc:p.agc!==false};}catch{}
 try{const pp=JSON.parse(store.get('direct-pip')??'null');
