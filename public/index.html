@@ -180,7 +180,6 @@ font:400 12px var(--font-mono);color:var(--fg-dim)}
 .q-head .sub-label{margin:0}
 .q-val{text-align:right;min-width:0}
 .q-val-main{display:block;font:700 15px var(--font-display);color:var(--fg);letter-spacing:.01em;line-height:1.12;transition:color var(--dur)}
-.q-val-main.over{color:var(--amber)}
 .q-val-sub{display:block;font:400 10.5px var(--font-mono);color:var(--fg-faint);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .q-row{display:flex;align-items:center;gap:9px}
 .q-step{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--ink-800);border:1px solid var(--line-soft);color:var(--fg-dim);font:600 17px var(--font-display);line-height:1;cursor:pointer;user-select:none;transition:color var(--dur),border-color var(--dur),background var(--dur),transform var(--dur)}
@@ -191,21 +190,15 @@ font:400 12px var(--font-mono);color:var(--fg-dim)}
 .q-track::before{content:'';position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);height:6px;border-radius:3px;background:rgba(122,160,210,.14);border:1px solid var(--line-soft)}
 .q-fill{position:absolute;left:0;top:50%;transform:translateY(-50%);height:6px;border-radius:3px;z-index:1;pointer-events:none;
 background:linear-gradient(90deg,rgba(76,195,255,.8),rgba(54,241,180,.95))}
-.q-zone{position:absolute;left:9px;right:9px;top:50%;height:14px;transform:translateY(-50%);z-index:2;pointer-events:none}
-.q-dim{position:absolute;top:0;bottom:0;left:0;width:0;
-background:rgba(5,8,13,.56);border-left:1px solid rgba(255,180,84,.55);border-radius:0 3px 3px 0}
-.q-dim.full{border-left:none;border-radius:3px}
 .q-ticks{position:absolute;left:9px;right:9px;top:50%;height:0;z-index:3;pointer-events:none}
 .q-ticks i{position:absolute;top:-4px;width:2px;height:8px;border-radius:1px;background:rgba(122,160,210,.32);transform:translateX(-50%);transition:background var(--dur)}
 .q-ticks i.on{background:rgba(3,35,26,.55)}
-.q-ticks i.off{background:rgba(150,175,205,.22)}
 .q-track input[type=range]{position:relative;z-index:4;-webkit-appearance:none;appearance:none;width:100%;min-width:0;height:26px;margin:0;background:transparent;cursor:pointer}
 .q-track input[type=range]::-webkit-slider-runnable-track{height:26px;background:transparent;border:none}
 .q-track input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:4px;border-radius:50%;background:var(--grad-brand);border:2px solid var(--ink-950);box-shadow:0 2px 10px rgba(54,241,180,.5)}
 .q-track input[type=range]::-moz-range-track{height:26px;background:transparent;border:none}
 .q-track input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#36F1B4;border:2px solid var(--ink-950);box-shadow:0 2px 10px rgba(54,241,180,.5)}
 .q-ends{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 39px;font:500 9.5px var(--font-mono);color:var(--fg-faint)}
-.q-cap{color:var(--amber);opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pop .q-group{width:244px}
 .pop .q-val-main{font-size:13px}
 .pop .q-val-sub{font-size:9.5px}
@@ -1136,7 +1129,7 @@ en:{
 'about.f3t':'Smart balancing','about.f3s':'The algorithm squeezes the most out of your connection and hardware, protecting the priority you chose',
 'about.f4t':'Private by design','about.f4s':'Calls go directly between devices, nothing is recorded, and a guest only needs a link',
 'q.priority':'Priority','q.resolution':'Maximum resolution','q.framerate':'Maximum frame rate','q.smooth':'Smooth','q.balanced':'Balanced','q.detail':'Sharp','q.res.auto':'Auto',
-'q.autoSub':'Adapts up to 1080p','q.frameMs':'{ms} ms per frame','q.less':'Lower step','q.more':'Higher step','q.camera':'cam ≤{v}',
+'q.autoSub':'Adapts up to 1080p','q.frameMs':'{ms} ms per frame','q.less':'Lower step','q.more':'Higher step',
 'q.note.smooth':'Motion stays fluid. When the network weakens, resolution drops first and the frame rate is protected.','q.note.balanced':'A compromise between sharpness and fluidity, with a frame-rate safety floor.','q.note.detail':'The picture stays as sharp as possible. The frame rate may fall, but the safety floor still applies.',
 'q.floorNote':'Safety floor: if the frame rate drops below a usable level, DIRECT lowers the resolution until motion recovers, then raises it again when the network improves.',
 'toast.quality':'Quality updated',
@@ -1183,7 +1176,7 @@ uk:{
 'about.f3t':'Розумний баланс','about.f3s':'Алгоритм витискає максимум із вашого з’єднання та пристрою, захищаючи обраний вами пріоритет',
 'about.f4t':'Приватність за замовчуванням','about.f4s':'Дзвінки йдуть напряму між пристроями, нічого не записується, а гостю достатньо посилання',
 'q.priority':'Пріоритет','q.resolution':'Максимальна роздільність','q.framerate':'Максимальна частота кадрів','q.smooth':'Плавність','q.balanced':'Баланс','q.detail':'Чіткість','q.res.auto':'Авто',
-'q.autoSub':'Підлаштовується до 1080p','q.frameMs':'{ms} мс на кадр','q.less':'Крок нижче','q.more':'Крок вище','q.camera':'кам ≤{v}',
+'q.autoSub':'Підлаштовується до 1080p','q.frameMs':'{ms} мс на кадр','q.less':'Крок нижче','q.more':'Крок вище',
 'q.note.smooth':'Рух лишається плавним. Коли мережа слабшає, першою падає роздільність, а частота кадрів захищається.','q.note.balanced':'Компроміс між чіткістю та плавністю, із запобіжною межею частоти кадрів.','q.note.detail':'Картинка максимально чітка. Частота кадрів може падати, але запобіжна межа все одно діє.',
 'q.floorNote':'Запобіжна межа: якщо частота кадрів падає нижче придатного рівня, DIRECT знижує роздільність, доки рух не відновиться, і піднімає її назад, коли мережа покращиться.',
 'toast.quality':'Якість оновлено',
@@ -1270,53 +1263,6 @@ const resLabel=k=>k==='auto'?t('q.res.auto'):k+'p';
 const fpsLabel=n=>n+' '+t('hud.fps');
 const resSub=k=>{const c=RES_CAPS[k]||RES_CAPS.auto;return k==='auto'?t('q.autoSub'):c.w+'×'+c.h+' · ≤'+fmtBr(c.br);};
 const fpsSub=n=>t('q.frameMs',{ms:Math.round(1000/n)});
-function capRange(v){
-if(v==null)return null;
-if(Array.isArray(v)){
-const n=v.map(Number).filter(x=>Number.isFinite(x)&&x>0);
-return n.length?{min:Math.min(...n),max:Math.max(...n)}:null;
-}
-if(typeof v==='object'){
-const mx=Number(v.max),mn=Number(v.min);
-if(Number.isFinite(mx)&&mx>0)return{min:Number.isFinite(mn)&&mn>0?mn:0,max:mx};
-return null;
-}
-const n=Number(v);
-return Number.isFinite(n)&&n>0?{min:0,max:n}:null;
-}
-function readCamCaps(){
-S.camCaps=null;
-const tr=videoTrack();
-if(!tr||tr.readyState!=='live'||typeof tr.getCapabilities!=='function')return;
-let c=null;try{c=tr.getCapabilities();}catch{return;}
-if(!c||typeof c!=='object')return;
-const W=capRange(c.width),H=capRange(c.height),F=capRange(c.frameRate);
-if(!W||!H||W.max<16||H.max<16)return;
-let s={};try{s=tr.getSettings()||{};}catch{}
-const sw=Number(s.width)||0,sh=Number(s.height)||0,sf=Number(s.frameRate)||0;
-if((sw&&W.max<sw)||(sh&&H.max<sh))return;
-const fps=(F&&F.max>=1&&F.max<=240&&(!sf||F.max>=sf))?F.max:null;
-S.camCaps={w:W.max,h:H.max,short:Math.min(W.max,H.max),long:Math.max(W.max,H.max),fps};
-}
-function resSupported(k){
-if(k==='auto')return true;
-const cap=S.camCaps;if(!cap)return true;
-const c=RES_CAPS[k];if(!c)return true;
-return Math.min(c.w,c.h)<=cap.short+2;
-}
-function fpsSupported(n){const cap=S.camCaps;if(!cap||!cap.fps)return true;return n<=cap.fps+0.5;}
-function camResLabel(){
-if(!S.camCaps)return '';
-let best=null;
-for(const k of RES_ORDER)if(k!=='auto'&&resSupported(k))best=k;
-return best?resLabel(best):'';
-}
-function camFpsLabel(){
-const cap=S.camCaps;if(!cap||!cap.fps)return '';
-let best=null;
-for(const n of FPS_ORDER)if(fpsSupported(n))best=n;
-return best?fpsLabel(best):'';
-}
 function videoConstraints(facing,withFacing=true){
 const c=capOf();
 const v={width:{ideal:c.w},height:{ideal:c.h},frameRate:{ideal:S.quality.fps,max:S.quality.fps}};
@@ -1402,8 +1348,6 @@ b.setAttribute('aria-label',t(tk));b.title=t(tk);return b;
 const minus=mkStep('−','q.less'),plus=mkStep('+','q.more');
 const track=document.createElement('div');track.className='q-track';
 const fill=document.createElement('div');fill.className='q-fill';
-const zone=document.createElement('div');zone.className='q-zone';
-const dim=document.createElement('div');dim.className='q-dim';dim.hidden=true;zone.append(dim);
 const ticks=document.createElement('div');ticks.className='q-ticks';
 for(let i=0;i<order.length;i++){
 const s=document.createElement('i');
@@ -1413,14 +1357,13 @@ ticks.append(s);
 const input=document.createElement('input');
 input.type='range';input.min='0';input.max=String(order.length-1);input.step='1';input.value='0';
 input.setAttribute('aria-label',t(glabel));
-track.append(fill,zone,ticks,input);
+track.append(fill,ticks,input);
 row.append(minus,track,plus);
 const ends=document.createElement('div');ends.className='q-ends';
-const e1=document.createElement('span'),cap=document.createElement('span'),e2=document.createElement('span');
-cap.className='q-cap';cap.hidden=true;
-ends.append(e1,cap,e2);
+const e1=document.createElement('span'),e2=document.createElement('span');
+ends.append(e1,e2);
 g.append(head,row,ends);m.el.append(g);
-const sl={order,input,fill,dim,ticks,main,sub,lab,ends:[e1,e2],cap,minus,plus,glabel};
+const sl={order,input,fill,ticks,main,sub,lab,ends:[e1,e2],minus,plus,glabel};
 m.sliders[key]=sl;
 const commit=(idx,flush)=>{
 const v=order[clamp(Math.round(idx),0,order.length-1)];
@@ -1439,37 +1382,18 @@ let idx=order.indexOf(cur);if(idx<0)idx=n-1;
 if(document.activeElement!==sl.input)sl.input.value=String(idx);
 const p=n>1?idx/(n-1):0;
 sl.fill.style.width='calc(9px + (100% - 18px) * '+p+')';
-const ok=order.map(v=>key==='res'?resSupported(v):fpsSupported(v));
-let lastOk=-1;
-for(let i=0;i<n;i++){if(key==='res'&&order[i]==='auto')continue;if(ok[i])lastOk=i;}
 const kids=sl.ticks.children;
-for(let i=0;i<kids.length;i++){
-kids[i].classList.toggle('on',i<=idx);
-kids[i].classList.toggle('off',!!S.camCaps&&lastOk>=0&&i>lastOk);
-}
-if(!S.camCaps||lastOk>=n-1){sl.dim.hidden=true;}
-else{
-const L=lastOk<0?0:(lastOk+0.5)/(n-1);
-const pad=lastOk<0?9:0;
-sl.dim.hidden=false;
-sl.dim.classList.toggle('full',lastOk<0);
-sl.dim.style.left='calc('+(L*100)+'% - '+pad+'px)';
-sl.dim.style.width='calc('+(100-L*100)+'% + '+(9+pad)+'px)';
-}
+for(let i=0;i<kids.length;i++)kids[i].classList.toggle('on',i<=idx);
 const v=order[idx];
 sl.lab.textContent=t(sl.glabel);
 sl.main.textContent=key==='res'?resLabel(v):fpsLabel(v);
 sl.sub.textContent=key==='res'?resSub(v):fpsSub(v);
-sl.main.classList.toggle('over',!!S.camCaps&&!ok[idx]);
 sl.input.setAttribute('aria-valuetext',sl.main.textContent+' — '+sl.sub.textContent);
 sl.minus.disabled=idx<=0;sl.plus.disabled=idx>=n-1;
 sl.minus.setAttribute('aria-label',t('q.less'));sl.minus.title=t('q.less');
 sl.plus.setAttribute('aria-label',t('q.more'));sl.plus.title=t('q.more');
 sl.ends[0].textContent=key==='res'?resLabel(order[0]):fpsLabel(order[0]);
 sl.ends[1].textContent=key==='res'?resLabel(order[n-1]):fpsLabel(order[n-1]);
-const capTxt=key==='res'?camResLabel():camFpsLabel();
-sl.cap.hidden=!capTxt;
-if(capTxt)sl.cap.textContent=t('q.camera',{v:capTxt});
 }
 function renderMount(m){
 m.el.textContent='';
@@ -1534,7 +1458,7 @@ if(m.codecSub)m.codecSub.textContent=audioNoteText();
 }
 }
 let capTimer=null,capPending=false;
-async function applyCaptureNow(){await applyCapture();readCamCaps();await applyQuality();updateCaptureChips();}
+async function applyCaptureNow(){await applyCapture();await applyQuality();updateCaptureChips();}
 async function setQuality(key,val,flush=true){
 const changed=S.quality[key]!==val;
 if(changed){
@@ -1652,7 +1576,7 @@ const dr=this.delta('ttr',tr.bytesReceived,tr.timestamp);if(dr)addIn=dr.dv;
 }else{addOut=(dVO?.dv||0)+(dAO?.dv||0);addIn=(dVI?.dv||0)+(dAI?.dv||0);}
 if(addOut>0)S.traffic.out+=addOut;
 if(addIn>0)S.traffic.in+=addIn;
-const view={out:{w:vO?.frameWidth??null,h:vO?.frameHeight??null,fps:fpsOf(vO,'framesEncoded','fe'),kbps:kb(dVO),codec:cn(vO),encoder:vO?.encoderImplementation??null,limit:vO?.qualityLimitationReason??null,loss:rI?.fractionLost!=null?rI.fractionLost*100:null},
+const view={out:{w:vO?.frameWidth??null,h:vO?.frameHeight??null,fps:fpsOf(vO,'frames encoded','fe'),kbps:kb(dVO),codec:cn(vO),encoder:vO?.encoderImplementation??null,limit:vO?.qualityLimitationReason??null,loss:rI?.fractionLost!=null?rI.fractionLost*100:null},
 in:{w:vI?.frameWidth??null,h:vI?.frameHeight??null,fps:fpsOf(vI,'framesReceived','fr'),kbps:kb(dVI),codec:cn(vI),jitter:vI?.jitter!=null?vI.jitter*1000:null,loss:lossIn},
 audio:{out:kb(dAO),in:kb(dAI)},
 rtt:pair?.currentRoundTripTime!=null?pair.currentRoundTripTime*1000:(rI?.roundTripTime!=null?rI.roundTripTime*1000:null),
@@ -1684,7 +1608,7 @@ const TAB_ORDER=['home','contacts','settings','profile'];
 const SETTINGS_KEYS={language:'settings.language',video:'settings.videoSection',audio:'settings.audio',about:'settings.about'};
 const ABOUT_FEATURES=[['sliders','about.f1t','about.f1s'],['activity','about.f2t','about.f2s'],['aperture','about.f3t','about.f3s'],['shield','about.f4t','about.f4s']];
 const S={lang:'en',screen:'home',phase:'idle',prepMode:'waiting',endReason:null,endVars:null,roomId:null,role:null,token:null,iceServers:[],
-stream:null,remoteStream:null,swapped:false,facing:'user',micOn:true,camOn:true,multiCam:true,callVideo:true,camCaps:null,
+stream:null,remoteStream:null,swapped:false,facing:'user',micOn:true,camOn:true,multiCam:true,callVideo:true,
 quality:{priority:'balanced',res:'auto',fps:30},scaleIdx:0,
 prefs:{ec:true,ns:true,agc:true},peerMic:true,peerCam:true,
 session:null,diag:null,lastView:null,callStart:0,waitStart:0,clockInt:null,connectTimeout:null,connectAttempts:0,wakeLock:null,layer:null,pop:null,popBack:null,
@@ -2624,7 +2548,6 @@ toast(t('toast.swapped'));
 }
 function attachLocal(){
 const pv=$('prep-video');pv.srcObject=S.stream;pv.play().catch(()=>{});
-readCamCaps();
 updateMirroring();applyVideoRouting();updateMediaButtons();updateCaptureChips();updateCallbar();pipLayout();
 }
 function updateMirroring(){
@@ -2634,7 +2557,7 @@ $('remote-video').classList.toggle('mirrored',S.swapped&&S.facing==='user');
 }
 function stopMedia(){
 if(S.stream)for(const tr of S.stream.getTracks())tr.stop();
-S.stream=null;S.remoteStream=null;S.swapped=false;S.camCaps=null;
+S.stream=null;S.remoteStream=null;S.swapped=false;
 for(const v of[$('prep-video'),$('local-video'),$('remote-video'),$('callbar-video')])v.srcObject=null;
 syncMounts();
 }
@@ -3131,7 +3054,7 @@ const i=TAB_ORDER.indexOf(S.tab),j=i+dir;
 if(i<0||j<0||j>=TAB_ORDER.length)return;
 gotoTab(TAB_ORDER[j],dir);
 },{passive:true});}
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(S.phase==='active'){grabWakeLock();showCallUi();}if(S.auth){signaling.kick();refreshPresence();}updateCallbar();if(!screens.call.hidden)syncCallLayout();if(!$('contact-card').hidden)paintCard(CA.p,false);if(ED.open)edLayout();readCamCaps();syncMounts();}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(S.phase==='active'){grabWakeLock();showCallUi();}if(S.auth){signaling.kick();refreshPresence();}updateCallbar();if(!screens.call.hidden)syncCallLayout();if(!$('contact-card').hidden)paintCard(CA.p,false);if(ED.open)edLayout();}});
 window.addEventListener('pagehide',()=>{stopMedia();releaseWakeLock();signaling.close();});
 window.addEventListener('hashchange',()=>{
 const id=location.hash.slice(1);
@@ -3174,4 +3097,4 @@ if(S.auth){loadContacts();loadStats();}
 boot();
 </script>
 </body>
-</html>                                                                                 
+</html>
