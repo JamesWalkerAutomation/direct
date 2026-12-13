@@ -1,12 +1,13 @@
 {
-  "name": "direct",
-  "version": "1.0.0",
-  "type": "module",
-  "main": "server.js",
-  "engines": { "node": ">=18" },
-  "scripts": { "start": "node server.js" },
-  "dependencies": {
-    "express": "^4.19.2",
-    "ws": "^8.17.0"
-  }
+"name": "direct",
+"version": "1.0.0",
+"type": "module",
+"main": "server.js",
+"engines": { "node": ">=18" },
+"scripts": { "start": "node server.js" },
+"dependencies": {
+"compression": "^1.7.4",
+"express": "^4.19.2",
+"ws": "^8.17.0"
+}
 }
