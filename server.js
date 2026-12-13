@@ -12,18 +12,37 @@ const ID_RE = /^[A-Za-z0-9_-]{8,24}$/;
 const NICK_RE = /^[\p{L}\p{N}_.-]{3,24}$/u;
 const GRACE_MS = 30_000, WAIT_TTL_MS = 15 * 60_000, RING_MS = 45_000;
 const SESSION_TTL = 30 * 24 * 3600 * 1000;
+const FETCH_TIMEOUT_MS = 6000;
 const scrypt = promisify(crypto.scrypt);
 /* ---------------- storage ---------------- */
 function fileKV(file) {
-let map = new Map(), t = null;
-const persist = () => { clearTimeout(t); t = setTimeout(async () => { try { await fs.promises.mkdir(path.dirname(file), { recursive: true }); const tmp = file + '.tmp'; await fs.promises.writeFile(tmp, JSON.stringify(Object.fromEntries(map))); await fs.promises.rename(tmp, file); } catch (e) { console.error('kv', e.message); } }, 150); };
+let map = new Map(), t = null, ready = false;
+const persist = () => { clearTimeout(t); t = setTimeout(async () => { t = null; try { await fs.promises.mkdir(path.dirname(file), { recursive: true }); const tmp = file + '.tmp'; await fs.promises.writeFile(tmp, JSON.stringify(Object.fromEntries(map))); await fs.promises.rename(tmp, file); } catch (e) { console.error('kv', e.message); } }, 150); };
 return {
 kind: 'file',
-async init() { try { map = new Map(Object.entries(JSON.parse(await fs.promises.readFile(file, 'utf8')))); } catch { map = new Map(); } },
+async init() {
+let raw;
+try { raw = await fs.promises.readFile(file, 'utf8'); }
+catch (e) { if (e.code !== 'ENOENT') console.error('kv read', e.message); map = new Map(); ready = true; return; }
+try { map = new Map(Object.entries(JSON.parse(raw))); }
+catch (e) {
+console.error('kv: corrupt JSON in ' + file + ' (' + e.message + ') — backing up as ' + file + '.corrupt');
+try { await fs.promises.rename(file, file + '.corrupt'); } catch (e2) { console.error('kv corrupt rename', e2.message); }
+map = new Map();
+}
+ready = true;
+},
 async get(k) { return map.has(k) ? map.get(k) : null; },
+async getMany(keys) { const out = new Map(); for (const k of keys) if (map.has(k)) out.set(k, map.get(k)); return out; },
 async set(k, v) { map.set(k, v); persist(); },
 async del(k) { map.delete(k); persist(); },
-async list(p) { const out = []; for (const [k, v] of map) if (k.startsWith(p)) out.push(v); return out; }
+async list(p, limit) { const out = []; for (const [k, v] of map) { if (!k.startsWith(p)) continue; out.push(v); if (limit && out.length >= limit) break; } return out; },
+async flush() {
+clearTimeout(t); t = null;
+if (!ready) return;
+try { fs.mkdirSync(path.dirname(file), { recursive: true }); const tmp = file + '.tmp'; fs.writeFileSync(tmp, JSON.stringify(Object.fromEntries(map))); fs.renameSync(tmp, file); }
+catch (e) { console.error('kv flush', e.message); }
+}
 };
 }
 function supabaseKV(url, key) {
@@ -54,8 +73,17 @@ if (/secret API key in browser/i.test(body))
 return 'Supabase treated the request as a browser (User-Agent check).';
 return 'Supabase error ' + status + (code ? ' [' + code + ']' : '') + ': ' + (body || '(empty body)');
 };
+const fetchR = async (u, o) => {
+for (let attempt = 0; ; attempt++) {
+let r;
+try { r = await fetch(u, { ...o, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) }); }
+catch (err) { if (attempt === 0) continue; throw err; }
+if (r.status >= 500 && attempt === 0) continue;
+return r;
+}
+};
 const req = async (m, q, b, x) => {
-const r = await fetch(base + (q || ''), { method: m, headers: { ...H, ...(x || {}) }, body: b ? JSON.stringify(b) : undefined });
+const r = await fetchR(base + (q || ''), { method: m, headers: { ...H, ...(x || {}) }, body: b ? JSON.stringify(b) : undefined });
 if (!r.ok) { const e = explain(await readErr(r)); console.error('Supabase:', e); throw new Error('kv ' + r.status); }
 return r;
 };
@@ -64,9 +92,9 @@ kind: 'supabase (' + (isNewKey ? 'new secret key' : 'legacy JWT key') + ')',
 async init() {
 const probe = { k: '__direct_probe__', v: { t: Date.now() } };
 const steps = [
-['read', () => fetch(base + '?select=k&limit=1', { headers: H })],
-['write', () => fetch(base, { method: 'POST', headers: { ...H, Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify(probe) })],
-['delete', () => fetch(base + '?k=eq.__direct_probe__', { method: 'DELETE', headers: H })]
+['read', () => fetchR(base + '?select=k&limit=1', { headers: H })],
+['write', () => fetchR(base, { method: 'POST', headers: { ...H, Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify(probe) })],
+['delete', () => fetchR(base + '?k=eq.__direct_probe__', { method: 'DELETE', headers: H })]
 ];
 for (const [name, run] of steps) {
 let r;
@@ -76,13 +104,41 @@ if (!r.ok) throw new Error(explain(await readErr(r)) + ' [step: ' + name + ']');
 }
 },
 async get(k) { const j = await (await req('GET', '?k=eq.' + encodeURIComponent(k) + '&select=v')).json(); return j[0] ? j[0].v : null; },
+async getMany(keys) {
+const out = new Map();
+const uniq = [...new Set((keys || []).filter(k => typeof k === 'string' && k.length))];
+for (let i = 0; i < uniq.length; i += 100) {
+const part = uniq.slice(i, i + 100);
+const val = 'in.(' + part.map(k => '"' + k.replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"').join(',') + ')';
+const j = await (await req('GET', '?k=' + encodeURIComponent(val) + '&select=k,v&limit=' + part.length)).json();
+for (const row of j) out.set(row.k, row.v);
+}
+return out;
+},
 async set(k, v) { await req('POST', '', { k, v }, { Prefer: 'resolution=merge-duplicates,return=minimal' }); },
 async del(k) { await req('DELETE', '?k=eq.' + encodeURIComponent(k)); },
-async list(p) { const j = await (await req('GET', '?k=like.' + encodeURIComponent(p) + '*&select=v')).json(); return j.map(x => x.v); }
+async list(p, limit) {
+const PAGE = 1000;
+const out = [];
+for (let offset = 0; ; offset += PAGE) {
+const want = limit ? Math.min(PAGE, limit - out.length) : PAGE;
+if (want <= 0) break;
+const j = await (await req('GET', '?k=like.' + encodeURIComponent(p) + '*&select=v&order=k.asc&limit=' + want + '&offset=' + offset)).json();
+for (const x of j) out.push(x.v);
+if (j.length < want) break;
+}
+return out;
+},
+async flush() {}
 };
 }
 const SB_URL = (process.env.SUPABASE_URL || '').trim();
 const SB_KEY = (process.env.SUPABASE_SERVICE_KEY || '').trim();
+const IS_PROD = process.env.RENDER === 'true' || process.env.NODE_ENV === 'production';
+if (IS_PROD && (!SB_URL || !SB_KEY)) {
+console.error('Production requires SUPABASE_URL and SUPABASE_SERVICE_KEY — fileKV is dev-only (ephemeral FS on Render).');
+process.exit(1);
+}
 const KV = (SB_URL && SB_KEY) ? supabaseKV(SB_URL, SB_KEY) : fileKV(process.env.DATA_FILE || path.join(__dirname, 'data', 'direct.json'));
 /* ---------------- helpers ---------------- */
 async function hashPw(pw) { const salt = crypto.randomBytes(16); const h = await scrypt(pw, salt, 64); return { salt: salt.toString('hex'), hash: h.toString('hex') }; }
@@ -100,6 +156,16 @@ const nickKey = n => 'name:' + n.toLowerCase();
 const readIndex = v => typeof v === 'string' ? v : v?.id || null;
 const cleanName = v => String(v || '').replace(/[\u0000-\u001f]/g, '').trim().slice(0, 40);
 const validGender = g => ['f', 'm', 'n'].includes(g);
+/* ---------------- per-key mutex ---------------- */
+const keyLocks = new Map();
+function withKeyLock(key, fn) {
+const prev = keyLocks.get(key) || Promise.resolve();
+const run = prev.then(() => fn());
+const tail = run.then(() => {}, () => {});
+keyLocks.set(key, tail);
+tail.then(() => { if (keyLocks.get(key) === tail) keyLocks.delete(key); });
+return run;
+}
 async function requireAuth(req, res, next) {
 try {
 const h = req.headers.authorization || '';
@@ -115,17 +181,21 @@ req.user = u; req.token = tok; next();
 const contactsOf = uid => KV.get('contacts:' + uid).then(v => v || []);
 async function addContact(uid, peer) {
 if (!uid || !peer || uid === peer) return;
+await withKeyLock('contacts:' + uid, async () => {
 const list = await contactsOf(uid);
 if (list.some(c => c.id === peer)) return;
 list.unshift({ id: peer, at: Date.now(), alias: '', photo: '' });
 await KV.set('contacts:' + uid, list.slice(0, 300));
+});
 }
 async function addHistory(uid, peer, entry) {
 if (!uid || !peer || uid === peer) return;
 const k = 'hist:' + uid + ':' + peer;
+await withKeyLock(k, async () => {
 const list = (await KV.get(k)) || [];
 list.unshift({ at: Date.now(), ...entry });
 await KV.set(k, list.slice(0, 50));
+});
 }
 const touchSeen = uid => { if (uid) KV.set('seen:' + uid, Date.now()).catch(() => {}); };
 async function presenceOf(uid) {
@@ -170,13 +240,18 @@ if (!validGender(gender)) return fail(res, 'gender');
 const name = cleanName(req.body?.name);
 const avatar = String(req.body?.avatar || '');
 if (!validAvatar(avatar)) return fail(res, 'avatar');
-if (await KV.get(nickKey(nick))) return fail(res, 'nickTaken');
+const nk = nickKey(nick);
+const made = await withKeyLock(nk, async () => {
+if (await KV.get(nk)) return null;
 const id = newId();
 const user = { id, nickname: nick, pass: await hashPw(pass), name, avatar, gender, createdAt: Date.now() };
-await KV.set('user:' + id, user); await KV.set(nickKey(nick), { id, nickname: nick });
-const token = newToken(); await KV.set('sess:' + token, { userId: id, exp: Date.now() + SESSION_TTL });
-touchSeen(id);
-res.json({ token, user: pub(user) });
+await KV.set('user:' + id, user); await KV.set(nk, { id, nickname: nick });
+return user;
+});
+if (!made) return fail(res, 'nickTaken');
+const token = newToken(); await KV.set('sess:' + token, { userId: made.id, exp: Date.now() + SESSION_TTL });
+touchSeen(made.id);
+res.json({ token, user: pub(made) });
 } catch { fail(res, 'storage', 503); }
 });
 app.post('/api/login', async (req, res) => {
@@ -202,8 +277,14 @@ if (b.nickname !== undefined) {
 const nick = String(b.nickname).trim();
 if (!NICK_RE.test(nick)) return fail(res, 'badNick');
 const nk = nickKey(nick), ok = nickKey(u.nickname);
-if (nk !== ok) { if (await KV.get(nk)) return fail(res, 'nickTaken'); await KV.del(ok); }
-u.nickname = nick; await KV.set(nk, { id: u.id, nickname: nick });
+const taken = await withKeyLock(nk, async () => {
+if (nk !== ok && await KV.get(nk)) return true;
+if (nk !== ok) await KV.del(ok);
+u.nickname = nick;
+await KV.set(nk, { id: u.id, nickname: nick });
+return false;
+});
+if (taken) return fail(res, 'nickTaken');
 }
 if (b.password) {
 if (String(b.password).length < 6) return fail(res, 'badPass');
@@ -240,9 +321,10 @@ res.json({ presence: out });
 app.get('/api/contacts', requireAuth, async (req, res) => {
 try {
 const list = await contactsOf(req.user.id);
+const users = await KV.getMany(list.map(c => 'user:' + c.id));
 const out = [];
 for (const c of list) {
-const u = await KV.get('user:' + c.id);
+const u = users.get('user:' + c.id);
 if (u) out.push({ user: pub(u), at: c.at, alias: c.alias || '', photo: safeAvatar(c.photo), presence: await presenceOf(u.id) });
 }
 res.json({ contacts: out });
@@ -261,24 +343,33 @@ res.json({ contact: { user: pub(u), at: Date.now(), alias: '', photo: '', presen
 });
 app.patch('/api/contacts/:id', requireAuth, async (req, res) => {
 try {
+const updated = await withKeyLock('contacts:' + req.user.id, async () => {
 const list = await contactsOf(req.user.id);
 const c = list.find(x => x.id === req.params.id);
-if (!c) return fail(res, 'noUser', 404);
+if (!c) return null;
 if (req.body?.name !== undefined) c.alias = cleanName(req.body.name);
 if (req.body?.photo !== undefined) {
 const p = String(req.body.photo || '');
-if (!validAvatar(p)) return fail(res, 'avatar');
+if (!validAvatar(p)) return { badAvatar: true };
 c.photo = p;
 }
 await KV.set('contacts:' + req.user.id, list);
-const u = await KV.get('user:' + c.id);
-res.json({ contact: { user: pub(u), at: c.at, alias: c.alias || '', photo: safeAvatar(c.photo), presence: await presenceOf(u.id) } });
+return c;
+});
+if (!updated) return fail(res, 'noUser', 404);
+if (updated.badAvatar) return fail(res, 'avatar');
+const u = await KV.get('user:' + updated.id);
+if (!u) return fail(res, 'noUser', 404);
+res.json({ contact: { user: pub(u), at: updated.at, alias: updated.alias || '', photo: safeAvatar(updated.photo), presence: await presenceOf(u.id) } });
 } catch { fail(res, 'storage', 503); }
 });
 app.delete('/api/contacts/:id', requireAuth, async (req, res) => {
 try {
+await withKeyLock('contacts:' + req.user.id, async () => {
 const list = (await contactsOf(req.user.id)).filter(c => c.id !== req.params.id);
-await KV.set('contacts:' + req.user.id, list); res.json({ ok: true });
+await KV.set('contacts:' + req.user.id, list);
+});
+res.json({ ok: true });
 } catch { fail(res, 'storage', 503); }
 });
 app.get('/api/search', requireAuth, async (req, res) => {
@@ -302,7 +393,10 @@ res.json({ users: out });
 } catch { fail(res, 'storage', 503); }
 });
 app.get('/api/history/:peer', requireAuth, async (req, res) => {
-try { res.json({ history: (await KV.get('hist:' + req.user.id + ':' + req.params.peer)) || [] }); }
+try {
+if (!ID_RE.test(req.params.peer)) return res.json({ history: [] });
+res.json({ history: (await KV.get('hist:' + req.user.id + ':' + req.params.peer)) || [] });
+}
 catch { fail(res, 'storage', 503); }
 });
 app.use(express.static(path.join(__dirname, 'public')));
@@ -362,10 +456,10 @@ return token;
 const allowedOrigins = (process.env.ALLOWED_ORIGINS ?? '').split(',').map(s => s.trim()).filter(Boolean);
 const wss = new WebSocketServer({ server, path: '/ws', maxPayload: 256 * 1024, verifyClient: ({ origin }) => !allowedOrigins.length || allowedOrigins.includes(origin) });
 wss.on('connection', (ws, req) => {
-ws.isAlive = true; ws.userId = null; ws.meta = { roomId: null, token: null };
+ws.isAlive = true; ws.userId = null; ws.meta = { roomId: null, token: null }; ws._chain = Promise.resolve();
 const ip = ipOf(req);
 ws.on('pong', () => { ws.isAlive = true; });
-ws.on('message', async raw => {
+const handleMessage = async raw => {
 let m; try { m = JSON.parse(raw); } catch { return; }
 if (!m || typeof m.type !== 'string') return;
 const r = ws.meta.roomId ? rooms.get(ws.meta.roomId) : null;
@@ -407,7 +501,9 @@ break;
 }
 case 'call': {
 if (!rateOk(ip) || ws.meta.roomId || !ws.userId) return send(ws, { type: 'call-failed', code: 'unauthorized' });
-const target = await KV.get('user:' + String(m.to || ''));
+const toId = String(m.to || '');
+if (!ID_RE.test(toId)) return send(ws, { type: 'call-failed', code: 'noUser' });
+const target = await KV.get('user:' + toId);
 if (!target) return send(ws, { type: 'call-failed', code: 'noUser' });
 if (target.id === ws.userId) return send(ws, { type: 'call-failed', code: 'self' });
 const peers = freeSockets(target.id);
@@ -482,7 +578,8 @@ break;
 case 'ping': send(ws, { type: 'pong' }); break;
 }
 } catch { send(ws, { type: 'error', code: 'storage' }); }
-});
+};
+ws.on('message', raw => { ws._chain = ws._chain.then(() => handleMessage(raw)).catch(() => {}); });
 ws.on('close', () => {
 const uid = ws.userId;
 if (uid && online.has(uid)) {
@@ -503,4 +600,17 @@ for (const uid of online.keys()) touchSeen(uid);
 }, 60000);
 KV.init().then(() => server.listen(PORT, () => console.log(`DIRECT on :${PORT} · store=${KV.kind} · TURN ${process.env.TURN_URLS ? 'on' : 'off'}`)))
 .catch(e => { console.error('Store init failed:', e.message); process.exit(1); });
-process.on('SIGINT', () => { clearInterval(hb); clearInterval(sweep); for (const ws of wss.clients) ws.terminate(); server.close(() => process.exit(0)); setTimeout(() => process.exit(0), 1500); });
+let shuttingDown = false;
+function shutdown(code = 0) {
+if (shuttingDown) return; shuttingDown = true;
+clearInterval(hb); clearInterval(sweep);
+for (const ws of wss.clients) ws.terminate();
+Promise.resolve(KV.flush?.()).catch(() => {}).finally(() => {
+server.close(() => process.exit(code));
+setTimeout(() => process.exit(code), 1500);
+});
+}
+process.on('SIGINT', () => shutdown(0));
+process.on('SIGTERM', () => shutdown(0));
+process.on('unhandledRejection', err => { console.error('unhandledRejection', err); shutdown(1); });
+process.on('uncaughtException', err => { console.error('uncaughtException', err); shutdown(1); });
