@@ -574,3 +574,16 @@ body.has-callbar .lobby,body.has-callbar #screen-home .lobby{padding-bottom:calc
 }
 @media (max-width:359px){.controls{gap:8px;padding:8px 10px}.ctl{width:48px;height:48px}.ctl-end{width:58px;height:50px}.tab{font-size:9.5px}.contact-btns .btn{width:40px}.callbar-name{font-size:13.5px}.card-actions .btn{padding:12px 10px;font-size:13px}.card-actions .btn.sq{width:42px}.stat b{font-size:17px}.vh-val{font-size:10.5px}.status-pill{font-size:11.5px;padding:6px 10px}.icon-btn.small{width:31px;height:31px}.diag{column-gap:9px}.diag dt{font-size:11.5px}.diag dd{font-size:11px}.pop .chip{padding:6px 8px;font-size:11px}.ed-lab{width:62px}.ed-val{width:48px}.ed-tool{font-size:8.5px}.hist-when{font-size:10px}.hist-dur{min-width:38px}.peer-muted{font-size:11.5px;padding:7px 11px}.home-privacy{font-size:12px}.settings-row{padding:12px 14px}.settings-ico{width:36px;height:36px}.search-field input{padding-right:42px}.search-clear{width:29px;height:29px}.about-mark{font-size:23px}.tf-cell{padding:0 7px;gap:4px}.tf-val{font-size:10.5px}.tf-lab{font-size:8px}.ended-traffic .tf-cell{padding:0 10px}.pop .q-group{width:216px}.q-step{width:28px;height:28px}.q-ends{padding:0 37px}.pop .q-ends{padding:0 33px}.toast{font-size:12px;padding:8px 12px}}
 @media (prefers-reduced-motion:reduce){.rings i,.dot.ok,.dot.warn,.live-mini,.unlock,.incoming .avatar,.callbar::before,.pres.on .pd,.pop,.card-pull-hint{animation:none}*{transition-duration:.01ms!important}}
+.ic-11{width:11px;height:11px}
+.ic-12{width:12px;height:12px}
+.ic-14{width:14px;height:14px}
+.ic-34{width:34px;height:34px}
+.mt7{margin-top:7px}
+.mt10{margin-top:10px}
+.mt14{margin-top:14px}
+.mt16{margin-top:16px}
+.mt22{margin-top:22px}
+.mb14{margin-bottom:14px}
+.m0{margin:0}
+.mv14{margin:14px 0}
+.grow1{flex:1}
