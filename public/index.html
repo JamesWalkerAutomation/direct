@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Sixtyfour&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v=3b">
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -137,7 +137,7 @@
 <p class="about-lead" id="about-lead"></p>
 <p class="about-body" id="about-body"></p>
 </div>
-<div style="margin-top:22px">
+<div class="mt22">
 <h3 class="about-h" data-i18n="about.highlights">Why people use DIRECT</h3>
 <div class="about-features" id="about-features"></div>
 </div>
@@ -151,15 +151,15 @@
 <h1 class="screen-title" data-i18n="profile.title">Profile</h1>
 <div id="profile-guest">
 <div class="prof-hero">
-<span class="avatar lg"><svg class="ic" style="width:34px;height:34px"><use href="#i-user"/></svg></span>
+<span class="avatar lg"><svg class="ic ic-34"><use href="#i-user"/></svg></span>
 <div class="prof-id">
 <div class="prof-name" id="guest-title">Anonymous</div>
 <div class="prof-nick" id="guest-sub">Not signed in</div>
 </div>
 </div>
-<p class="group-note" id="profile-guest-note" style="margin:14px 0"></p>
+<p class="group-note mv14" id="profile-guest-note"></p>
 <button class="btn btn-primary btn-xl" id="btn-open-login"><svg class="ic"><use href="#i-user"/></svg><span data-i18n="auth.submitLogin">Log in</span></button>
-<button class="btn btn-soft btn-xl" id="btn-open-register" style="margin-top:10px"><svg class="ic"><use href="#i-plus"/></svg><span data-i18n="auth.submitRegister">Create account</span></button>
+<button class="btn btn-soft btn-xl mt10" id="btn-open-register"><svg class="ic"><use href="#i-plus"/></svg><span data-i18n="auth.submitRegister">Create account</span></button>
 </div>
 <div id="profile-user" hidden>
 <div class="prof-hero">
@@ -170,17 +170,17 @@
 <div class="pres on" id="prof-pres"><span class="pd"></span><span></span></div>
 </div>
 </div>
-<div class="stat-grid" style="margin-top:14px">
+<div class="stat-grid mt14">
 <div class="stat"><b id="stat-contacts">—</b><span data-i18n="profile.stats.contacts">Contacts</span></div>
 <div class="stat"><b id="stat-calls">—</b><span data-i18n="profile.stats.calls">Calls</span></div>
 <div class="stat"><b id="stat-time">—</b><span data-i18n="profile.stats.time">Talk time</span></div>
 </div>
-<div class="prof-facts" style="margin-top:14px">
+<div class="prof-facts mt14">
 <div class="fact-row"><span data-i18n="profile.gender">Gender</span><b id="prof-gender">—</b></div>
 <div class="fact-row"><span data-i18n="profile.memberSince">Member since</span><b id="prof-since">—</b></div>
 </div>
-<button class="btn btn-primary btn-xl" id="btn-edit-profile" style="margin-top:16px"><svg class="ic"><use href="#i-edit"/></svg><span data-i18n="profile.edit">Edit profile</span></button>
-<button class="btn btn-ghost btn-xl" id="btn-logout" style="margin-top:10px"><svg class="ic"><use href="#i-logout"/></svg><span data-i18n="profile.logout">Log out</span></button>
+<button class="btn btn-primary btn-xl mt16" id="btn-edit-profile"><svg class="ic"><use href="#i-edit"/></svg><span data-i18n="profile.edit">Edit profile</span></button>
+<button class="btn btn-ghost btn-xl mt10" id="btn-logout"><svg class="ic"><use href="#i-logout"/></svg><span data-i18n="profile.logout">Log out</span></button>
 </div>
 </div>
 </section>
@@ -324,7 +324,7 @@
 <span class="card-shot-cue" id="card-shot-cue"><svg class="ic"><use href="#i-expand"/></svg></span>
 </button>
 <div class="card-hero-scrim"></div>
-<div class="card-pull-hint" id="card-pull-hint"><svg class="ic" style="width:12px;height:12px"><use href="#i-minimize"/></svg><span id="card-pull-text">Pull down for 1:1</span></div>
+<div class="card-pull-hint" id="card-pull-hint"><svg class="ic ic-12"><use href="#i-minimize"/></svg><span id="card-pull-text">Pull down for 1:1</span></div>
 <div class="card-top-btns">
 <button class="icon-btn" id="card-aspect" aria-label="Show square photo"><svg class="ic"><use href="#i-expand"/></svg></button>
 <button class="icon-btn" id="card-close" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
@@ -334,7 +334,7 @@
 <div class="card-nick" id="card-nick"></div>
 <div class="card-meta">
 <span class="pres" id="card-pres"><span class="pd"></span><span></span></span>
-<span class="card-badge" id="card-badge" hidden><svg class="ic" style="width:11px;height:11px"><use href="#i-edit"/></svg><span data-i18n="card.custom">Your version</span></span>
+<span class="card-badge" id="card-badge" hidden><svg class="ic ic-11"><use href="#i-edit"/></svg><span data-i18n="card.custom">Your version</span></span>
 </div>
 </div>
 </div>
@@ -358,14 +358,14 @@
 <div class="form-field"><label data-i18n="card.name">Name in your contacts</label><input id="card-name-input" type="text" maxlength="40"></div>
 <div class="card-photo-row">
 <button type="button" class="card-photo-prev" id="card-photo-prev" aria-label="View photo"></button>
-<div class="avatar-btns" style="flex:1">
+<div class="avatar-btns grow1">
 <button class="btn btn-soft" id="card-photo-choose"><svg class="ic"><use href="#i-image"/></svg><span data-i18n="card.photoChoose">Choose photo</span></button>
 <button class="btn btn-soft" id="card-photo-edit" disabled><svg class="ic"><use href="#i-edit"/></svg><span data-i18n="card.editPhoto">Edit photo</span></button>
 <button class="btn btn-ghost" id="card-photo-reset" data-i18n="card.photoReset">Use profile photo</button>
 </div>
 <input type="file" id="card-photo-file" accept="image/jpeg,image/png,image/webp,image/avif,image/gif,image/bmp" hidden>
 </div>
-<p class="group-note" style="margin:0" data-i18n="card.nameHint"></p>
+<p class="group-note m0" data-i18n="card.nameHint"></p>
 <p class="field-error" id="card-error" hidden></p>
 <div class="card-edit-btns">
 <button class="btn btn-ghost" id="card-cancel" data-i18n="card.cancel">Cancel</button>
@@ -373,7 +373,7 @@
 </div>
 </div>
 <section class="group card-history">
-<h3><svg class="ic i-cyan" style="width:14px;height:14px"><use href="#i-clock"/></svg><span data-i18n="card.history">Call history</span></h3>
+<h3><svg class="ic i-cyan ic-14"><use href="#i-clock"/></svg><span data-i18n="card.history">Call history</span></h3>
 <div class="hist" id="card-history"></div>
 </section>
 </div>
@@ -396,7 +396,7 @@
 <form id="form-profile" class="form-stack" autocomplete="off">
 <div class="form-field"><label data-i18n="profile.name">Display name</label><input id="profile-name" type="text" maxlength="40"></div>
 <div class="form-field"><label data-i18n="profile.nick">Nickname</label><input id="profile-nick" type="text" autocapitalize="off" spellcheck="false" maxlength="24"></div>
-<div class="form-field"><label data-i18n="gender.label">Gender</label><div class="chip-row" id="profile-gender"></div><p class="group-note" data-i18n="gender.hint" style="margin-top:7px"></p></div>
+<div class="form-field"><label data-i18n="gender.label">Gender</label><div class="chip-row" id="profile-gender"></div><p class="group-note mt7" data-i18n="gender.hint"></p></div>
 <div class="form-field"><label data-i18n="profile.currentPass">Current password</label><input id="profile-curpass" type="password" maxlength="64"></div>
 <div class="form-field"><label data-i18n="profile.newPass">New password</label><input id="profile-newpass" type="password" maxlength="64"></div>
 <p class="group-note" data-i18n="profile.passHint">Leave blank to keep the current password.</p>
@@ -415,8 +415,8 @@
 <div class="form-field"><label data-i18n="auth.pass">Password</label><input id="auth-pass" type="password" maxlength="64"></div>
 <div class="form-field" id="auth-confirm-wrap" hidden><label data-i18n="auth.confirm">Confirm password</label><input id="auth-confirm" type="password" maxlength="64"></div>
 <div id="auth-extra" hidden>
-<div class="form-field" style="margin-bottom:14px"><label data-i18n="gender.label">Gender</label><div class="chip-row" id="auth-gender"></div><p class="group-note" data-i18n="gender.hint" style="margin-top:7px"></p></div>
-<div class="form-field" style="margin-bottom:14px"><label><span data-i18n="auth.name">Display name</span> <span class="opt" data-i18n="auth.optional">(optional)</span></label><input id="auth-name" type="text" maxlength="40"></div>
+<div class="form-field mb14"><label data-i18n="gender.label">Gender</label><div class="chip-row" id="auth-gender"></div><p class="group-note mt7" data-i18n="gender.hint"></p></div>
+<div class="form-field mb14"><label><span data-i18n="auth.name">Display name</span> <span class="opt" data-i18n="auth.optional">(optional)</span></label><input id="auth-name" type="text" maxlength="40"></div>
 <div class="avatar-row">
 <span class="avatar md" id="auth-avatar"><svg class="ic"><use href="#i-user"/></svg></span>
 <div class="avatar-btns">
