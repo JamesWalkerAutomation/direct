@@ -1493,14 +1493,25 @@ url(){return(location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws';
 emit(type,detail){this.dispatchEvent(new CustomEvent(type,{detail}));}
 connect(){return new Promise((resolve,reject)=>{
 if(this.ws&&this.ws.readyState===WebSocket.OPEN)return resolve();
-if(this.ws&&this.ws.readyState===WebSocket.CONNECTING){const w=this.ws;const ok=()=>{w.removeEventListener('open',ok);resolve();};w.addEventListener('open',ok);return;}
-this.closedByUser=false;let sock;try{sock=new WebSocket(this.url());}catch(err){return reject(err);}
-this.ws=sock;let opened=false,settled=false;const fail=err=>{if(!settled){settled=true;reject(err);}};
-sock.onopen=()=>{if(sock!==this.ws)return;opened=true;settled=true;this.backoff=500;this.startHeartbeat();
+let settled=false,target=null,cleanup=null;
+const finish=(fn,v)=>{if(settled)return;settled=true;clearTimeout(timer);if(cleanup){cleanup();cleanup=null;}fn(v);};
+const ok=()=>finish(resolve);
+const fail=err=>finish(reject,err instanceof Error?err:new Error('signaling-unreachable'));
+const timer=setTimeout(()=>{fail(new Error('signaling-timeout'));try{if(target&&this.ws===target)target.close();}catch{}},10000);
+if(this.ws&&this.ws.readyState===WebSocket.CONNECTING){
+const w=this.ws;target=w;
+const onOpen=()=>ok();
+const onFail=()=>fail(new Error('signaling-unreachable'));
+cleanup=()=>{w.removeEventListener('open',onOpen);w.removeEventListener('close',onFail);w.removeEventListener('error',onFail);};
+w.addEventListener('open',onOpen);w.addEventListener('close',onFail);w.addEventListener('error',onFail);
+return;}
+this.closedByUser=false;let sock;try{sock=new WebSocket(this.url());}catch(err){return fail(err);}
+this.ws=sock;target=sock;let opened=false;
+sock.onopen=()=>{if(sock!==this.ws)return;opened=true;this.backoff=500;this.startHeartbeat();
 if(S.auth?.token)sock.send(JSON.stringify({type:'auth',token:S.auth.token}));
 if(this.session)sock.send(JSON.stringify({type:'resume',...this.session}));
 const q=this.queue.splice(0);for(const m of q)sock.send(JSON.stringify(m));
-this.emit('open');resolve();};
+this.emit('open');ok();};
 sock.onmessage=ev=>{if(sock!==this.ws)return;let msg;try{msg=JSON.parse(ev.data);}catch{return;}if(!msg||typeof msg.type!=='string')return;if(msg.type==='pong'){clearTimeout(this.pongTimer);return;}this.emit(msg.type,msg);};
 sock.onerror=()=>{try{sock.close();}catch{}};
 sock.onclose=()=>{if(sock!==this.ws)return;this.stopHeartbeat();if(opened&&!this.closedByUser){this.emit('offline');this.scheduleReconnect();}else fail(new Error('signaling-unreachable'));};
