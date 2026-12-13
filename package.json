@@ -1,13 +1,26 @@
 {
 "name": "direct",
 "version": "1.0.0",
+"private": true,
 "type": "module",
 "main": "server.js",
-"engines": { "node": ">=18" },
-"scripts": { "start": "node server.js" },
+"engines": { "node": ">=22" },
+"scripts": {
+"start": "node server.js",
+"dev": "node --watch server.js",
+"lint": "eslint .",
+"test": "node --test tests/",
+"check": "npm run lint && npm test && node --check server.js && node --check public/app.js"
+},
 "dependencies": {
 "compression": "^1.7.4",
 "express": "^4.19.2",
 "ws": "^8.17.0"
+},
+"devDependencies": {
+"@eslint/js": "^9.18.0",
+"eslint": "^9.18.0",
+"globals": "^15.14.0",
+"prettier": "^3.4.2"
 }
 }
