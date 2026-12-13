@@ -1,0 +1,26 @@
+# Copy to .env and fill in. Never commit .env.
+# Local run (Node >= 20.6): node --env-file=.env server.js
+
+# --- server ---
+PORT=3000
+NODE_ENV=development
+# RENDER=true is set automatically by Render; do not set it locally.
+
+# --- storage (required in production) ---
+SUPABASE_URL=https://your-project.supabase.co
+SUPABASE_SERVICE_KEY=sb_secret_replace_me
+
+# --- fileKV (dev only, used when Supabase vars are empty) ---
+DATA_FILE=./data/direct.json
+
+# --- WebRTC ---
+STUN_URLS=stun:stun.l.google.com:19302,stun:stun1.l.google.com:19302
+TURN_URLS=
+TURN_SECRET=
+TURN_USERNAME=
+TURN_PASSWORD=
+TURN_TTL_SECONDS=3600
+
+# --- security (required in production) ---
+# Comma-separated origins, no trailing slash.
+ALLOWED_ORIGINS=http://localhost:3000
